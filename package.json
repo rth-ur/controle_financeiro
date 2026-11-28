@@ -3,9 +3,14 @@
   "version": "1.0.0",
   "description": "Plataforma web de gestão financeira pessoal",
   "scripts": {
-    "test": "node tests/api.tests.js"
+    "test": "node --test tests/*.tests.js",
+    "check": "node --check src/finance.js && node --check src/script.js"
   },
-  "keywords": ["financeiro", "gestão", "câmbio"],
+  "keywords": [
+    "financeiro",
+    "gestão",
+    "câmbio"
+  ],
   "author": "Wadson Samuel",
   "license": "MIT"
 }

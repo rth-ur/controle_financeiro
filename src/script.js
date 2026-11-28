@@ -130,9 +130,7 @@ const EVL={salario:'Salário',extra:'Extra',fixo:'Gasto Fixo',recorrente:'Recorr
 const CC=['#16a34a','#2563ab','#0891b2','#7c3aed','#b45309','#dc2626','#db2777','#0d9488','#65a30d','#4338ca'];
 
 function totals(){
-  const rec=TX.filter(t=>t.tipo==='receita').reduce((a,t)=>a+t.val,0);
-  const dep=TX.filter(t=>t.tipo==='despesa').reduce((a,t)=>a+t.val,0);
-  return{rec,dep,sal:rec-dep};
+  return Finance.totals(TX);
 }
 
 /* ══ PAGE NAV ══ */
@@ -430,9 +428,14 @@ async function submitTx(){
   let ok=true;
   ['e-tipo','e-desc','e-val'].forEach(id=>document.getElementById(id).textContent='');
   ['f-desc','f-val'].forEach(id=>document.getElementById(id).classList.remove('err'));
-  if(!selType_){document.getElementById('e-tipo').textContent='Selecione o tipo.';ok=false}
-  if(!desc){document.getElementById('e-desc').textContent='Informe uma descrição.';document.getElementById('f-desc').classList.add('err');ok=false}
-  if(!val||val<=0){document.getElementById('e-val').textContent='Valor inválido.';document.getElementById('f-val').classList.add('err');ok=false}
+  const errors = Finance.validateTransaction({desc, val, tipo: selType_});
+  for (const field of ['tipo', 'desc', 'val']) {
+    if (errors[field]) {
+      document.getElementById('e-' + field).textContent = errors[field];
+      document.getElementById('f-' + field)?.classList.add('err');
+      ok = false;
+    }
+  }
   if(!ok) return;
   const rec={desc,val,tipo:selType_,met:document.getElementById('f-met').value,cat:document.getElementById('f-cat').value,data:document.getElementById('f-data').value||new Date().toISOString().slice(0,10)};
   try{
@@ -908,15 +911,7 @@ async function cambioLoad() {
   if (txt) txt.textContent = 'Buscando cotações...';
 
   try {
-    const res = await fetch('https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,BTC-BRL');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-
-    cambioRates = {
-      USD: { bid: parseFloat(data.USDBRL.bid), ask: parseFloat(data.USDBRL.ask), pct: parseFloat(data.USDBRL.pctChange), high: parseFloat(data.USDBRL.high), low: parseFloat(data.USDBRL.low), name: 'Dólar', flag: '🇺🇸', code: 'USD' },
-      EUR: { bid: parseFloat(data.EURBRL.bid), ask: parseFloat(data.EURBRL.ask), pct: parseFloat(data.EURBRL.pctChange), high: parseFloat(data.EURBRL.high), low: parseFloat(data.EURBRL.low), name: 'Euro', flag: '🇪🇺', code: 'EUR' },
-      BTC: { bid: parseFloat(data.BTCBRL.bid), ask: parseFloat(data.BTCBRL.ask), pct: parseFloat(data.BTCBRL.pctChange), high: parseFloat(data.BTCBRL.high), low: parseFloat(data.BTCBRL.low), name: 'Bitcoin', flag: '₿', code: 'BTC' },
-    };
+    cambioRates = await Finance.loadRates();
     cambioCarregado = true;
 
     const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -927,6 +922,11 @@ async function cambioLoad() {
     renderCambioTabela();
     calcConv();
   } catch (e) {
+    cambioCarregado = false;
+    cambioRates = {};
+    calcConv();
+    const table = document.getElementById('cambio-tabela');
+    if (table) table.innerHTML = '';
     if (dot) dot.style.background = 'var(--r-str)';
     if (txt) txt.textContent = 'Falha ao buscar cotações. Verifique sua conexão.';
     const cards = document.getElementById('cambio-cards');
@@ -981,14 +981,18 @@ function calcConv() {
   const val = parseFloat(document.getElementById('conv-val')?.value);
   const from = document.getElementById('conv-from')?.value;
   const to = document.getElementById('conv-to')?.value;
-  if (!cambioCarregado || !val || isNaN(val) || val <= 0) {
+  if (!cambioCarregado || !Number.isFinite(val) || val <= 0) {
     res.innerHTML = '<span style="font-size:13px;color:var(--tx-3);font-weight:500">Digite um valor para converter</span>';
     return;
   }
-  let emBRL = from === 'BRL' ? val : (cambioRates[from] ? val * cambioRates[from].bid : null);
-  if (emBRL === null) return;
-  let resultado = to === 'BRL' ? emBRL : (cambioRates[to] ? emBRL / cambioRates[to].bid : null);
-  if (resultado === null) return;
+  let emBRL, resultado;
+  try {
+    emBRL = Finance.convert(val, from, 'BRL', cambioRates);
+    resultado = Finance.convert(val, from, to, cambioRates);
+  } catch {
+    res.textContent = 'Moeda indispon\u00edvel.';
+    return;
+  }
   const syms = { BRL: 'R$', USD: 'US$', EUR: '€', BTC: '₿' };
   const casas = to === 'BTC' ? 8 : 2;
   const resultFmt = resultado.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
