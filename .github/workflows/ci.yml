@@ -39,6 +39,16 @@ jobs:
           name: resultados-testes
           path: reports/
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar pytest
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Rodar pytest
+        run: python -m pytest -v
+
   deploy:
     name: Deploy no GitHub Pages
     runs-on: ubuntu-latest
@@ -64,8 +74,11 @@ jobs:
       - name: Upload artefato
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: src/
 
       - name: Deploy
         id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
