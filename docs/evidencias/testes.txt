@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: CT01 saldo vazio e saldo negativo
+ok 1 - CT01 saldo vazio e saldo negativo
+  ---
+  duration_ms: 7.895
+  type: 'test'
+  ...
+# Subtest: CT02 soma monetaria em centavos e valores do banco
+ok 2 - CT02 soma monetaria em centavos e valores do banco
+  ---
+  duration_ms: 0.2919
+  type: 'test'
+  ...
+# Subtest: CT03 transacao valida
+ok 3 - CT03 transacao valida
+  ---
+  duration_ms: 0.2467
+  type: 'test'
+  ...
+# Subtest: CT04 descricao e tipo obrigatorios
+ok 4 - CT04 descricao e tipo obrigatorios
+  ---
+  duration_ms: 0.2784
+  type: 'test'
+  ...
+# Subtest: CT05 valores invalidos
+ok 5 - CT05 valores invalidos
+  ---
+  duration_ms: 1.5225
+  type: 'test'
+  ...
+# Subtest: CT06 integracao do adaptador com transporte simulado
+ok 6 - CT06 integracao do adaptador com transporte simulado
+  ---
+  duration_ms: 0.834
+  type: 'test'
+  ...
+# Subtest: CT07 falha HTTP
+ok 7 - CT07 falha HTTP
+  ---
+  duration_ms: 0.8487
+  type: 'test'
+  ...
+# Subtest: CT08 rede e timeout propagados
+ok 8 - CT08 rede e timeout propagados
+  ---
+  duration_ms: 0.4571
+  type: 'test'
+  ...
+# Subtest: CT09 JSON invalido
+ok 9 - CT09 JSON invalido
+  ---
+  duration_ms: 0.4643
+  type: 'test'
+  ...
+# Subtest: CT10 campos ausentes e cotacoes invalidas
+ok 10 - CT10 campos ausentes e cotacoes invalidas
+  ---
+  duration_ms: 1.5559
+  type: 'test'
+  ...
+# Subtest: CT11 conversao direta, inversa, cruzada e mesma moeda
+ok 11 - CT11 conversao direta, inversa, cruzada e mesma moeda
+  ---
+  duration_ms: 0.3699
+  type: 'test'
+  ...
+# Subtest: CT12 conversao rejeita valor ou moeda invalidos
+ok 12 - CT12 conversao rejeita valor ou moeda invalidos
+  ---
+  duration_ms: 0.6579
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 240.4112

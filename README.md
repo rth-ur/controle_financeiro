@@ -5,7 +5,7 @@
 
 <p>
   <img alt="status" src="https://img.shields.io/badge/status-em%20desenvolvimento-orange?style=flat-square">
-  <img alt="version" src="https://img.shields.io/badge/version-2.2.3-blue?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square">
   <img alt="ci" src="https://img.shields.io/github/actions/workflow/status/wadsonsamuelov/controle_financeiro/ci.yml?label=CI%2FCD&style=flat-square">
   <img alt="html" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
@@ -16,7 +16,7 @@
 </div>
 
 ---
-https://wadsonsamuelov.github.io/controle_financeiro/
+
 ## Por que usar o FinTrack?
 
 A maioria das pessoas sabe que precisa controlar as finanças. Poucas realmente fazem isso — porque as ferramentas disponíveis são ou complexas demais, ou pagas, ou exigem cadastro em serviços que ninguém confia.
@@ -125,6 +125,22 @@ Acesse em `http://localhost:8080`.
 
 ## Testes
 
+### Artefatos da segunda avaliação — 02/12/2026
+
+- [Checklist do que foi feito e pendências](docs/CHECKLIST.md)
+- [Cenários automatizados e manuais](docs/CENARIOS_TESTES.md)
+- [Relatório local dos testes](docs/evidencias/testes.txt)
+- [Etapas do pipeline e demonstração de CI/CD](docs/CI_CD.md)
+- [Observabilidade aplicada ao FinTrack](docs/OBSERVABILIDADE.md)
+- [Material de apoio à apresentação](docs/APRESENTACAO.md)
+- [Roteiro completo com falas e demonstrações](docs/ROTEIRO_COMPLETO.md)
+- [Modelo de e-mail de entrega](docs/ENTREGA_EMAIL.md)
+
+As regras compartilhadas entre navegador e testes estão em `src/finance.js`.
+Para verificar a sintaxe, execute `npm run check`. No Windows, use `npm.cmd`
+caso o PowerShell bloqueie o script `npm.ps1`.
+
+Os testes executam as regras financeiras e o adaptador de câmbio com transporte simulado, sem acessar os serviços reais:
 ### Docker: site e testes
 
 Com Docker Desktop aberto, inicie o site:
@@ -170,6 +186,7 @@ Os testes validam a integração com a API de câmbio (AwesomeAPI):
 ```bash
 npm test
 # ou diretamente:
+node --test tests/api.tests.js
 node tests/api.tests.js
 ```
 
@@ -182,6 +199,7 @@ O pipeline é definido em [.github/workflows/ci.yml](.github/workflows/ci.yml) e
 ```
 push → main
   │
+  ├─ [test]   Sintaxe e testes automatizados (Node 24)
   ├─ [test]   Testes de integração (Node 20)
   │
   └─ [deploy] Upload do diretório src/ → GitHub Pages

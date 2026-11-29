@@ -1,90 +1,43 @@
-// tests/api.tests.js
-// Teste de integração — AwesomeAPI (câmbio)
-// Como rodar: node tests/api.tests.js
-
-const API_URL = 'https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,BTC-BRL';
-
-// Mock determinístico para CI/CD — evita dependência de rede externa
-const MOCK_DATA = {
-  USDBRL: { bid: '5.7500', ask: '5.7520', high: '5.8000', low: '5.7000', pctChange: '0.5' },
-  EURBRL: { bid: '6.2000', ask: '6.2050', high: '6.2500', low: '6.1500', pctChange: '-0.2' },
-  BTCBRL: { bid: '300000.00', ask: '300500.00', high: '305000.00', low: '298000.00', pctChange: '1.2' },
-};
-
-global.fetch = async () => ({
-  ok: true,
-  status: 200,
-  json: async () => ({ ...MOCK_DATA }),
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const F = require('../src/finance.js');
+const fixture = () => Object.fromEntries(['USD','EUR','BTC'].map((code, i) => [code+'BRL', {bid:String([5,6,300000][i]),ask:'7',high:'8',low:'4',pctChange:'-0.2'}]));
+const response = data => async () => ({ok:true,json:async()=>data});
+test('CT01 saldo vazio e saldo negativo', () => {
+ assert.deepEqual(F.totals([]),{rec:0,dep:0,sal:0});
+ assert.deepEqual(F.totals([{tipo:'receita',val:100},{tipo:'despesa',val:150}]),{rec:100,dep:150,sal:-50});
 });
-
-let passou = 0;
-let falhou = 0;
-
-function ok(nome, detalhe) {
-  console.log('  ✅ PASSOU —', nome, detalhe ? '| ' + detalhe : '');
-  passou++;
-}
-function fail(nome, motivo) {
-  console.log('  ❌ FALHOU —', nome, '|', motivo);
-  falhou++;
-}
-
-async function rodar() {
-  console.log('\n══════════════════════════════════════');
-  console.log('  Testes de integração — AwesomeAPI');
-  console.log('══════════════════════════════════════\n');
-
-  // Teste 1: API responde com status 200
-  console.log('Teste 1: API retorna status 200');
-  try {
-    const res = await fetch(API_URL);
-    res.ok ? ok('status ' + res.status) : fail('status inesperado', res.status);
-  } catch (e) { fail('erro de rede', e.message); }
-
-  // Teste 2: Resposta contém as três chaves esperadas
-  console.log('Teste 2: Resposta contém USDBRL, EURBRL e BTCBRL');
-  try {
-    const data = await (await fetch(API_URL)).json();
-    (data.USDBRL && data.EURBRL && data.BTCBRL)
-      ? ok('todas as chaves presentes')
-      : fail('chave ausente', JSON.stringify(Object.keys(data)));
-  } catch (e) { fail('erro ao parsear JSON', e.message); }
-
-  // Teste 3: Cotação USD-BRL é número positivo
-  console.log('Teste 3: Cotação USD-BRL é um número positivo');
-  try {
-    const data = await (await fetch(API_URL)).json();
-    const v = parseFloat(data.USDBRL.bid);
-    (!isNaN(v) && v > 0) ? ok('USD-BRL bid = ' + v) : fail('valor inválido', v);
-  } catch (e) { fail('erro', e.message); }
-
-  // Teste 4: BTC vale mais que USD (sanity check)
-  console.log('Teste 4: BTC-BRL > USD-BRL (sanity check)');
-  try {
-    const data = await (await fetch(API_URL)).json();
-    const btc = parseFloat(data.BTCBRL.bid);
-    const usd = parseFloat(data.USDBRL.bid);
-    btc > usd
-      ? ok('BTC (' + btc.toFixed(0) + ') > USD (' + usd.toFixed(2) + ')')
-      : fail('relação inesperada', `BTC=${btc}, USD=${usd}`);
-  } catch (e) { fail('erro', e.message); }
-
-  // Teste 5: Objeto USDBRL tem todos os campos obrigatórios
-  console.log('Teste 5: USDBRL tem campos bid, ask, high, low, pctChange');
-  try {
-    const data = await (await fetch(API_URL)).json();
-    const campos = ['bid', 'ask', 'high', 'low', 'pctChange'];
-    const ausentes = campos.filter(c => data.USDBRL[c] === undefined);
-    ausentes.length === 0
-      ? ok('todos os campos presentes')
-      : fail('campos ausentes', ausentes.join(', '));
-  } catch (e) { fail('erro', e.message); }
-
-  // Resultado
-  console.log('\n══════════════════════════════════════');
-  console.log(` Resultado: ${passou} passou(ram) · ${falhou} falhou(ram)`);
-  console.log('══════════════════════════════════════\n');
-  if (falhou > 0) process.exit(1);
-}
-
-rodar();
+test('CT02 soma monetaria em centavos e valores do banco', () => {
+ assert.deepEqual(F.totals([{tipo:'receita',val:'0.1'},{tipo:'receita',val:0.2},{tipo:'despesa',val:0.3}]),{rec:0.3,dep:0.3,sal:0});
+});
+test('CT03 transacao valida', () => assert.deepEqual(F.validateTransaction({desc:'Sal?rio',val:100,tipo:'receita'}),{desc:'',val:'',tipo:''}));
+test('CT04 descricao e tipo obrigatorios', () => {
+ const e=F.validateTransaction({desc:'  ',val:1,tipo:'outro'});assert.ok(e.desc);assert.ok(e.tipo);
+});
+test('CT05 valores invalidos', () => {
+ for(const val of [0,-1,NaN,Infinity,-Infinity]) assert.ok(F.validateTransaction({desc:'Teste',tipo:'despesa',val}).val);
+});
+test('CT06 integracao do adaptador com transporte simulado', async () => {
+ const rates=await F.loadRates(async(url, options)=>{assert.equal(url,F.API_URL);assert.ok(options.signal instanceof AbortSignal);return {ok:true,json:async()=>fixture()};});
+ assert.equal(rates.USD.bid,5);assert.equal(rates.EUR.pct,-0.2);assert.equal(rates.BTC.code,'BTC');
+});
+test('CT07 falha HTTP', async () => assert.rejects(F.loadRates(async()=>({ok:false,status:503})),/HTTP 503/));
+test('CT08 rede e timeout propagados', async () => {
+ for(const message of ['offline','timeout']) await assert.rejects(F.loadRates(async()=>{throw new Error(message)}),new RegExp(message));
+});
+test('CT09 JSON invalido', async () => assert.rejects(F.loadRates(async()=>({ok:true,json:async()=>{throw new SyntaxError('JSON invalido')}})),SyntaxError));
+test('CT10 campos ausentes e cotacoes invalidas', async () => {
+ await assert.rejects(F.loadRates(response({})),/Cota\u00e7\u00e3o inv\u00e1lida/);
+ for(const value of ['',null,'abc','5abc','Infinity','0','-1']) {const data=fixture();data.USDBRL.bid=value;await assert.rejects(F.loadRates(response(data)),/Cota\u00e7\u00e3o inv\u00e1lida/);}
+});
+test('CT11 conversao direta, inversa, cruzada e mesma moeda', () => {
+ const rates={USD:{bid:5},EUR:{bid:6}};
+ assert.equal(F.convert(10,'USD','BRL',rates),50);
+ assert.equal(F.convert(50,'BRL','USD',rates),10);
+ assert.equal(F.convert(12,'USD','EUR',rates),10);
+ assert.equal(F.convert(10,'USD','USD',rates),10);
+});
+test('CT12 conversao rejeita valor ou moeda invalidos', () => {
+ for(const value of [0,-1,NaN,Infinity]) assert.throws(()=>F.convert(value,'BRL','USD',{USD:{bid:5}}),/Valor inv\u00e1lido/);
+ assert.throws(()=>F.convert(1,'BRL','XYZ',{}),/Moeda indispon\u00edvel/);
+});
