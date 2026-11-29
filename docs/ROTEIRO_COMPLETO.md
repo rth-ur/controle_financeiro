@@ -15,16 +15,23 @@ O roteiro cobre a contextualização, a evolução, os cenários e resultados de
 
 **Estado comprovado na preparação:** 12 testes aprovados localmente e sintaxe validada. O pipeline está configurado no código. A execução remota, a aplicação hospedada e os cenários manuais precisam ser confirmados. As ferramentas de observabilidade não foram instaladas; sua aplicação é uma proposta, conforme permitido no enunciado.
 
-### Divisão sugerida
+### Divisão para três pessoas
 
-| Responsável | Conteúdo | Tempo |
-|---|---|---|
-| Apresentador A | Abertura, problema, demonstração inicial e arquitetura | 4 minutos |
-| Apresentador B | Evolução, cenários e demonstração dos testes | 5 minutos |
-| Apresentador C | CI, demonstração do pipeline e CD | 4 minutos |
-| Apresentador D | Observabilidade, ferramentas e conclusão | 5 minutos |
+| Responsável | Seções | Conteúdo | Tempo |
+|---|---|---|---|
+| Pessoa 1 — [Lagartixa] | 1 a 6 | Abertura, problema, aplicação, arquitetura, evolução e cenários de testes | 6 minutos e 30 segundos |
+| Pessoa 2 — [Arthur] | 7 a 10 | Execução dos testes, resultados, qualidade, pipeline de CI e desafio de CD | 6 minutos e 30 segundos |
+| Pessoa 3 — [Wadson] | 11 a 15 | Observabilidade, telemetria, métricas, logs, traces, ferramentas e conclusão | 5 minutos |
 
-Substituir as letras pelos nomes. Com menos integrantes, combinar blocos; com mais, separar explicação e operação das demonstrações.
+Substituir os campos pelos nomes completos. A terceira pessoa tem um bloco um pouco menor porque concentra os conceitos e as quatro ferramentas exigidas. As duas primeiras também utilizam parte do tempo nas demonstrações.
+
+### O que cada pessoa deve preparar
+
+- **Pessoa 1:** estudar a arquitetura e a documentação dos cenários; ensaiar a navegação e o exemplo de receita de R$ 100 e despesa de R$ 30; explicar a separação de `finance.js` e selecionar três cenários relevantes.
+- **Pessoa 2:** ensaiar `npm.cmd run check` e `npm.cmd test`; estudar o workflow; deixar aberta a execução real do GitHub Actions; explicar a dependência do deploy em relação aos testes e demonstrar a hospedagem somente se estiver validada. A suíte pytest também faz parte do workflow remoto e deve ser mostrada nos logs.
+- **Pessoa 3:** estudar `OBSERVABILIDADE.md`; ensaiar os exemplos de métricas, log e trace; explicar Prometheus, Grafana, ELK e OpenTelemetry; apresentar o ciclo de melhoria contínua e encerrar com os artefatos.
+
+Durante as perguntas, a Pessoa 1 responde sobre a solução e os cenários, a Pessoa 2 sobre execução e CI/CD e a Pessoa 3 sobre observabilidade. Todos devem conhecer a visão geral do projeto.
 
 ## Preparação antes da apresentação
 
@@ -119,9 +126,9 @@ GitHub Actions: validação e testes → publicação de src/ no Pages
 >
 > O GitHub Pages recebe os arquivos estáticos da interface. O banco continua no Supabase e o câmbio continua dependendo da API externa.
 
-**Transição para o apresentador B:**
+**Continuação da Pessoa 1:**
 
-> Com essa arquitetura em mente, [nome] vai explicar a evolução dos testes e como verificamos os comportamentos mais importantes.
+> Com essa arquitetura em mente, vou explicar a evolução dos testes e os cenários que definimos para verificar os comportamentos mais importantes.
 
 ## 5 Evolução do projeto — 1 minuto
 
@@ -162,6 +169,10 @@ Informar quais cenários manuais foram efetivamente executados. A documentação
 
 ## 7 Demonstração dos testes e contribuição para a qualidade — 2 minutos e 30 segundos
 
+**Passagem da Pessoa 1 para a Pessoa 2:**
+
+> Agora que apresentamos os cenários, [nome da Pessoa 2] vai executar os testes, explicar os resultados e mostrar como essas verificações fazem parte do pipeline.
+
 **Na tela:** terminal na raiz do projeto.
 
 ```powershell
@@ -191,9 +202,9 @@ Em outros terminais, utilizar `npm run check` e `npm test`. No Windows, `npm.cmd
 
 **Alternativa:** se não for possível executar, abrir [o relatório salvo](evidencias/testes.txt) e identificá-lo como uma execução local anterior.
 
-**Transição para o apresentador C:**
+**Continuação da Pessoa 2:**
 
-> Para que essa verificação não dependa apenas de alguém lembrar de executá-la, integramos os comandos ao pipeline. [Nome] vai apresentar esse fluxo.
+> Para que essa verificação não dependa apenas de alguém lembrar de executá-la, integramos os comandos ao pipeline. Vou mostrar agora esse fluxo.
 
 ## 8 Integração contínua e etapas do pipeline — 1 minuto e 45 segundos
 
@@ -259,9 +270,9 @@ Essa alternativa é fiel ao estado do projeto, mas **não substitui a demonstra�
 
 > A esteira está preparada, mas ainda não temos a publicação validada. Não consideramos o desafio extra concluído apenas pela existência da configuração.
 
-**Transição para o apresentador D:**
+**Passagem da Pessoa 2 para a Pessoa 3:**
 
-> Depois de testar e publicar, precisamos entender como a aplicação se comporta durante o uso. Esse é o papel da observabilidade, que [nome] vai explicar.
+> Depois de testar e publicar, precisamos entender como a aplicação se comporta durante o uso. Esse é o papel da observabilidade, que [nome da Pessoa 3] vai explicar.
 
 ## 11 Observabilidade e telemetria — 45 segundos
 
@@ -426,6 +437,8 @@ Se mencionar p95: é o limite abaixo do qual ficam aproximadamente 95% das dura�
 | Teste falha ao vivo | Ler a divergência; não substituir o resultado atual por uma alegação de aprovação |
 
 ## Versão resumida para 10 minutos
+
+Na divisão entre três pessoas, a Pessoa 1 apresenta contexto, arquitetura e cenários em 3 minutos; a Pessoa 2 demonstra testes e CI/CD em 3 minutos; a Pessoa 3 apresenta observabilidade e conclusão em 4 minutos. A tabela abaixo organiza os assuntos dentro desse tempo total.
 
 | Bloco | Tempo | Conteúdo indispensável |
 |---|---|---|
