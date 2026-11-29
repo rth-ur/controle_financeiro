@@ -23,6 +23,9 @@ const sandbox = {
   console: { error() {} },
 };
 vm.createContext(sandbox);
+// Match the browser's script order: shared rules must exist before script.js.
+const financeSource = fs.readFileSync(path.join(__dirname, '../src/finance.js'), 'utf8');
+vm.runInContext(financeSource, sandbox, { filename: 'finance.js' });
 const source = fs.readFileSync(path.join(__dirname, '../src/script.js'), 'utf8');
 // Suppress only automatic startup; tests call the actual functions explicitly.
 if (!/\binit\(\);\s*$/.test(source)) throw new Error('Application startup changed');
