@@ -1,4 +1,6 @@
-FROM python:3.12-slim AS base
+FROM node:24-bookworm-slim AS node-runtime
+
+FROM python:3.12-slim-bookworm AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -13,9 +15,7 @@ EXPOSE 8080
 CMD ["python", "-m", "http.server", "8080", "--bind", "0.0.0.0", "--directory", "/app/src"]
 
 FROM base AS tests
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends nodejs \
-    && rm -rf /var/lib/apt/lists/*
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 
 COPY requirements-dev.txt ./
 RUN python -m pip install --no-cache-dir -r requirements-dev.txt
@@ -24,4 +24,5 @@ COPY pytest.ini ./
 COPY src/ ./src/
 COPY tests/ ./tests/
 
-CMD ["sh", "-c", "python --version && node --version && python -m pytest -v -p no:cacheprovider && node tests/api.tests.js"]
+USER 10001:10001
+CMD ["sh", "-c", "python --version && node --version && python -m pytest -v -p no:cacheprovider && node --test tests/*.tests.js"]

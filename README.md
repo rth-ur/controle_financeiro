@@ -143,18 +143,34 @@ caso o PowerShell bloqueie o script `npm.ps1`.
 Os testes executam as regras financeiras e o adaptador de câmbio com transporte simulado, sem acessar os serviços reais:
 ### Docker: site e testes
 
-Com Docker Desktop aberto, inicie o site:
+No Windows, abra o Docker Desktop com o mecanismo de contêineres Linux. Na
+raiz do projeto, confirme que `docker info --format '{{.OSType}}'` retorna
+`linux` e que `docker compose version` informa a versão do Compose.
+
+Valide a configuração e inicie o site:
 
 ```bash
-docker compose up -d --build --wait web
+docker compose config --quiet
+docker compose up -d --build --wait --wait-timeout 60 web
 ```
 
 Acesse http://localhost:8080. O servidor fica em segundo plano, com verificação
 de saúde e reinício automático enquanto o Docker estiver funcionando.
 Use `docker compose ps` para conferir, `docker compose logs -f web` para os logs
-e `docker compose stop web` para parar. Após editar o site, repita o comando
+e `docker compose down` para parar e remover o contêiner e a rede do projeto.
+Após editar o site, repita o comando
 com `--build`. Chart.js, Supabase e cotações mantêm as dependências externas
 da aplicação; os testes usam simulações e funcionam sem rede.
+
+Se a porta 8080 estiver ocupada, ajuste a porta publicada no PowerShell:
+
+```powershell
+$env:FINTRACK_PORT = '8081'
+docker compose up -d --wait --wait-timeout 60 web
+```
+
+Nesse caso, acesse http://localhost:8081. Para manter a porta entre sessões,
+coloque `FINTRACK_PORT=8081` em um arquivo `.env` na raiz do projeto.
 
 ### Pytest
 
@@ -166,7 +182,8 @@ docker compose run --build --rm tests
 
 A primeira construção baixa as dependências; a execução dos testes não usa rede.
 
-Para apresentar nesta máquina Windows, execute `.\apresentar-testes.cmd`.
+No Windows, execute `.\apresentar-docker.cmd` para construir e rodar os testes
+no Docker ou `.\apresentar-testes.cmd` para rodá-los localmente.
 Veja o roteiro e as explicações em [APRESENTACAO.md](APRESENTACAO.md).
 
 Requisitos: Python 3.10+ e Node.js 20+ no PATH. O pytest executa o JavaScript

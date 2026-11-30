@@ -8,11 +8,17 @@ Copie somente os comandos abaixo, uma linha por vez, e pressione Enter.
 
 Set-Location "D:\GitHub\controle_financeiro"
 
+docker info --format '{{.OSType}}'
+docker compose version
+docker compose config --quiet
+
+O primeiro comando deve retornar linux. O terceiro termina sem exibir texto.
+
 2. RODAR A APRESENTACAO COMPLETA (COM A IMAGEM JA PREPARADA)
 
 Para ligar o site no Docker (endereco http://localhost:8080):
 
-docker compose up -d --build --wait web
+docker compose up -d --wait --wait-timeout 60 web
 
 Para verificar se esta funcionando:
 
@@ -30,13 +36,15 @@ Para executar os testes:
 
 docker compose run --rm tests
 
-Resultado esperado: 16 casos pytest passaram e 5 testes JavaScript passaram.
+Resultado esperado: 16 casos pytest passaram e 12 testes JavaScript passaram.
 Os testes usam dependencias simuladas; nao acessam o banco ou a API real.
 Depois que a imagem esta pronta, esta execucao nao precisa de internet.
 
 3. SE ALTERAR O CODIGO OU ESTIVER PREPARANDO OUTRO COMPUTADOR
 
-docker compose run --build --rm tests
+docker compose build web tests
+docker compose up -d --wait --wait-timeout 60 web
+docker compose run --rm tests
 
 A primeira construcao precisa de internet. Faca isso antes da apresentacao.
 
@@ -60,6 +68,8 @@ Set-Location "D:\GitHub\controle_financeiro"
 SE DER ERRO
 
 - Erro de conexao com Docker: abra o Docker Desktop e espere iniciar.
+- Porta 8080 ocupada: rode $env:FINTRACK_PORT = '8081' e repita o comando de
+  subida no mesmo terminal. Depois, acesse http://localhost:8081.
 - "no configuration file provided": execute o comando do passo 1.
 - Imagem ausente ou codigo desatualizado: execute o passo 3.
 - Se continuar falhando, copie o texto completo do erro.
