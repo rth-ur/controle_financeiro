@@ -273,8 +273,9 @@ Siga o padrão [Conventional Commits](https://www.conventionalcommits.org/) nas 
 Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
 
 ---
-
+https://github.com/rth-ur
 <div align="center">
-  <sub>Feito por <a href="https://github.com/wadsonsamuelov">Wadson Samuel</a></sub>
-  <sub> e <a href="https://github.com/rth-ur">Arthur Clemente</a></sub>
+  <sub>Feito por <a href="https://github.com/wadsonsamuelov">Arthur Clemente</a></sub>
+  <sub> e <a href="https://github.com/rth-ur">Wadson Samuel</a></sub>
+  <sub> e <a href="https://github.com/rth-ur">Wendel Nascimento</a></sub>
 </div>
