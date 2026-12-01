@@ -29,7 +29,7 @@ Pré-condição comum: Node.js 24, checkout do projeto e execução da suíte. C
 
 ## Cenários manuais para demonstração
 
-Status inicial: **não executados nesta entrega**. Usar dados fictícios e uma instância de demonstração. Registrar data, responsável, versão/commit, resultado obtido e captura de tela para cada execução.
+Validação realizada em **30/11/2026** na aplicação publicada em `https://rth-ur.github.io/controle_financeiro/`, após o deploy do commit `52bf5d6a974cc6d4579002993f5c76a2564d42eb`. Foram usados os registros fictícios identificados por `DEMO QA 3011`; removê-los antes da apresentação.
 
 | ID | Pré-condição | Passos | Resultado esperado |
 |---|---|---|---|
@@ -41,6 +41,17 @@ Status inicial: **não executados nesta entrega**. Usar dados fictícios e uma i
 | CM06 | Página Câmbio aberta | Atualizar com rede; bloquear AwesomeAPI e atualizar novamente | Falha visível, botão reabilitado, tabela e conversão antigas indisponíveis |
 | CM07 | Aplicação aberta | Criar meta/evento, mudar tema, recarregar | Persistência local dessas preferências e registros |
 | CM08 | Deploy concluído | Abrir URL do job deploy; navegar e acessar câmbio | HTML, CSS, scripts e funcionalidades carregam |
+
+| ID | Resultado | Evidência |
+|---|---|---|
+| CM01 | Aprovado | Receita de R$ 100,00 e despesa de R$ 30,00 foram cadastradas e continuaram disponíveis após recarregar. |
+| CM02 | Aprovado | Receita fictícia editada de R$ 100,00 para R$ 120,00; total de receitas passou a R$ 20.120,00 e persistiu após recarregar. |
+| CM03 | Parcial | Confirmação de exclusão exibida para a despesa fictícia; a exclusão definitiva está pendente para evitar apagar dados sem autorização final. |
+| CM04 | Aprovado | Descrição vazia e valor negativo foram rejeitados com mensagens na interface. |
+| CM05 | Pendente | Falha do Supabase não foi simulada no ambiente publicado. |
+| CM06 | Parcial | Cotações e conversão carregaram corretamente; falha da AwesomeAPI não foi simulada no ambiente publicado. |
+| CM07 | Pendente | Metas, eventos e preferências ainda precisam de uma execução manual registrada. |
+| CM08 | Aprovado | Site publicado acessado; navegação, transações e câmbio carregaram. Captura: `evidencias/site-cambio.png`. |
 
 ## Contribuição para a qualidade
 

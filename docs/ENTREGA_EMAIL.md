@@ -2,6 +2,8 @@
 
 Substituir os campos entre colchetes. Este modelo não foi enviado.
 
+**Para:** igor.martins@ceub.edu.br
+
 **Assunto:** Segunda avaliação de Engenharia de Software — FinTrack
 
 Professor(a), boa tarde!
@@ -10,17 +12,18 @@ Encaminhamos os artefatos do projeto **FinTrack — Controle Financeiro**, refer
 
 **Integrantes:**
 
-- [Nome completo do integrante 1]
-- [Nome completo do integrante 2 — incluir todos os demais]
+- Arthur Clemente
+- Wendel Cavalcante
+- Wadson Venancio
 
-**Repositório:** https://github.com/rth-ur/controle_financeiro [confirmar destino e atualização]
+**Repositório:** https://github.com/rth-ur/controle_financeiro
 
 **Artefatos anexos:** documentação da solução (README), cenários de testes e relatório de execução, documentação do CI/CD, proposta de observabilidade e material de apoio à apresentação.
 
-**Execução do pipeline:** [URL da execução real]
+**Execução do pipeline:** https://github.com/rth-ur/controle_financeiro/actions/runs/46335956910
 
-**Aplicação hospedada:** [URL validada; remover esta linha se o desafio extra não for concluído]
+**Aplicação hospedada:** https://rth-ur.github.io/controle_financeiro/
 
 Atenciosamente,
 
-[Nome completo do representante do grupo]
+[Nome completo do representante do grupo — definir antes do envio]

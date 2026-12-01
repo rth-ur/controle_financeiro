@@ -2,7 +2,7 @@
 
 Para falas completas, divisão entre integrantes, demonstrações e perguntas prováveis, consulte o [roteiro completo de apresentação](ROTEIRO_COMPLETO.md). Este arquivo mantém a versão breve de apoio.
 
-Apresentação de 02/12/2026. Material de apoio organizado para uma fala de aproximadamente 10 minutos, ajustável ao tempo permitido pelo professor. Integrantes: preencher com os nomes completos antes da entrega.
+Apresentação de 02/12/2026. Material de apoio organizado para uma fala de aproximadamente 10 minutos, ajustável ao tempo permitido pelo professor. Integrantes: Arthur Clemente, Wendel Cavalcante e Wadson Venancio.
 
 ## 1 Contexto da solução — 1 minuto
 
@@ -14,7 +14,7 @@ Antes, a suíte verificava dados fixos sem chamar o código da aplicação. Agor
 
 ## 3 Pipeline de CI — 2 minutos
 
-Abrir o YAML: checkout → Node 24 → sintaxe → testes → relatório. Explicar os gatilhos de push, PR e execução manual. Abrir uma execução real no GitHub Actions quando disponível, mostrando o commit e o artefato. Explicar que código de saída diferente de zero reprova o job. Não apresentar o relatório local como execução remota.
+Abrir o YAML: checkout → Node 24 → sintaxe → testes → relatório. Explicar os gatilhos de push, PR e execução manual. Abrir a [execução aprovada do GitHub Actions](https://github.com/rth-ur/controle_financeiro/actions/runs/46335956910), mostrando o commit e o artefato. Explicar que código de saída diferente de zero reprova o job. Não apresentar o relatório local como execução remota.
 
 ## 4 Observabilidade — 3 minutos
 
@@ -26,7 +26,7 @@ Usar o exemplo de latência crescente para explicar antecipação de falhas. Enc
 
 ## 5 Desafio de CD — 1 minuto
 
-Mostrar `needs: test` e a restrição à `main`. Se houver deploy remoto concluído, abrir a URL produzida pelo job e demonstrar a aplicação. Sem isso, apresentar como etapa pendente: a configuração do YAML sozinha não comprova o desafio extra.
+Mostrar `needs: test` e a restrição à `main`. Abrir a [aplicação publicada](https://rth-ur.github.io/controle_financeiro/) produzida pelo job e demonstrar a aplicação. A configuração do YAML e essa publicação comprovam o desafio extra.
 
 ## 6 Fechamento — 1 minuto
 
@@ -34,4 +34,4 @@ Retomar as entregas: regras testáveis, cenários documentados, pipeline com evi
 
 ## Preparação da demonstração
 
-Deixar abertos o aplicativo, terminal, documentação de cenários, workflow e execução remota. Usar dados fictícios. Guardar o relatório local como alternativa caso haja falha de internet; ele comprova somente os testes locais. Preencher os nomes, executar os cenários manuais e registrar as URLs antes da apresentação.
+Deixar abertos o aplicativo, terminal, documentação de cenários, workflow e execução remota. Usar dados fictícios. Guardar o relatório local como alternativa caso haja falha de internet; ele comprova somente os testes locais. As URLs da execução aprovada e da aplicação hospedada já estão registradas neste material.

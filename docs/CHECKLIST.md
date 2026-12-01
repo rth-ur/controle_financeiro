@@ -1,36 +1,40 @@
 # Checklist da segunda avaliação do FinTrack
 
-## Alterações realizadas e como foram feitas
+**Integrantes:** Arthur Clemente, Wendel Cavalcante e Wadson Venancio.  
+**Repositório:** https://github.com/rth-ur/controle_financeiro  
+**Aplicação publicada:** https://rth-ur.github.io/controle_financeiro/  
+**Execução de CI/CD aprovada:** https://github.com/rth-ur/controle_financeiro/actions/runs/46335956910
 
-- [x] Regras financeiras compartilhadas: criado `src/finance.js`, carregado antes de `script.js`, com cálculo de totais, validação, conversão e adaptador de câmbio.
-- [x] Testes do código da aplicação: substituída a suíte que só verificava mocks por 12 cenários com `node:test` e `node:assert`.
-- [x] Precisão dos totais: soma em centavos e teste de regressão para 0,1 + 0,2 − 0,3.
-- [x] Validação: rejeição de valores não finitos, descrição vazia e tipo inválido.
-- [x] Resiliência do câmbio: timeout de 10 segundos, validação das três moedas e limpeza do estado antigo quando a atualização falha.
-- [x] CI atualizado: sintaxe, testes, relatório persistido como artefato e execução manual.
-- [x] CD preparado: configuração do Pages, publicação condicionada aos testes e deploys serializados.
-- [x] Cenários documentados: entradas, resultados esperados e roteiro manual em `CENARIOS_TESTES.md`.
-- [x] Observabilidade documentada: conceitos, exemplos do FinTrack, ferramentas, arquitetura proposta e melhoria contínua em `OBSERVABILIDADE.md`.
-- [x] Material de apoio preparado: roteiro de fala e demonstração em `APRESENTACAO.md`. Não é um arquivo de slides.
-- [x] Modelo de e-mail preparado: campos de integrantes, repositório e anexos em `ENTREGA_EMAIL.md`; nenhum envio realizado.
-- [x] README preservado e complementado com links e descrição correta dos testes.
+## Trabalho concluído
 
-## Validação local
+- [x] Regras compartilhadas criadas em `src/finance.js`: cálculo de totais, validação, conversão e leitura de cotações.
+- [x] Aplicação ajustada para usar as regras compartilhadas e limpar a cotação antiga após falha de atualização.
+- [x] 12 testes JavaScript implementados para totais, validações, resposta HTTP, rede, JSON inválido, cotações e conversões.
+- [x] 16 casos pytest executam as funções reais de `script.js` com navegador, armazenamento e serviços externos simulados.
+- [x] CI configurado para sintaxe, testes JavaScript, pytest e artefato de relatório.
+- [x] CD configurado para GitHub Pages depois da aprovação dos testes na `main`.
+- [x] Docker configurado para servir a aplicação e executar as duas suítes.
+- [x] Documentação dos cenários, CI/CD, observabilidade, roteiro e modelo de e-mail produzida.
+- [x] Observabilidade proposta para métricas, logs e traces, com Prometheus, Grafana, ELK e OpenTelemetry.
 
-- [x] Sintaxe dos dois scripts verificada com `node --check`.
-- [x] Suíte executada com Node.js 24.16.0: 12 testes aprovados, zero falhas.
-- [x] Relatório bruto salvo em `evidencias/testes.txt`.
+## Evidências verificadas em 30/11/2026
 
-## Pendências antes da apresentação e do envio
+- [x] `npm.cmd run check`: sintaxe dos scripts aprovada.
+- [x] `npm.cmd test`: 12 testes aprovados e zero falhas.
+- [x] Workflow remoto: job de testes aprovado e job de deploy aprovado.
+- [x] GitHub Pages: Home, transações, dashboard e câmbio carregaram no navegador.
+- [x] Câmbio: AwesomeAPI retornou USD, EUR e BTC; R$ 100,00 foram convertidos para US$ 17,95 no momento da verificação.
+- [x] Formulário: bloqueou descrição vazia e valor negativo.
+- [x] Persistência: receita de demonstração, despesa de demonstração e edição de receita continuaram disponíveis após recarregar a página.
+- [x] Edição: receita fictícia mudou de R$ 100,00 para R$ 120,00; o total de receitas passou para R$ 20.120,00 e persistiu após recarregar.
+- [x] Exclusão: a confirmação de exclusão foi exibida; a remoção definitiva dos registros fictícios depende de confirmação do responsável pela base.
 
-- [ ] Confirmar repositório: link informado `rth-ur/controle_financeiro`; origin local `wadsonsamuelov/controle_financeiro`.
-- [ ] Enviar as alterações para o GitHub e executar o workflow remoto.
-- [ ] Configurar Pages com origem GitHub Actions e validar a URL publicada.
-- [ ] Guardar link da execução: ____________________.
-- [ ] Guardar link da aplicação: ____________________.
-- [ ] Executar e registrar CM01–CM08 com dados fictícios.
-- [ ] Preencher nomes completos de todos os integrantes e do representante.
-- [ ] Ensaiar o roteiro, preparar slides se desejado e anexar o material efetivamente utilizado.
-- [ ] Enviar os artefatos por e-mail ao professor.
+## Antes do envio
 
-A infraestrutura de observabilidade não foi instalada porque o enunciado permite apenas a proposta. CI/CD remoto e aplicação hospedada não foram demonstrados nesta execução local.
+- [ ] Remover os dois registros fictícios criados na demonstração: `DEMO QA 3011 Receita` (R$ 120,00) e `DEMO QA 3011 Despesa` (R$ 30,00).
+- [ ] Definir o representante do grupo.
+- [ ] Informar o e-mail do professor para preparar o rascunho do envio.
+- [ ] Ensaiar o roteiro de três pessoas e confirmar o material a ser anexado.
+- [ ] Enviar o e-mail com os artefatos e o link do repositório.
+
+A infraestrutura de observabilidade continua sendo uma proposta, pois o enunciado não exige sua implementação.

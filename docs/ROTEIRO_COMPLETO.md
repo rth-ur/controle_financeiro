@@ -4,7 +4,7 @@
 **Avaliação:** Segunda menção  
 **Data:** 02/12/2026  
 **Projeto:** FinTrack — Controle Financeiro  
-**Integrantes:** [preencher nomes completos]  
+**Integrantes:** Arthur Clemente, Wendel Cavalcante e Wadson Venancio  
 **Repositório informado:** https://github.com/rth-ur/controle_financeiro
 
 ## Como utilizar este roteiro
@@ -13,15 +13,17 @@ Tempo sugerido: **18 minutos**, sem perguntas. Esse tempo é uma sugestão de en
 
 O roteiro cobre a contextualização, a evolução, os cenários e resultados de testes, o pipeline de CI, a proposta de observabilidade e o desafio extra de CD. Ao final há perguntas prováveis e uma versão de 10 minutos.
 
-**Estado comprovado na preparação:** 12 testes aprovados localmente e sintaxe validada. O pipeline está configurado no código. A execução remota, a aplicação hospedada e os cenários manuais precisam ser confirmados. As ferramentas de observabilidade não foram instaladas; sua aplicação é uma proposta, conforme permitido no enunciado.
+Para ensaiar individualmente, use os roteiros separados: [Wendel](FALA_WENDEL.md), [Arthur](FALA_ARTHUR.md) e [Wadson](FALA_WADSON.md).
+
+**Estado comprovado na preparação:** 12 testes aprovados localmente e sintaxe validada. O pipeline remoto foi aprovado e publicou a aplicação no GitHub Pages. Os cenários manuais validados estão registrados em `CENARIOS_TESTES.md`. As ferramentas de observabilidade não foram instaladas; sua aplicação é uma proposta, conforme permitido no enunciado.
 
 ### Divisão para três pessoas
 
 | Responsável | Seções | Conteúdo | Tempo |
 |---|---|---|---|
-| Pessoa 1 — [Lagartixa] | 1 a 6 | Abertura, problema, aplicação, arquitetura, evolução e cenários de testes | 6 minutos e 30 segundos |
-| Pessoa 2 — [Arthur] | 7 a 10 | Execução dos testes, resultados, qualidade, pipeline de CI e desafio de CD | 6 minutos e 30 segundos |
-| Pessoa 3 — [Wadson] | 11 a 15 | Observabilidade, telemetria, métricas, logs, traces, ferramentas e conclusão | 5 minutos |
+| Wendel Cavalcante | 1 a 6 | Abertura, problema, aplicação, arquitetura, evolução e cenários de testes | 6 minutos e 30 segundos |
+| Arthur Clemente | 7 a 10 | Execução dos testes, resultados, qualidade, pipeline de CI e desafio de CD | 6 minutos e 30 segundos |
+| Wadson Venancio | 11 a 15 | Observabilidade, telemetria, métricas, logs, traces, ferramentas e conclusão | 5 minutos |
 
 Substituir os campos pelos nomes completos. A terceira pessoa tem um bloco um pouco menor porque concentra os conceitos e as quatro ferramentas exigidas. As duas primeiras também utilizam parte do tempo nas demonstrações.
 
@@ -35,19 +37,19 @@ Durante as perguntas, a Pessoa 1 responde sobre a solução e os cenários, a Pe
 
 ## Preparação antes da apresentação
 
-- [ ] Preencher os nomes e definir quem fala e quem opera cada demonstração.
-- [ ] Confirmar o repositório: o `origin` local encontrado aponta para `wadsonsamuelov/controle_financeiro`, diferente do link informado acima.
-- [ ] Executar os testes na versão que será apresentada.
-- [ ] Ensaiar os cenários manuais com dados fictícios e registrar os resultados.
-- [ ] Executar o pipeline no GitHub e guardar a URL da execução.
-- [ ] Para o desafio extra, validar a aplicação publicada e guardar a URL.
+- [x] Preencher os nomes e definir quem fala e quem opera cada demonstração.
+- [x] Confirmar o repositório: `rth-ur/controle_financeiro`.
+- [x] Executar os testes na versão que será apresentada.
+- [x] Validar e registrar os cenários manuais prioritários com dados fictícios.
+- [x] Executar o pipeline no GitHub e guardar a URL da execução.
+- [x] Validar a aplicação publicada no desafio extra e guardar a URL.
 - [ ] Deixar abertos aplicativo, terminal na raiz do projeto, testes, workflow e documentação.
 - [ ] Manter o relatório local disponível como alternativa em caso de falha de internet.
 
-**Commit apresentado:** [preencher]  
-**Execução remota:** [preencher URL]  
-**Aplicação hospedada:** [preencher URL validada]  
-**Cenários manuais executados:** [preencher IDs e resultados]
+**Commit apresentado:** `52bf5d6a974cc6d4579002993f5c76a2564d42eb`  
+**Execução remota:** https://github.com/rth-ur/controle_financeiro/actions/runs/46335956910  
+**Aplicação hospedada:** https://rth-ur.github.io/controle_financeiro/  
+**Cenários manuais executados:** CM01, CM02, CM04, CM06 e CM08; CM03 teve a confirmação de exclusão validada e aguarda a remoção dos dados fictícios.
 
 ## 1 Abertura — 30 segundos
 
@@ -165,7 +167,7 @@ Essa explicação se refere ao cálculo de totais; não afirmar que toda a aplic
 >
 > Documentamos ainda cenários manuais para cadastrar, editar, excluir, recarregar os dados, simular falhas e acessar a aplicação publicada. Esses cenários complementam os testes automatizados porque verificam a experiência completa da interface.
 
-Informar quais cenários manuais foram efetivamente executados. A documentação original os mantém pendentes; não marcar aprovação sem execução.
+Informar os cenários manuais efetivamente executados conforme `CENARIOS_TESTES.md`; os cenários que exigem simulação de indisponibilidade permanecem pendentes e devem ser apresentados como tal.
 
 ## 7 Demonstração dos testes e contribuição para a qualidade — 2 minutos e 30 segundos
 
@@ -246,11 +248,11 @@ Se houver uma execução de falha proposital já preparada em uma branch de demo
 
 Não afirmar que esse experimento aconteceu sem a evidência correspondente. Não modificar a `main` ao vivo para provocar uma falha.
 
-### Se a execução remota estiver pendente
+### Contingência: se a execução remota não abrir durante a apresentação
 
-> O workflow está preparado no código e seus comandos foram validados localmente. Ainda precisamos executar e registrar o pipeline no repositório de destino. Por isso, estamos mostrando a configuração e a evidência local, sem apresentá-las como uma execução do GitHub Actions.
+> O workflow foi executado e aprovado no repositório. Se a página do GitHub estiver indisponível no momento, mostraremos a URL registrada, o YAML e a evidência local, deixando claro que a demonstração ao vivo foi impedida pela conexão.
 
-Essa alternativa é fiel ao estado do projeto, mas **não substitui a demonstração do pipeline exigida na avaliação**. Priorizar essa pendência antes da apresentação.
+Essa alternativa não substitui a demonstração; por isso, manter a URL da execução aprovada aberta antes da apresentação.
 
 ## 10 Desafio extra de CI/CD — 1 minuto
 
@@ -375,7 +377,7 @@ Se mencionar p95: é o limite abaixo do qual ficam aproximadamente 95% das dura�
 
 > A evolução do FinTrack concentrou-se em tornar as regras verificáveis, documentar cenários e automatizar as verificações antes da publicação.
 >
-> Entregamos os testes e seu relatório local, a documentação dos cenários, a configuração do CI/CD e a proposta de observabilidade aplicada à solução. [Informar o estado real da execução remota e da hospedagem.]
+> Entregamos os testes e seu relatório, a documentação dos cenários, uma execução aprovada de CI/CD com publicação no GitHub Pages e a proposta de observabilidade aplicada à solução.
 >
 > Como aprendizado, destacamos que qualidade envolve verificar o comportamento antes da entrega e compreender o funcionamento durante o uso. Obrigado! Estamos à disposição para perguntas.
 
@@ -423,7 +425,7 @@ Se mencionar p95: é o limite abaixo do qual ficam aproximadamente 95% das dura�
 
 ### Quais seriam os próximos passos?
 
-> Concluir as validações remotas e manuais pendentes, ampliar os testes das operações de transações e, em uma evolução futura, instrumentar operações importantes com telemetria e medir uma linha de base para alertas.
+> Ampliar os testes das operações de transações, concluir os cenários manuais de falha que ainda dependem de simulação e, em uma evolução futura, instrumentar operações importantes com telemetria e medir uma linha de base para alertas.
 
 ## Plano alternativo para falhas na demonstração
 
