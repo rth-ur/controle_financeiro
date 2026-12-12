@@ -870,3 +870,13 @@ body{
   .set-body{flex-direction:column}
   .set-tabs{width:100%;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--br)}
 }
+/* Authentication keeps the existing application shell and palette. */
+[hidden]{display:none!important}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+.auth-card{width:min(100%,420px);padding:28px;display:flex;flex-direction:column;gap:14px}
+.auth-card h1{font-size:24px;margin:0}
+.auth-card label{display:block;margin-bottom:6px}
+.auth-card p{font-size:13px}
+#auth-error{color:#b91c1c;min-height:20px}
+#summary-month{width:155px}
+:focus-visible{outline:2px solid #2563ab;outline-offset:3px}

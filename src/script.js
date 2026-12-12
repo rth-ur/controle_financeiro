@@ -1,41 +1,17 @@
-/* ==========================================================
-   FinTrack — application logic
-   Gerado a partir de fintrack_v6.html
-   Dependências externas: Chart.js (carregado via CDN no HTML)
-   ========================================================== */
-/* ══ SUPABASE ══ */
-const SUPABASE_URL = 'https://rjaynjwbutcjtyqyowso.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_ldWLJiHnXFv_4qkoQUTBpA_PTt2G9qz';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 /* ══════════════════════════════
    STATE
 ══════════════════════════════ */
 let dark=false, slim=false, activePage='home', activeFilter='todos';
 let editTxId=null, editGoalId=null, editCalId=null;
-let selType_='', selEvT_='', confCb=null, nextId=400;
+let selType_='', selEvT_='', confCb=null;
 let calY=2025, calM=3;
 
 const MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const GREETINGS=[
-  'Bem-vindo de volta, <strong>Sr. Wayne</strong>.','De volta aos negócios, <strong>Bruce</strong>.','Seu patrimônio está seguro aqui.','Controle total. Decisões mais inteligentes.','Pronto para organizar suas finanças?','Cada real bem gerenciado faz diferença.',
-];
+const GREETINGS=['Seu controle financeiro pessoal.'];
 
 let TX=[];
-let GOALS=[
-  {id:1,emoji:'🏠',nome:'Reserva de emergência',alvo:20000,atual:12000},
-  {id:2,emoji:'✈️',nome:'Viagem — Europa',alvo:15000,atual:4500},
-  {id:3,emoji:'💻',nome:'Notebook novo',alvo:6000,atual:5400},
-  {id:4,emoji:'🚗',nome:'Carro próprio',alvo:45000,atual:8000},
-];
-let CEVS=[
-  {id:1,tipo:'salario',titulo:'Salário',data:'2025-04-01',val:6500,obs:''},
-  {id:2,tipo:'fixo',titulo:'Aluguel',data:'2025-04-05',val:1800,obs:'Vence dia 5'},
-  {id:3,tipo:'recorrente',titulo:'Cartão de crédito',data:'2025-04-10',val:850,obs:''},
-  {id:4,tipo:'vencimento',titulo:'IPVA',data:'2025-04-15',val:620,obs:'Parcela 2/3'},
-  {id:5,tipo:'fixo',titulo:'Internet',data:'2025-04-20',val:130,obs:''},
-  {id:6,tipo:'extra',titulo:'13º salário',data:'2025-04-25',val:3250,obs:'Antecipação'},
-];
+let GOALS=[];
+let CEVS=[];
 const STORAGE_KEYS = {
   tx: 'fintrack_tx',
   goals: 'fintrack_goals',
@@ -45,70 +21,61 @@ const STORAGE_KEYS = {
 };
 
 function saveData() {
-  localStorage.setItem(STORAGE_KEYS.goals, JSON.stringify(GOALS));
-  localStorage.setItem(STORAGE_KEYS.cevs, JSON.stringify(CEVS));
-  localStorage.setItem(STORAGE_KEYS.dark, JSON.stringify(dark));
-  localStorage.setItem(STORAGE_KEYS.slim, JSON.stringify(slim));
+  try {
+    localStorage.setItem(STORAGE_KEYS.dark, JSON.stringify(dark));
+    localStorage.setItem(STORAGE_KEYS.slim, JSON.stringify(slim));
+  } catch { toast('Não foi possível salvar a aparência neste navegador.', 'erro'); }
 }
-
 function loadData() {
   try {
-    const goals = localStorage.getItem(STORAGE_KEYS.goals);
-    const cevs = localStorage.getItem(STORAGE_KEYS.cevs);
-    const darkSaved = localStorage.getItem(STORAGE_KEYS.dark);
-    const slimSaved = localStorage.getItem(STORAGE_KEYS.slim);
-
-    if (goals) GOALS = JSON.parse(goals);
-    if (cevs) CEVS = JSON.parse(cevs);
-    if (darkSaved !== null) dark = JSON.parse(darkSaved);
-    if (slimSaved !== null) slim = JSON.parse(slimSaved);
-  } catch (error) {
-    console.error('Erro ao carregar dados do localStorage:', error);
-  }
+    dark = localStorage.getItem(STORAGE_KEYS.dark) === 'true';
+    slim = localStorage.getItem(STORAGE_KEYS.slim) === 'true';
+  } catch { dark=false; slim=false; }
 }
-
-/* ══ TRANSAÇÕES — Supabase ══ */
-async function loadTransacoes() {
-  try {
-    const { data, error } = await sb
-      .from('transacoes')
-      .select('*')
-      .order('data', { ascending: false });
-    if (error) throw error;
-    TX = (data || []).map(r => ({
-      id: r.id, desc: r.desc, val: parseFloat(r.val),
-      tipo: r.tipo, met: r.met, cat: r.cat, data: r.data
-    }));
-  } catch (e) {
-    console.error('Erro ao carregar transações do Supabase:', e);
-    toast('Não foi possível carregar dados do banco.', 'erro');
-  }
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const localDate = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let summaryData=null, selectedMonth=localDate().slice(0,7), sessionUser=null;
+const txFromApi = t => ({id:t.id,desc:t.description,val:t.value,tipo:t.type,met:t.method,cat:t.category,data:t.date});
+const txToApi = t => ({description:t.desc,value:String(t.val),type:t.tipo,method:t.met,category:t.cat,date:t.data});
+const goalFromApi = g => ({id:g.id,nome:g.name,alvo:Number(g.target),atual:Number(g.current),emoji:g.emoji});
+const eventFromApi = e => ({id:e.id,titulo:e.title,tipo:e.type,data:e.date,val:e.value===null?null:Number(e.value),obs:e.notes||''});
+async function loadTransacoes() { TX=(await FinTrackApi.all('/transactions')).map(txFromApi); }
+async function addTransacao(rec) { return txFromApi(await FinTrackApi.request('/transactions',{method:'POST',body:JSON.stringify(txToApi(rec))})); }
+async function updateTransacao(id,rec) { return FinTrackApi.request('/transactions/'+id,{method:'PATCH',body:JSON.stringify(txToApi(rec))}); }
+async function removeTransacao(id) { return FinTrackApi.request('/transactions/'+id,{method:'DELETE'}); }
+async function refreshFinancialData() {
+  const [tx,goals,events,summary]=await Promise.all([
+    FinTrackApi.all('/transactions'),FinTrackApi.all('/goals'),FinTrackApi.all('/events'),
+    FinTrackApi.request('/dashboard/summary?month='+selectedMonth)
+  ]);
+  if(!FinTrackApi.authenticated()) return;
+  TX=tx.map(txFromApi); GOALS=goals.map(goalFromApi); CEVS=events.map(eventFromApi); summaryData=summary;
+  renderAll();
 }
-
-async function addTransacao(rec) {
-  const { data, error } = await sb
-    .from('transacoes')
-    .insert([rec])
-    .select()
-    .single();
-  if (error) throw error;
-  return { id: data.id, desc: data.desc, val: parseFloat(data.val), tipo: data.tipo, met: data.met, cat: data.cat, data: data.data };
+async function startSession(user) {
+  sessionUser=user;
+  document.querySelectorAll('.uname,.prof-name').forEach(el=>el.textContent=user.name);
+  document.querySelectorAll('.ava,.prof-ava').forEach(el=>el.textContent=user.name.slice(0,2).toUpperCase());
+  document.getElementById('summary-month').value=selectedMonth;
+  await refreshFinancialData();
 }
-
-async function updateTransacao(id, rec) {
-  const { error } = await sb
-    .from('transacoes')
-    .update(rec)
-    .eq('id', id);
-  if (error) throw error;
+function endSession() {
+  TX=[];GOALS=[];CEVS=[];summaryData=null;sessionUser=null;
+  document.querySelectorAll('.ov.open').forEach(el=>el.classList.remove('open'));
+  document.querySelectorAll('[id^="ov-"]').forEach(el=>el.classList.remove('open'));
+  confCb=null; editTxId=editGoalId=editCalId=null;
+  ['tx-list','goals-grid','cal-days','cal-up-list','home-recent-tx','dash-recent','dist-cat','dist-met'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
 }
-
-async function removeTransacao(id) {
-  const { error } = await sb
-    .from('transacoes')
-    .delete()
-    .eq('id', id);
-  if (error) throw error;
+async function changeSummaryMonth(value) {
+  if(!value) return;
+  const previous=selectedMonth;selectedMonth=value;
+  try {await refreshFinancialData();} catch(error){selectedMonth=previous;document.getElementById('summary-month').value=previous;toast(error.message,'erro');}
+}
+async function saving(buttonId, action) {
+  const button=document.getElementById(buttonId);
+  if(button.disabled)return;
+  button.disabled=true;
+  try {await action();} catch(error){toast(error.message,'erro');} finally{button.disabled=false;}
 }
 
 function applySavedUIState() {
@@ -121,7 +88,7 @@ function applySavedUIState() {
 }
 
 /* ══ UTILS ══ */
-const R=v=>'R$\u00a0'+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const R=v=>(Number(v)<0?'−':'')+'R$\u00a0'+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const Cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
 const ML={pix:'Pix',cartao:'Cartão crédito',debito:'Cartão débito',dinheiro:'Dinheiro',boleto:'Boleto',ted:'TED/DOC'};
 const MB={pix:'b-g',cartao:'b-b',debito:'b-b',dinheiro:'b-a',boleto:'b-n',ted:'b-n'};
@@ -129,14 +96,17 @@ const EVC={salario:'var(--g-str)',extra:'var(--b-str)',fixo:'var(--r-str)',recor
 const EVL={salario:'Salário',extra:'Extra',fixo:'Gasto Fixo',recorrente:'Recorrente',vencimento:'Vencimento',outro:'Outro'};
 const CC=['#16a34a','#2563ab','#0891b2','#7c3aed','#b45309','#dc2626','#db2777','#0d9488','#65a30d','#4338ca'];
 
+function dashboardTotals(){
+  return summaryData?{rec:Number(summaryData.income),dep:Number(summaryData.expenses),sal:Number(summaryData.balance)}:{rec:0,dep:0,sal:0};
+}
 function totals(){
   return Finance.totals(TX);
 }
 
 /* ══ PAGE NAV ══ */
 const PM={
-  home:{t:'Home',s:'Bem-vindo de volta, Sr. Wayne'},
-  dashboard:{t:'Dashboard',s:'Visão geral · Abril 2025'},
+  home:{t:'Home',s:'Controle financeiro pessoal'},
+  dashboard:{t:'Dashboard',s:'Visão geral mensal'},
   transacoes:{t:'Transações',s:'Gerencie suas movimentações'},
   projetos:{t:'Projetos & Metas',s:'Seus objetivos financeiros'},
   calendario:{t:'Calendário Financeiro',s:'Eventos e datas importantes'},
@@ -247,8 +217,8 @@ function switchStab(id,el){
 
 /* ══ HOME ══ */
 function renderHome(){
-  document.getElementById('home-greeting').innerHTML=GREETINGS[Math.floor(Math.random()*GREETINGS.length)];
-  const{rec,dep,sal}=totals();
+  document.getElementById('home-greeting').textContent=sessionUser ? sessionUser.name : 'FinTrack';
+  const{rec,dep,sal}=dashboardTotals();
   document.getElementById('h-bal').textContent=R(sal);
   document.getElementById('h-in').textContent=R(rec);
   document.getElementById('h-out').textContent=R(dep);
@@ -257,7 +227,7 @@ function renderHome(){
 
 /* ══ DASHBOARD ══ */
 function renderDash(){
-  const{rec,dep,sal}=totals();
+  const{rec,dep,sal}=dashboardTotals();
   // hero
   document.getElementById('d-bal').textContent=R(sal);
   document.getElementById('d-in').textContent=R(rec);
@@ -265,8 +235,8 @@ function renderDash(){
   // kpi secondary
   document.getElementById('k-in').textContent=R(rec);
   document.getElementById('k-out').textContent=R(dep);
-  const rate=rec>0?Math.round(((rec-dep)/rec)*100):0;
-  document.getElementById('k-rate').textContent=rate+'%';
+  const rate=summaryData?.savings_rate;
+  document.getElementById('k-rate').textContent=rate===null||rate===undefined?'Não aplicável':rate+'%';
   // monthly bars
   ['mb-in','mb-out','mb-net'].forEach(id=>{
     const vals={['mb-in']:rec,['mb-out']:dep,['mb-net']:sal};
@@ -279,7 +249,7 @@ function renderDash(){
     document.getElementById('mb-net-b').style.width=Math.round(Math.min(100,Math.max(0,(sal/max)*100)))+'%';
   },120);
   // comparison
-  const diff=sal-5200; // simulated previous month
+  const diff=Number(summaryData?.balance_change||0);
   const cmp=document.getElementById('cmp-val');
   cmp.textContent=(diff>=0?'+':'')+R(Math.abs(diff));
   cmp.className='cmp-val '+(diff>=0?'pos':'neg');
@@ -292,15 +262,15 @@ function renderDash(){
 
 function renderDashRecent(){
   const el=document.getElementById('dash-recent');
-  const list=[...TX].reverse().slice(0,6);
+  const list=[...TX].slice(0,6);
   if(!list.length){el.innerHTML='<div style="padding:24px;text-align:center;color:var(--tx-3);font-size:13px;font-weight:500">Sem transações registradas</div>';return}
   el.innerHTML=list.map(t=>{
     const r=t.tipo==='receita';
     return `<div class="rtx-item">
       <div class="rtx-dot" style="background:${r?'var(--g-str)':'var(--r-str)'}"></div>
       <div class="rtx-info">
-        <div class="rtx-name">${t.desc}</div>
-        <div class="rtx-meta">${t.data} · ${Cap(t.cat)}</div>
+        <div class="rtx-name">${esc(t.desc)}</div>
+        <div class="rtx-meta">${t.data} · ${esc(Cap(t.cat))}</div>
       </div>
       <span class="badge ${r?'b-g':'b-r'}" style="font-size:10px">${r?'Receita':'Despesa'}</span>
       <div class="rtx-val ${r?'pos':'neg'}">${r?'+':'−'}${R(t.val)}</div>
@@ -311,9 +281,10 @@ function renderDashRecent(){
 let mChart=null;
 function rebuildMonthlyChart(){
   const{rec,dep}=totals();
-  const labels=MN.slice(0,4);
-  const rData=[4200,5800,6100,rec];
-  const dData=[3100,3400,2800,dep];
+  const labels=(summaryData?.history||[]).map(h=>h.month);
+  const rData=(summaryData?.history||[]).map(h=>Number(h.income));
+  const dData=(summaryData?.history||[]).map(h=>Number(h.expenses));
+  if(typeof Chart==='undefined')return;
   const ctx=document.getElementById('ch-m');
   if(mChart) mChart.destroy();
   mChart=new Chart(ctx,{
@@ -346,7 +317,7 @@ function renderStrip(){
 
 function renderTxList(){
   const el=document.getElementById('tx-list');
-  let list=[...TX].reverse();
+  let list=[...TX];
   if(activeFilter!=='todos') list=list.filter(t=>t.tipo===activeFilter||t.met===activeFilter);
   if(!list.length){
     el.innerHTML=`<div class="empty"><div class="empty-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="empty-title">Nenhuma transação</div><div class="empty-sub">Adicione sua primeira movimentação financeira</div><button class="btn btn-primary btn-sm" style="margin-top:4px" onclick="openTxModal()">+ Adicionar agora</button></div>`;
@@ -359,20 +330,20 @@ function renderTxList(){
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="${r?'M8 13V3M4 7l4-4 4 4':'M8 3v10M4 9l4 4 4-4'}" stroke="${r?'var(--g-7)':'var(--r-7)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="tx-main">
-        <div class="tx-name">${t.desc}</div>
+        <div class="tx-name">${esc(t.desc)}</div>
         <div class="tx-meta">
           <span class="badge ${r?'b-g':'b-r'}">${r?'Receita':'Despesa'}</span>
-          <span class="badge ${MB[t.met]||'b-n'}">${ML[t.met]||Cap(t.met)}</span>
-          <span class="badge b-n">${Cap(t.cat)}</span>
+          <span class="badge ${MB[t.met]||'b-n'}">${esc(ML[t.met]||Cap(t.met))}</span>
+          <span class="badge b-n">${esc(Cap(t.cat))}</span>
         </div>
       </div>
       <div class="tx-date">${t.data}</div>
       <div class="tx-amount ${r?'pos':'neg'}">${r?'+':'−'}${R(t.val)}</div>
       <div class="tx-acts">
-        <button class="act-btn edit" onclick="openTxModal(${t.id})" title="Editar">
+        <button class="act-btn edit" onclick="openTxModal('${t.id}')" title="Editar">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M9.5 1.5l2 2L4 11H2v-2L9.5 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button class="act-btn del" onclick="deleteTx(${t.id})" title="Excluir">
+        <button class="act-btn del" onclick="deleteTx('${t.id}')" title="Excluir">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2h4v1.5M5.5 6v4M7.5 6v4M3 3.5l.7 7.5h5.6l.7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -404,7 +375,7 @@ function openTxModal(id,preType){
   } else {
     document.getElementById('tx-title').textContent='Nova Transação';
     document.getElementById('tx-submit').textContent='Adicionar';
-    document.getElementById('f-data').valueAsDate=new Date();
+    document.getElementById('f-data').value=localDate();
     if(preType){selType_=preType;refreshTypeTog();}
   }
   document.getElementById('ov-tx').classList.add('open');
@@ -424,11 +395,11 @@ function refreshTypeTog(){
 }
 async function submitTx(){
   const desc=document.getElementById('f-desc').value.trim();
-  const val=parseFloat(document.getElementById('f-val').value);
+  const val=document.getElementById('f-val').value.replace(',','.');
   let ok=true;
   ['e-tipo','e-desc','e-val'].forEach(id=>document.getElementById(id).textContent='');
   ['f-desc','f-val'].forEach(id=>document.getElementById(id).classList.remove('err'));
-  const errors = Finance.validateTransaction({desc, val, tipo: selType_});
+  const errors = Finance.validateTransaction({desc, val:Number(val), tipo: selType_});
   for (const field of ['tipo', 'desc', 'val']) {
     if (errors[field]) {
       document.getElementById('e-' + field).textContent = errors[field];
@@ -437,7 +408,8 @@ async function submitTx(){
     }
   }
   if(!ok) return;
-  const rec={desc,val,tipo:selType_,met:document.getElementById('f-met').value,cat:document.getElementById('f-cat').value,data:document.getElementById('f-data').value||new Date().toISOString().slice(0,10)};
+  const rec={desc,val,tipo:selType_,met:document.getElementById('f-met').value,cat:document.getElementById('f-cat').value,data:document.getElementById('f-data').value||localDate()};
+  const button=document.getElementById('tx-submit');if(button.disabled)return;button.disabled=true;
   try{
     if(editTxId){
       await updateTransacao(editTxId, rec);
@@ -450,25 +422,17 @@ async function submitTx(){
     }
     saveData();
     closeTxModal();
-    renderAll();
+    await refreshFinancialData();
   }catch(e){
     console.error('Erro ao salvar transação:', e);
-    toast('Erro ao salvar no banco de dados.','erro');
-  }
+    toast(e.message,'erro');
+  } finally {button.disabled=false;}
 }
 function deleteTx(id){
   const t=TX.find(x=>x.id===id);if(!t)return;
-  conf_('Excluir transação',`Excluir "${t.desc}"?`,async()=>{
-    try{
-      await removeTransacao(id);
-      const row=document.getElementById('tr-'+id);
-      if(row){row.classList.add('removing');setTimeout(()=>{TX=TX.filter(x=>x.id!==id);renderAll()},300)}
-      else{TX=TX.filter(x=>x.id!==id);renderAll()}
-      toast('Transação removida.','trash');
-    }catch(e){
-      console.error('Erro ao remover transação:', e);
-      toast('Erro ao remover do banco de dados.','erro');
-    }
+  conf_('Excluir transação',`Excluir "${esc(t.desc)}"?`,async()=>{
+    try {await removeTransacao(id);await refreshFinancialData();toast('Transação removida.','trash');}
+    catch(error){toast(error.message,'erro');}
   });
 }
 
@@ -496,20 +460,19 @@ function openGoalModal(id){
   document.getElementById('ov-goal').classList.add('open');
 }
 function closeGoalModal(){document.getElementById('ov-goal').classList.remove('open')}
-function submitGoal(){
-  const nome=document.getElementById('g-nome').value.trim();
-  document.getElementById('e-gnome').textContent='';
-  if(!nome){document.getElementById('e-gnome').textContent='Informe um nome.';return}
-  const alvo=parseFloat(document.getElementById('g-alvo').value)||10000;
-  const atual=parseFloat(document.getElementById('g-atual').value)||0;
-  const emoji=document.getElementById('g-emoji').value.trim()||'🎯';
-  if(editGoalId){const i=GOALS.findIndex(g=>g.id===editGoalId);if(i>-1)GOALS[i]={...GOALS[i],emoji,nome,alvo,atual};toast('Meta atualizada!')}
-  else{GOALS.push({id:nextId++,emoji,nome,alvo,atual});toast('Meta criada!')}
-  closeGoalModal();renderGoals();
+async function submitGoal(){
+  await saving('goal-submit',async()=>{
+    const body={name:document.getElementById('g-nome').value.trim(),target:document.getElementById('g-alvo').value.replace(',','.'),current:(document.getElementById('g-atual').value||'0').replace(',','.'),emoji:document.getElementById('g-emoji').value.trim()||null};
+    await FinTrackApi.request('/goals'+(editGoalId?'/'+editGoalId:''),{method:editGoalId?'PATCH':'POST',body:JSON.stringify(body)});
+    closeGoalModal();await refreshFinancialData();toast('Meta salva.');
+  });
 }
 function deleteGoal(id){
   const g=GOALS.find(x=>x.id===id);if(!g)return;
-  conf_('Excluir meta',`Excluir "${g.nome}"?`,()=>{GOALS=GOALS.filter(x=>x.id!==id);renderGoals();toast('Meta removida.','trash')});
+  conf_('Excluir meta',`Excluir "${esc(g.nome)}"?`,async()=>{
+    try {await FinTrackApi.request('/goals/'+id,{method:'DELETE'});await refreshFinancialData();toast('Meta removida.','trash');}
+    catch(error){toast(error.message,'erro');}
+  });
 }
 function renderGoals(){
   const el=document.getElementById('goals-grid');
@@ -518,26 +481,26 @@ function renderGoals(){
     return;
   }
   el.innerHTML=GOALS.map(g=>{
-    const pct=Math.min(100,Math.round((g.atual/g.alvo)*100));
+    const pct=Math.round((g.atual/g.alvo)*1000)/10;
     const done=pct>=100;
     const barCls=done?'gf-done':pct>=70?'gf-high':pct>=35?'gf-mid':'gf-low';
     return `<div class="goal-card">
       ${done?'<div class="goal-done-badge">✓ Concluído</div>':''}
       <div class="goal-card-top">
-        <span class="goal-emoji">${g.emoji||'🎯'}</span>
+        <span class="goal-emoji">${esc(g.emoji||'🎯')}</span>
         <div class="goal-acts">
-          <button class="act-btn edit" onclick="openGoalModal(${g.id})" title="Editar"><svg width="12" height="12" viewBox="0 0 13 13" fill="none"><path d="M9.5 1.5l2 2L4 11H2v-2L9.5 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="act-btn del" onclick="deleteGoal(${g.id})" title="Excluir"><svg width="12" height="12" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2h4v1.5M5.5 6v4M7.5 6v4M3 3.5l.7 7.5h5.6l.7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="act-btn edit" onclick="openGoalModal('${g.id}')" title="Editar"><svg width="12" height="12" viewBox="0 0 13 13" fill="none"><path d="M9.5 1.5l2 2L4 11H2v-2L9.5 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="act-btn del" onclick="deleteGoal('${g.id}')" title="Excluir"><svg width="12" height="12" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2h4v1.5M5.5 6v4M7.5 6v4M3 3.5l.7 7.5h5.6l.7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
-      <div class="goal-name">${g.nome}</div>
+      <div class="goal-name">${esc(g.nome)}</div>
       <div class="goal-target">Meta: ${R(g.alvo)}</div>
       <div class="goal-prog-wrap">
         <div class="goal-prog-header">
           <span class="goal-prog-label">Progresso</span>
           <span class="goal-prog-pct ${done?'done':''}">${pct}%</span>
         </div>
-        <div class="goal-track"><div class="goal-fill ${barCls}" style="width:${pct}%"></div></div>
+        <div class="goal-track"><div class="goal-fill ${barCls}" style="width:${Math.min(100,pct)}%"></div></div>
       </div>
       <div class="goal-foot">
         <div><div class="goal-curr">Atual: <strong>${R(g.atual)}</strong></div><div class="goal-rem">${done?'🎉 Objetivo atingido!':'Faltam '+R(g.alvo-g.atual)}</div></div>
@@ -572,9 +535,9 @@ function renderCal(){
   document.getElementById('cal-days').innerHTML=cells.map(c=>{
     const isT=c.cur&&c.d===today.getDate()&&calM===today.getMonth()&&calY===today.getFullYear();
     const evs=c.cur?(eMap[c.d]||[]):[];
-    const evH=evs.slice(0,2).map(e=>`<div class="cev cev-${e.tipo}" onclick="event.stopPropagation();openEditCal(${e.id})" title="${e.titulo}">${e.titulo}</div>`).join('');
+    const evH=evs.slice(0,2).map(e=>`<div class="cev cev-${e.tipo}" onclick="event.stopPropagation();openEditCal('${e.id}')" title="${esc(e.titulo)}">${esc(e.titulo)}</div>`).join('');
     const more=evs.length>2?`<div style="font-size:9px;color:var(--tx-3);padding:1px 4px;font-weight:600">+${evs.length-2}</div>`:'';
-    return `<div class="cal-day${c.cur?'':' other'}${isT?' today':''}" onclick="openCalModal('${calY}-${String(calM+1).padStart(2,'0')}-${String(c.d).padStart(2,'0')}')">
+    return `<div class="cal-day${c.cur?'':' other'}${isT?' today':''}" onclick="openCalModal('${new Date(calY,calM,c.cur?c.d:(cells.indexOf(c)<fd?c.d-dip:dim+c.d)).toLocaleDateString('en-CA')}')">
       <div class="cal-dn">${c.d}${isT?'<div class="today-pip"></div>':''}</div>
       <div class="cal-evs">${evH}${more}</div>
     </div>`;
@@ -589,20 +552,20 @@ function renderCalUp(){
     <div class="cal-up-item">
       <div class="cal-up-dot" style="background:${EVC[ev.tipo]}"></div>
       <div class="cal-up-info">
-        <div class="cal-up-title">${ev.titulo}${ev.val?' — '+R(ev.val):''}</div>
-        <div class="cal-up-sub">${new Date(ev.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long'})} · ${EVL[ev.tipo]}</div>
+        <div class="cal-up-title">${esc(ev.titulo)}${ev.val?' — '+R(ev.val):''}</div>
+        <div class="cal-up-sub">${new Date(ev.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long'})} · ${esc(EVL[ev.tipo])}</div>
       </div>
       <span class="badge b-n">${ev.data.slice(8)}</span>
       <div class="cal-up-acts">
-        <button class="act-btn edit" onclick="openEditCal(${ev.id})"><svg width="11" height="11" viewBox="0 0 13 13" fill="none"><path d="M9.5 1.5l2 2L4 11H2v-2L9.5 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="act-btn del" onclick="deleteCal(${ev.id})"><svg width="11" height="11" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2h4v1.5M5.5 6v4M7.5 6v4M3 3.5l.7 7.5h5.6l.7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="act-btn edit" onclick="openEditCal('${ev.id}')"><svg width="11" height="11" viewBox="0 0 13 13" fill="none"><path d="M9.5 1.5l2 2L4 11H2v-2L9.5 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="act-btn del" onclick="deleteCal('${ev.id}')"><svg width="11" height="11" viewBox="0 0 13 13" fill="none"><path d="M2 3.5h9M4.5 3.5V2h4v1.5M5.5 6v4M7.5 6v4M3 3.5l.7 7.5h5.6l.7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>`).join('');
 }
 function renderCalSum(){
-  const evs=CEVS.filter(ev=>{const dt=new Date(ev.data+'T12:00:00');return dt.getFullYear()===calY&&dt.getMonth()===calM&&ev.val});
-  const inc=evs.filter(e=>e.tipo==='salario'||e.tipo==='extra').reduce((a,e)=>a+e.val,0);
-  const exp=evs.filter(e=>e.tipo!=='salario'&&e.tipo!=='extra').reduce((a,e)=>a+e.val,0);
+  const evs=CEVS.filter(ev=>{const dt=new Date(ev.data+'T12:00:00');return dt.getFullYear()===calY&&dt.getMonth()===calM});
+  const inc=evs.filter(e=>e.tipo==='salario'||e.tipo==='extra').reduce((a,e)=>a+(e.val||0),0);
+  const exp=evs.filter(e=>e.tipo!=='salario'&&e.tipo!=='extra').reduce((a,e)=>a+(e.val||0),0);
   document.getElementById('cal-summary').innerHTML=`
     <div style="display:flex;flex-direction:column;gap:0">
       <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--br)"><span style="font-size:13px;color:var(--tx-2);font-weight:500">Total de eventos</span><span style="font-size:13px;font-weight:700;font-family:var(--fm);color:var(--tx-1)">${evs.length}</span></div>
@@ -619,7 +582,7 @@ function openCalModal(dateStr){
   ['ev-tit','ev-obs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ev-val').value='';
   ['e-evt','e-evt'].forEach(id=>document.getElementById(id).textContent='');
-  document.getElementById('ev-dat').value=dateStr||new Date().toISOString().slice(0,10);
+  document.getElementById('ev-dat').value=dateStr||localDate();
   document.getElementById('cal-title').textContent='Novo Evento';
   document.getElementById('cal-submit').textContent='Salvar evento';
   document.getElementById('ov-cal').classList.add('open');
@@ -643,48 +606,45 @@ function selEvT(t,el){
   el.classList.add('sel');
   document.getElementById('e-evt').textContent='';
 }
-function submitCal(){
-  const titulo=document.getElementById('ev-tit').value.trim();
-  let ok=true;
-  ['e-evt'].forEach(id=>document.getElementById(id).textContent='');
-  if(!selEvT_){document.getElementById('e-evt').textContent='Selecione o tipo.';ok=false}
-  if(!titulo){document.getElementById('e-evt').textContent='Informe um título.';document.getElementById('ev-tit').classList.add('err');ok=false}
-  else document.getElementById('ev-tit').classList.remove('err');
-  if(!ok) return;
-  const rec={tipo:selEvT_,titulo,data:document.getElementById('ev-dat').value||new Date().toISOString().slice(0,10),val:parseFloat(document.getElementById('ev-val').value)||0,obs:document.getElementById('ev-obs').value.trim()};
-  if(editCalId){const i=CEVS.findIndex(e=>e.id===editCalId);if(i>-1)CEVS[i]={...CEVS[i],...rec};toast('Evento atualizado!')}
-  else{CEVS.push({id:nextId++,...rec});toast('Evento criado!')}
-  closeCalModal();renderCal();
+async function submitCal(){
+  await saving('cal-submit',async()=>{
+    const value=document.getElementById('ev-val').value;
+    const body={title:document.getElementById('ev-tit').value.trim(),type:selEvT_,date:document.getElementById('ev-dat').value,value:value===''?null:value.replace(',','.'),notes:document.getElementById('ev-obs').value.trim()||null};
+    await FinTrackApi.request('/events'+(editCalId?'/'+editCalId:''),{method:editCalId?'PATCH':'POST',body:JSON.stringify(body)});
+    closeCalModal();await refreshFinancialData();toast('Evento salvo.');
+  });
 }
 function deleteCal(id){
   const ev=CEVS.find(x=>x.id===id);if(!ev)return;
-  conf_('Excluir evento',`Excluir "${ev.titulo}"?`,()=>{CEVS=CEVS.filter(x=>x.id!==id);renderCal();toast('Evento removido.','trash')});
+  conf_('Excluir evento',`Excluir "${esc(ev.titulo)}"?`,async()=>{
+    try {await FinTrackApi.request('/events/'+id,{method:'DELETE'});await refreshFinancialData();toast('Evento removido.','trash');}
+    catch(error){toast(error.message,'erro');}
+  });
 }
 
 /* ══ DISTRIBUTION ══ */
 let cCat=null,cMet=null;
 function renderDist(){
-  const deps=TX.filter(t=>t.tipo==='despesa');
-  const bC={};deps.forEach(t=>{bC[t.cat]=(bC[t.cat]||0)+t.val});
+  const bC=Object.fromEntries(Object.entries(summaryData?.categories||{}).map(([k,v])=>[k,Number(v)]));
   const cK=Object.keys(bC).sort((a,b)=>bC[b]-bC[a]);
   const cT=cK.reduce((a,k)=>a+bC[k],0)||1;
   document.getElementById('dist-cat').innerHTML=cK.map((k,i)=>{
     const p=Math.round((bC[k]/cT)*100);
-    return `<div class="dist-row"><div class="dist-dot" style="background:${CC[i%CC.length]}"></div><span class="dist-label">${Cap(k)}</span><div class="dist-bar"><div class="dist-bf" style="width:${p}%;background:${CC[i%CC.length]}"></div></div><span class="dist-amt">${R(bC[k])}</span></div>`;
+    return `<div class="dist-row"><div class="dist-dot" style="background:${CC[i%CC.length]}"></div><span class="dist-label">${esc(Cap(k))}</span><div class="dist-bar"><div class="dist-bf" style="width:${p}%;background:${CC[i%CC.length]}"></div></div><span class="dist-amt">${R(bC[k])}</span></div>`;
   }).join('');
   const ctx1=document.getElementById('ch-cat');
   if(cCat) cCat.destroy();
-  cCat=new Chart(ctx1,{type:'doughnut',data:{labels:cK.map(Cap),datasets:[{data:cK.map(k=>bC[k]),backgroundColor:CC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+R(c.raw)}}}}});
-  const bM={};TX.forEach(t=>{bM[t.met]=(bM[t.met]||0)+t.val});
+  if(typeof Chart!=='undefined')cCat=new Chart(ctx1,{type:'doughnut',data:{labels:cK.map(Cap),datasets:[{data:cK.map(k=>bC[k]),backgroundColor:CC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+R(c.raw)}}}}});
+  const bM=Object.fromEntries(Object.entries(summaryData?.methods||{}).map(([k,v])=>[k,Number(v)]));
   const mK=Object.keys(bM).sort((a,b)=>bM[b]-bM[a]);
   const mT=mK.reduce((a,k)=>a+bM[k],0)||1;
   document.getElementById('dist-met').innerHTML=mK.map((k,i)=>{
     const p=Math.round((bM[k]/mT)*100);
-    return `<div class="dist-row"><div class="dist-dot" style="background:${CC[i%CC.length]}"></div><span class="dist-label">${ML[k]||Cap(k)}</span><div class="dist-bar"><div class="dist-bf" style="width:${p}%;background:${CC[i%CC.length]}"></div></div><span class="dist-amt">${R(bM[k])}</span></div>`;
+    return `<div class="dist-row"><div class="dist-dot" style="background:${CC[i%CC.length]}"></div><span class="dist-label">${esc(ML[k]||Cap(k))}</span><div class="dist-bar"><div class="dist-bf" style="width:${p}%;background:${CC[i%CC.length]}"></div></div><span class="dist-amt">${R(bM[k])}</span></div>`;
   }).join('');
   const ctx2=document.getElementById('ch-met');
   if(cMet) cMet.destroy();
-  cMet=new Chart(ctx2,{type:'doughnut',data:{labels:mK.map(k=>ML[k]||Cap(k)),datasets:[{data:mK.map(k=>bM[k]),backgroundColor:CC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+R(c.raw)}}}}});
+  if(typeof Chart!=='undefined')cMet=new Chart(ctx2,{type:'doughnut',data:{labels:mK.map(k=>ML[k]||Cap(k)),datasets:[{data:mK.map(k=>bM[k]),backgroundColor:CC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+R(c.raw)}}}}});
 }
 
 /* ══ RENDER ALL ══ */
@@ -880,7 +840,7 @@ function renderAll(){
 function renderHomeRecent(){
   const el = document.getElementById('home-recent-tx');
   if(!el) return;
-  const list = [...TX].reverse().slice(0,5);
+  const list = [...TX].slice(0,5);
   if(!list.length){
     el.innerHTML='<div style="padding:20px;text-align:center;color:var(--tx-3);font-size:13px;font-weight:500">Sem movimentações ainda</div>';
     return;
@@ -890,8 +850,8 @@ function renderHomeRecent(){
     return `<div class="rtx-item">
       <div class="rtx-dot" style="background:${r?'var(--g-str)':'var(--r-str)'}"></div>
       <div class="rtx-info">
-        <div class="rtx-name">${t.desc}</div>
-        <div class="rtx-meta">${t.data} · ${Cap(t.cat)}</div>
+        <div class="rtx-name">${esc(t.desc)}</div>
+        <div class="rtx-meta">${t.data} · ${esc(Cap(t.cat))}</div>
       </div>
       <div class="rtx-val ${r?'pos':'neg'}">${r?'+':'−'}${R(t.val)}</div>
     </div>`;
@@ -1020,7 +980,7 @@ calY = _now.getFullYear();
 async function init() {
   loadData();
   applySavedUIState();
-  await loadTransacoes();
-  renderAll();
+  // Financial data is loaded only after authentication.
+  document.getElementById('summary-month').addEventListener('change',event=>changeSummaryMonth(event.target.value));
 }
 init();

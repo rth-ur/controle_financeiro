@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-FROM base AS web
+FROM base AS static-legacy
 COPY src/ ./src/
 USER 10001:10001
 EXPOSE 8080
@@ -25,3 +25,8 @@ COPY src/ ./src/
 COPY tests/ ./tests/
 
 CMD ["sh", "-c", "python --version && node --version && python -m pytest -v -p no:cacheprovider && node tests/api.tests.js"]
+
+FROM nginxinc/nginx-unprivileged:1.28-alpine AS web
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY src/ /usr/share/nginx/html/
+EXPOSE 8080

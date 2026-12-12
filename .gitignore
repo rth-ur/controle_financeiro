@@ -4,3 +4,14 @@ Thumbs.db
 .venv/
 __pycache__/
 .pytest_cache/
+.env
+.env.*
+!.env.example
+.cache/
+.ruff_cache/
+reports/
+*.db
+*.sqlite
+node_modules/
+backups/
+imports/
