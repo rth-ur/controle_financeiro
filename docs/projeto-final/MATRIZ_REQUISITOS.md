@@ -1,5 +1,7 @@
 # Matriz de requisitos — FinTrack
 
+> A tabela inicial preserva a auditoria histórica. Para o estado após implementação autorizada, consulte a atualização ao final deste arquivo e o registro de execução. Código existente não equivale a homologação PostgreSQL/Docker ou aceite acadêmico.
+
 Data: 12/12/2026. Classificação da **base anterior à implementação**, não do estado futuro descrito nos planos. Fontes: [R1](../requisitos_professor/Requisito1.txt), [R2](../requisitos_professor/Requisito2.txt) e solicitação do usuário (U). Evidências de código e comandos: [auditoria](AUDITORIA_INICIAL.md) e [registro](REGISTRO_EXECUCAO.md).
 
 Legenda: **atendido** = evidência suficiente no escopo indicado; **parcialmente atendido** = existe parte, faltam elementos; **não atendido** = ausência constatada no repositório; **não verificado** = depende de inspeção/execução indisponível. P0 = indispensável para segurança, integridade ou avaliação; P1 = entrega e qualidade; P2 = melhoria/opcional. Repetições de R2 foram consolidadas. Exemplos de outros negócios não viraram requisitos do FinTrack.
@@ -54,3 +56,37 @@ Os sete documentos desta etapa fornecem auditoria e propostas. Não substituem B
 ## Evolução documental após a auditoria
 
 Foram produzidas minutas de [BRD](BRD.md), [ERS/SRS](ERS_SRS.md), [regras](REGRAS_NEGOCIO.md) e [rastreabilidade](RASTREABILIDADE.md). As linhas acima permanecem como fotografia da base auditada. Na situação documental atual, conteúdo de BRD/ERS e cronograma proposto estão parcialmente atendidos: existem minutas, mas faltam revisão/aceite, confirmações e exportação PDF. Não houve evolução de implementação, execução dos novos aceites, diagramas finais ou demonstração nesta etapa.
+
+## Estado após implementação autorizada
+
+Referência: 12/12/2026. Prioridades, critérios completos e fontes continuam nas linhas originais. Evidências executadas estão em [REGISTRO_EXECUCAO](REGISTRO_EXECUCAO.md). “Atendido” abaixo é limitado ao escopo explicitado, sem presumir aprovação do professor ou execução em produção.
+
+| IDs da matriz | Situação atual | Evidência verificável | Alteração/validação restante |
+|---|---|---|---|
+| BRD-01 a BRD-07 | parcialmente atendido | BRD.md com estrutura, RB, stakeholders por papéis, fluxos e critérios; regras em documento próprio | Revisão/aceite e confirmação de envolvidos; renderizar fluxo |
+| BRD-08 | não atendido | Markdown disponível; nenhum PDF final produzido | Exportar e revisar PDF |
+| SRS-01, SRS-02 | parcialmente atendido | ERS_SRS.md com 18 RF, 12 RNF e 24 TA | Aceite humano; medir RNFs e reconciliar diagramas finais |
+| PLN-01, PLN-02 | parcialmente atendido | PLANEJAMENTO.md relativo e registro de execução real | Confirmar calendário, responsáveis e divisão da equipe |
+| UML-01 a UML-04 | parcialmente atendido | Diagramas preliminares em ARQUITETURA_PROPOSTA.md | Finalizar quatro diagramas contra modelo real, inclusive tabelas auxiliares |
+| API-01 | atendido no fluxo local testado | FastAPI + src/api.js, auth.js e integração dos três recursos; smoke real Chromium | Repetir na stack PostgreSQL/Compose |
+| API-02 | atendido no fluxo local testado | Cadastro/login/logout na UI; testes HTTP e navegador | Revisão de acessibilidade completa pendente |
+| SEC-01, SEC-02, SEC-03 | atendido nos cenários automatizados | Argon2id/JWT/versionamento, erros redigidos, rate limit, ownership; testes de tokens, hashes e dois usuários | Concorrência PostgreSQL, HTTPS externo e auditoria ampliada não verificados |
+| CRUD-01, CRUD-02, CRUD-03 | parcialmente atendido | Cinco operações REST por entidade, testes HTTP CRUD/ownership; persistência após reload comprovada no navegador | Critério original exige também integração PostgreSQL; repetir ciclos UI completos de metas/eventos |
+| API-03 | parcialmente atendido | OpenAPI dos 23 métodos em 14 caminhos; schemas/exemplos/erros/Bearer; Swagger abriu offline no Chromium | Executar manualmente CRUD de cada entidade pelo Swagger na stack final |
+| TEC-01 | atendido | Backend Python/FastAPI executado localmente | Nenhuma mudança de stack necessária; professor permite linguagem livre |
+| ERR-01 | parcialmente atendido | Handlers 401/404/409/422/429/500/503; testes de redaction, rollback, falha de gravação UI | Indisponibilidade real PostgreSQL e matriz completa de falhas/rede |
+| TST-01, TST-02 | atendido localmente | Suítes Node e pytest legadas preservadas; mais de cinco testes de backend; resultados no registro | CI e repetição PostgreSQL pendentes, não alteram evidência local |
+| DB-01 | não verificado | Compose PostgreSQL 17, volume, healthcheck, init e migração configurados | Executar Docker, recriar serviços e comprovar persistência |
+| DB-02 | parcialmente atendido | SQLAlchemy 2 usado no CRUD; Alembic do zero e check metadata em SQLite; SQL PostgreSQL gerado offline | Executar migração e operações no PostgreSQL |
+| ARC-01, CODE-01 | atendido no backend implementado | Camadas proporcionais, regras fora das rotas, domínio sem HTTP/ORM; Ruff passou | Frontend legado segue com estado global e handlers inline; revisão humana recomendada |
+| DOC-01 | parcialmente atendido | README refeito com comandos, entidades, endpoints, testes, segurança/importação/backup e limites | Ensaio reproduzível em máquina limpa com Docker |
+| DOC-02 | parcialmente atendido | Especificações, arquitetura atualizada, decisões e rastreabilidade | Diagramas/documentos acadêmicos finais |
+| REP-01 | parcialmente atendido para esta entrega | Repositório existente; implementação local | Versão final publicada/acessível não comprovada; nenhum push realizado |
+| REP-02 | parcialmente atendido | Código e guia local disponíveis | Preparar entrega final após revisão |
+| EVD-01 | não atendido no formato final | Registro Markdown de comandos/resultados real | Documento profissional com prints, cabeçalho/rodapé, PDF/DOCX |
+| DEM-01 | não verificado | Smoke automatizado não é apresentação em sala | Ensaiar e apresentar solução final |
+| VAL-01 | parcialmente atendido | Metas, calendário, distribuição e câmbio preservados | Avaliação de criatividade cabe ao professor |
+| U-01 | parcialmente atendido | Frontend mantido, adapter HTTP, CRUDs e reload, assets locais; testes legados | Revisão completa de sete páginas, temas, teclado e mobile |
+| U-02 | parcialmente atendido | Docker/tests anteriores preservados, CI ampliada com PostgreSQL/Compose | Build e CI remotos não executados; Pages não suporta backend |
+
+Catálogo fixo (RF10/RN13) foi mantido deliberadamente; não se considera um CRUD de categorias personalizadas implementado. Nenhum banco remoto foi alterado, nenhum dado real importado e nenhum resultado Docker/CI foi inventado.

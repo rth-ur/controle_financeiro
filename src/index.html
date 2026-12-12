@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinTrack — Gestão Financeira</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 </head>
 <body>
 <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
@@ -633,16 +631,16 @@
         <div class="spanel active" id="sp-perfil"><p role="note">Configurações ampliadas são demonstrativas. Apenas tema e sessão estão integrados.</p>
           <div class="prof-head"><div class="prof-ava">BW</div><div><div class="prof-name">Usuário</div><div class="prof-role">Conta pessoal</div><button class="btn btn-ghost btn-xs" style="margin-top:8px">Alterar foto</button></div></div>
           <div class="sgroup"><div class="sg-title">Informações pessoais</div>
-            <div class="fg-row"><div class="fg"><label class="lbl">Nome completo</label><input class="inp" value="Usuário"></div><div class="fg"><label class="lbl">Apelido</label><input class="inp" value="Usuário"></div></div>
-            <div class="fg"><label class="lbl">E-mail</label><input class="inp" value="—" type="email"></div>
-            <div class="fg-row"><div class="fg"><label class="lbl">Telefone</label><input class="inp" value="+55 (11) 99999-0000"></div><div class="fg"><label class="lbl">CPF</label><input class="inp" value="000.000.000-00"></div></div>
+            <div class="fg-row"><div class="fg"><label class="lbl">Nome completo</label><input class="inp" id="profile-name" readonly></div><div class="fg"><label class="lbl">Apelido (demonstrativo)</label><input class="inp" disabled></div></div>
+            <div class="fg"><label class="lbl">E-mail</label><input class="inp" id="profile-email" readonly type="email"></div>
+            <div class="fg-row"><div class="fg"><label class="lbl">Telefone (demonstrativo)</label><input class="inp" disabled></div><div class="fg"><label class="lbl">CPF (demonstrativo)</label><input class="inp" disabled></div></div>
           </div>
           <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="toast('Perfil ampliado ainda não disponível.')">Salvar alterações</button></div>
         </div>
         <div class="spanel" id="sp-conta">
           <div class="sgroup"><div class="sg-title">Acesso e senha</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">E-mail</div><div class="sr-desc">—</div></div><button class="btn btn-ghost btn-xs">Alterar</button></div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">Senha</div><div class="sr-desc">Última alteração há 30 dias</div></div><button class="btn btn-ghost btn-xs">Alterar</button></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">Senha</div><div class="sr-desc">Troca de senha ainda não disponível</div></div><button class="btn btn-ghost btn-xs" disabled>Alterar</button></div>
           </div>
           <div class="sgroup"><div class="sg-title">Segurança</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Autenticação 2 fatores</div><div class="sr-desc">Proteção extra via app autenticador</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>

@@ -64,8 +64,14 @@ Documento de evidências: capa, versão/commit, cabeçalho e rodapé com pagina�
 
 Ensaio: subir ambiente preparado; login com conta fictícia; criar/ler/editar/excluir transação, meta e evento; recarregar; demonstrar isolamento com segunda conta; conferir dashboard e calendário; mostrar Swagger, tabelas/ORM/migrações e testes. Simular ausência de internet sem perder funções financeiras locais. Preparar imagens/dependências antes da aula e apresentar o câmbio como indisponível ou demonstrativo quando aplicável.
 
-## Contratos documentais dispon?veis ap?s esta etapa
+## Contratos documentais disponíveis após a especificação
 
-As minutas [BRD](BRD.md), [ERS](ERS_SRS.md), [regras](REGRAS_NEGOCIO.md) e [rastreabilidade](RASTREABILIDADE.md) orientam as etapas futuras. Adotar os IDs RF01?RF18, RNF01?RNF12, RN01?RN20 e TA01?TA24 nos commits e evid?ncias quando houver implementa??o. Revisar os contratos antes de iniciar c?digo.
+Registro histórico da etapa documental: minutas [BRD](BRD.md), [ERS](ERS_SRS.md), [regras](REGRAS_NEGOCIO.md) e [rastreabilidade](RASTREABILIDADE.md) produzidas para orientar a implementação posterior. IDs RF01–RF18, RNF01–RNF12, RN01–RN20 e TA01–TA24 devem acompanhar evidências reais.
 
-A etapa 1 tem minutas produzidas, mas ainda requer aceite, confirma??o de respons?veis/prazo e diagramas formais. Categorias ficam como cat?logo fixo consult?vel, sem CRUD pr?prio. Valores com fra??o de centavo s?o rejeitados; saldo mant?m sinal; dashboard usa m?s selecionado e seis meses reais; eventos contam inclusive sem valor. A revis?o do comportamento legado dever? seguir esses contratos, mantendo os testes e justificando suas altera??es.
+A etapa documental ainda requeria aceite, confirmação de responsáveis/prazo e diagramas formais. Categorias foram propostas como catálogo fixo consultável, sem CRUD próprio. Frações de centavo são rejeitadas; saldo mantém sinal; dashboard usa mês selecionado e seis meses reais; eventos contam inclusive sem valor. Revisões do legado devem seguir esses contratos e justificar alterações nos testes.
+
+## Resultado da etapa de implementação
+
+Autorização de código recebida na solicitação posterior. Foram implementados backend, migração, autenticação, três CRUDs, resumo, catálogos, erros, Swagger, importador e integração HTTP preservando o frontend. Compose/CI e README foram atualizados. Provas executadas e limites estão em [REGISTRO_EXECUCAO](REGISTRO_EXECUCAO.md); estados atuais em [MATRIZ_REQUISITOS](MATRIZ_REQUISITOS.md).
+
+O plano permanece aberto para homologação PostgreSQL/Docker, reinício de volume, backup/restauração, revisão de acessibilidade, carga, diagramas finais, PDF/DOCX/evidências profissionais e apresentação. Não houve acesso a banco remoto nem importação de dados pessoais. Nenhum push ou merge foi executado. Ajustes futuros devem manter os contratos e justificar mudanças de teste, sem usar SQLite como prova de compatibilidade PostgreSQL.

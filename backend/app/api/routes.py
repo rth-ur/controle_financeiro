@@ -27,6 +27,7 @@ from .schemas import (
 )
 from ..application.auth import AuthService
 from ..application.finance import FinanceService, summary, validate_range
+from ..domain.errors import AppError
 from ..domain.rules import CATEGORIES, METHODS
 from ..infrastructure.models import CalendarEvent, Goal, Transaction
 
@@ -204,5 +205,7 @@ def live():
 
 @router.get("/health/ready", tags=["Saúde"], response_model=HealthOut, summary="Verificar banco e schema")
 def ready(db=Depends(session)):
-    db.execute(text("SELECT version_num FROM alembic_version")).first()
+    versions = set(db.execute(text("SELECT version_num FROM alembic_version")).scalars())
+    if versions != {"0001"}:
+        raise AppError(503, "schema_not_ready", "Migrações pendentes ou incompatíveis.")
     return {"status": "ready"}

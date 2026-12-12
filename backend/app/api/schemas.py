@@ -72,6 +72,20 @@ class TokenOut(BaseModel):
 
 
 class TransactionCreate(Input):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "description": "Mercado",
+                    "value": "125.50",
+                    "type": "despesa",
+                    "method": "pix",
+                    "category": "alimentação",
+                    "date": "2026-12-12",
+                }
+            ]
+        }
+    )
     description: Description = Field(examples=["Compra do mês"])
     value: PositiveMoney = Field(examples=["125.50"])
     type: Kind
@@ -88,6 +102,9 @@ class TransactionCreate(Input):
 
 
 class GoalCreate(Input):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"name": "Reserva", "target": "5000.00", "current": "250.00"}]}
+    )
     name: Text100
     target: PositiveMoney = Field(examples=["5000.00"])
     current: Money = Decimal("0.00")
@@ -95,6 +112,11 @@ class GoalCreate(Input):
 
 
 class EventCreate(Input):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [{"title": "Conta de energia", "type": "vencimento", "date": "2026-12-20", "value": "80.00"}]
+        }
+    )
     title: Title
     type: EventKind
     date: CivilDate

@@ -1,5 +1,7 @@
 # FinTrack — Rastreabilidade de requisitos e aceitação
 
+> As tabelas 1 e 2 preservam o contrato planejado. A seção 4 registra implementação e validação atuais, com limites por teste de aceitação.
+
 Versão 0.1 — referência: 12/12/2026. Esta tabela relaciona a especificação futura, não comprova execução. Origem: [Requisito1](../requisitos_professor/Requisito1.txt), [Requisito2](../requisitos_professor/Requisito2.txt), [matriz inicial](MATRIZ_REQUISITOS.md) e solicitação do usuário (U). Identificadores de professor abaixo são os IDs de decomposição criados na matriz, não códigos fornecidos pelo professor.
 
 Definições: RB em [BRD](BRD.md), RN em [regras](REGRAS_NEGOCIO.md), RF/RNF e TA em [ERS/SRS](ERS_SRS.md). A01–A12 referem-se ao [planejamento](PLANEJAMENTO.md). Todos os TA são **planejados/não executados nesta etapa**. “N/A” indica que uma exigência documental/técnica não possui regra de negócio direta; não se inventa uma regra financeira para preencher a célula.
@@ -65,3 +67,30 @@ Definições: RB em [BRD](BRD.md), RN em [regras](REGRAS_NEGOCIO.md), RF/RNF e T
 Os dez RB estão decompostos na matriz da ERS. Todos os RF/RNF possuem TA associado; todas as RN têm origem/estado e aceite no catálogo. Requisitos documentais não passam a “atendidos” por constarem nesta tabela: BRD PDF, diagramas finais, divisão confirmada, evidências e demonstração ainda dependem de trabalho posterior.
 
 Para cada TA, registrar futuramente: requisito(s), commit, ambiente, executor confirmado, comando/ação, resultado esperado/obtido, status (aprovado/reprovado/bloqueado/não executado) e link da evidência sem credenciais. Falhas impedem aceite do requisito afetado; exceções exigem decisão explícita, não remoção do teste. Exemplos de outros temas e pedidos/clientes em R1 não foram transformados em requisitos do FinTrack.
+
+## 4. Implementação e evidências locais
+
+Ambiente: Windows, Python 3.13.5, Node 24.16.0, SQLite temporário e Chromium headless instalado pelo Playwright. Executor técnico: assistente nesta sessão, sem atribuir contribuição a integrantes. Nenhum commit foi criado pelo assistente; estado local inclui commit `cc71641` já encontrado durante o trabalho e alterações posteriores não publicadas. Comandos/resultados: [registro](REGISTRO_EXECUCAO.md). Não há execução PostgreSQL/Docker/CI remoto comprovada.
+
+| Professor / usuário | RB | RF/RNF | RN | Implementação efetiva | Validação e limite |
+|---|---|---|---|---|---|
+| API-02, SEC-01/02 | RB01 | RF01–RF03, RNF01 | RN01–RN03 | `application/auth.py`, `infrastructure/security.py`, `src/auth.js`, `src/api.js` | TA01/02: cadastro/login HTTP e browser aprovados; TA03: tokens inválidos/expirados/revogados e reload/logout testados; expiração automática UI por relógio não ensaiada integralmente |
+| SEC-03 | RB02 | RF04, RNF02 | RN04 | `OwnedRepository`, dependência `current_user` | TA04 aprovado para leitura/lista/alteração/exclusão dos três recursos e dados privados nos agregados nos cenários API |
+| CRUD-01 | RB03 | RF05, RF06 | RN05–RN08, RN14–RN17 | `models.Transaction`, `FinanceService`, rotas e adaptador frontend | TA05/09: CRUD, filtros, 105 registros e paginação testados; browser cria/edita/exclui/recarrega; PostgreSQL pendente |
+| CRUD-02 | RB05 | RF07 | RN10, RN12, RN16 | `models.Goal`, DTOs e serviço/rotas | TA06: CRUD API, progresso acima do alvo e criação/reload browser testados; ciclo inteiro na UI pendente |
+| CRUD-03 | RB06 | RF08, RF09 | RN08, RN11, RN12, RN16 | `models.CalendarEvent`, DTOs, rotas e calendário | TA07 parcial: CRUD API e criação/reload browser; navegação de todos os limites de calendário ainda não coberta |
+| Catálogos / domínio | RB04 | RF10 | RN13 | `domain/rules.py`, `/catalogs`, CHECKs | TA10 parcial: catálogo e rejeição de mutação/códigos testados; mudança de categoria e distribuição em UI exige ensaio |
+| Indicadores / valores | RB03, RB07 | RF11, RF12, RNF03 | RN05–RN09, RN20 | `application/finance.py`, Decimal, resumo real integrado | TA08/09: soma exata, saldo, histórico, percentuais e independência de paginação testados; mutações refletem no browser |
+| ERR-01, SEC-02 | RB08, RB09 | RF13, RNF04 | RN14, RN15 | schemas, handlers, rollback, `saving()` | TA11 parcial amplo: inválidos e PATCH protegidos testados; TA12 parcial: XSS em descrição no browser; TA13 parcial: 500/503 redigidos, rollback e formulário preservado em 503; falha real PostgreSQL/timeout e todos os campos XSS pendentes |
+| DB-01/02 | RB08 | RF14, RNF03, RNF07 | RN15, RN17 | ORM, revisão Alembic 0001, Compose/volume | TA14 parcialmente aprovado: migração SQLite/metadata/FK/CHECK/readiness e reload; reinício PostgreSQL e volume não verificados |
+| Segurança | RB01, RB02 | RNF01, RNF02 | RN02–RN04 | Argon2id, JWT e LoginBucket persistente | TA16 parcial: hash, JWT, respostas e sexta falha testados; limite IP sob carga/concorrência, deploy HTTPS e auditoria de logs completa pendentes |
+| API-03 | RB10 | RF18 | RN03, RN14, RN15 | OpenAPI/Bearer, exemplos e Swagger local | TA17 parcial: contrato automatizado e página offline verificados; CRUD completo via UI Swagger ainda não executado |
+| Migração controlada | RB08 | RF17 | RN17, RN18 | `application/importing.py`, `backend/import_data.py` | TA18: dry-run, inválido, idempotência, IDs duplicados e rollback testados com dados sintéticos; CLI/container e dados reais não executados |
+| U-01, VAL-01 | RB09 | RF15, RF16, RNF08, RNF10 | RN19, RN20 | Frontend preservado; preferências somente; câmbio legado; assets locais | TA19 parcial: reload, identidade, largura 390 e XSS; faltam matriz visual/teclado/contraste. TA20 parcial: testes legados de câmbio com transporte simulado e fluxos centrais sem chamadas externas; consulta real de câmbio não executada |
+| TST-01/02, U-02 | RB10 | RNF05, RNF11 | N/A | `backend/tests`, testes legados e workflow | TA15 aprovado localmente; CI remoto e PostgreSQL não executados |
+| ARC-01, CODE-01, TEC-01 | RB10 | RNF06 | N/A | Módulos proporcionais, ORM e Ruff | TA21: lint e revisão estrutural realizados; revisão humana pendente |
+| DB-01, DOC-01, U-02 | RB08, RB10 | RNF07, RNF10, RNF11 | RN15, RN19 | Compose, README, papéis separados e assets | TA22 bloqueado no ambiente: Docker ausente; não se comprovou build, restauração nem execução limpa offline |
+| BRD/SRS/PLN/UML/DOC/REP/EVD/DEM | RB10 | RNF12 | RN20 | Documentação Markdown atualizada | TA23 não concluído: PDF/DOCX, diagramas finais, pessoas/prazo, evidências profissionais, publicação e apresentação pendentes |
+| Desempenho | RB07, RB09 | RNF09 | RN07 | Consultas por owner/data e paginação | TA24 não executado; não há medições p95 nem ambiente de carga confirmado |
+
+Cobertura de um cenário não equivale ao aceite completo do TA. Estados parciais não são convertidos em aprovação por contagem de testes. As estimativas de desempenho da ERS continuam metas, não resultados.

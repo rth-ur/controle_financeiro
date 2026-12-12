@@ -237,7 +237,7 @@ def test_migration_matches_models(application):
     command.check(config)
 
 
-def test_unexpected_error_redacted(client, monkeypatch):
+def test_unexpected_error_redacted(client, monkeypatch, caplog):
     from backend.app.application.auth import AuthService
 
     def fail(*args):
@@ -251,3 +251,5 @@ def test_unexpected_error_redacted(client, monkeypatch):
     assert response.status_code == 500
     assert "SECRET" not in response.text and "SELECT" not in response.text
     assert response.json()["error"]["request_id"]
+    assert response.headers["Cache-Control"] == "no-store"
+    assert "SECRET" not in caplog.text and "SELECT password" not in caplog.text
