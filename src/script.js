@@ -54,7 +54,10 @@ async function refreshFinancialData() {
 }
 async function startSession(user) {
   sessionUser=user;
-  document.querySelectorAll('.uname,.prof-name').forEach(el=>el.textContent=user.name);
+  document.querySelectorAll('.uname,.prof-name,.udrop-name').forEach(el=>el.textContent=user.name);
+  document.querySelectorAll('.udrop-email').forEach(el=>el.textContent=user.email);
+  document.getElementById('profile-name').value=user.name;
+  document.getElementById('profile-email').value=user.email;
   document.querySelectorAll('.ava,.prof-ava').forEach(el=>el.textContent=user.name.slice(0,2).toUpperCase());
   document.getElementById('summary-month').value=selectedMonth;
   await refreshFinancialData();
@@ -64,6 +67,13 @@ function endSession() {
   document.querySelectorAll('.ov.open').forEach(el=>el.classList.remove('open'));
   document.querySelectorAll('[id^="ov-"]').forEach(el=>el.classList.remove('open'));
   confCb=null; editTxId=editGoalId=editCalId=null;
+  renderAll(); renderGoals(); renderCal(); renderDist();
+  [mChart,cCat,cMet].forEach(chart=>chart?.destroy());
+  mChart=cCat=cMet=null;
+  closeUDrop();
+  document.querySelectorAll('.uname,.prof-name,.udrop-name,.udrop-email,.ava,.prof-ava').forEach(el=>el.textContent='—');
+  document.querySelectorAll('#ov-tx input,#ov-goal input,#ov-cal input,#profile-name,#profile-email').forEach(el=>el.value='');
+  document.getElementById('conf-msg').textContent='';
   ['tx-list','goals-grid','cal-days','cal-up-list','home-recent-tx','dash-recent','dist-cat','dist-met'].forEach(id=>{const el=document.getElementById(id);if(el)el.replaceChildren();});
 }
 async function changeSummaryMonth(value) {
@@ -251,7 +261,7 @@ function renderDash(){
   // comparison
   const diff=Number(summaryData?.balance_change||0);
   const cmp=document.getElementById('cmp-val');
-  cmp.textContent=(diff>=0?'+':'')+R(Math.abs(diff));
+  cmp.textContent=(diff>=0?'+':'−')+R(Math.abs(diff));
   cmp.className='cmp-val '+(diff>=0?'pos':'neg');
   document.querySelector('.cmp-txt').textContent=diff>=0?'vs mês anterior: saldo maior':'vs mês anterior: saldo menor';
   // recent
@@ -430,7 +440,7 @@ async function submitTx(){
 }
 function deleteTx(id){
   const t=TX.find(x=>x.id===id);if(!t)return;
-  conf_('Excluir transação',`Excluir "${esc(t.desc)}"?`,async()=>{
+  conf_('Excluir transação',`Excluir "${t.desc}"?`,async()=>{
     try {await removeTransacao(id);await refreshFinancialData();toast('Transação removida.','trash');}
     catch(error){toast(error.message,'erro');}
   });
@@ -469,7 +479,7 @@ async function submitGoal(){
 }
 function deleteGoal(id){
   const g=GOALS.find(x=>x.id===id);if(!g)return;
-  conf_('Excluir meta',`Excluir "${esc(g.nome)}"?`,async()=>{
+  conf_('Excluir meta',`Excluir "${g.nome}"?`,async()=>{
     try {await FinTrackApi.request('/goals/'+id,{method:'DELETE'});await refreshFinancialData();toast('Meta removida.','trash');}
     catch(error){toast(error.message,'erro');}
   });
@@ -593,7 +603,7 @@ function openEditCal(id){
   document.querySelectorAll('.ev-topt').forEach(o=>o.classList.toggle('sel',o.getAttribute('data-ev')===ev.tipo));
   document.getElementById('ev-tit').value=ev.titulo;
   document.getElementById('ev-dat').value=ev.data;
-  document.getElementById('ev-val').value=ev.val||'';
+  document.getElementById('ev-val').value=ev.val??'';
   document.getElementById('ev-obs').value=ev.obs||'';
   document.getElementById('cal-title').textContent='Editar Evento';
   document.getElementById('cal-submit').textContent='Salvar';
@@ -616,7 +626,7 @@ async function submitCal(){
 }
 function deleteCal(id){
   const ev=CEVS.find(x=>x.id===id);if(!ev)return;
-  conf_('Excluir evento',`Excluir "${esc(ev.titulo)}"?`,async()=>{
+  conf_('Excluir evento',`Excluir "${ev.titulo}"?`,async()=>{
     try {await FinTrackApi.request('/events/'+id,{method:'DELETE'});await refreshFinancialData();toast('Evento removido.','trash');}
     catch(error){toast(error.message,'erro');}
   });

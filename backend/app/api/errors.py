@@ -11,6 +11,14 @@ from ..domain.errors import AppError
 logger = logging.getLogger("fintrack")
 
 
+def unexpected_error_response(request, exc):
+    # Never log exception repr or traceback: driver exceptions may contain bind values.
+    logger.error(
+        "unexpected_error type=%s request_id=%s", type(exc).__name__, getattr(request.state, "request_id", "-")
+    )
+    return error_response(request, 500, "internal_error", "Não foi possível concluir a operação.")
+
+
 def error_response(request, status, code, message, details=None, headers=None):
     identifier = getattr(request.state, "request_id", str(uuid4()))
     return JSONResponse(
@@ -57,8 +65,4 @@ def install_handlers(app):
 
     @app.exception_handler(Exception)
     async def unexpected(request, exc):
-        # Log classification/correlation only. Exception repr can contain SQL bind values.
-        logger.error(
-            "unexpected_error type=%s request_id=%s", type(exc).__name__, getattr(request.state, "request_id", "-")
-        )
-        return error_response(request, 500, "internal_error", "Não foi possível concluir a operação.")
+        return unexpected_error_response(request, exc)

@@ -4,7 +4,7 @@
   "description": "Plataforma web de gestão financeira pessoal",
   "scripts": {
     "test": "node --test tests/*.tests.js",
-    "check": "node --check src/finance.js && node --check src/script.js"
+    "check": "node --check src/finance.js && node --check src/script.js && node --check src/api.js && node --check src/auth.js"
   },
   "keywords": [
     "financeiro",

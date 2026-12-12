@@ -66,3 +66,24 @@ Referência: 12/12/2026. Estado: propostas documentadas, sem aprovação formal 
 | D18 | Tratar exportação acadêmica separadamente de exportação financeira da aplicação | Markdown agora; PDF/DOCX profissionais depois. BRD PDF segue obrigatório e pendente |
 
 Riscos adicionais: limites de sessão/senha podem afetar usabilidade (revisar em A01); categorias legadas fora do catálogo podem exigir correção manual na prévia (A08); validação de desempenho sem máquina definida não é reproduzível (A09). A especificação concreta permite revisão, mas não implica concordância de stakeholders não consultados.
+
+## Decisões da implementação autorizada
+
+O pedido posterior de implementar o backend autoriza esta etapa; substitui a restrição de não codificar das etapas documentais. Referência da sessão: 12/12/2026. Não se presume aprovação do professor, participantes ou cronograma.
+
+| ID | Decisão aplicada | Evidência / consequência |
+|---|---|---|
+| D19 | FastAPI/Python conforme arquitetura; frontend vanilla preservado | Backend modular, cliente HTTP pequeno; sem framework frontend novo |
+| D20 | Catálogo fixo D11/RN13, sem CRUD de categorias | `/catalogs`, validação e CHECK; personalização continua fora do escopo |
+| D21 | Dinheiro em strings JSON e Decimal, rejeição de frações de centavo | Evita perda antes da validação; frontend usa Number apenas para visualização |
+| D22 | Sessão em memória e revogação de todos os tokens por logout | Reload pede login; sem refresh, cookie ou token em storage |
+| D23 | Limites de login no banco, locks e upsert PostgreSQL | Compartilha contadores entre processos; teste de concorrência PostgreSQL pendente; limpeza de buckets antigos ainda não automatizada |
+| D24 | Dois papéis de banco e API não publicada | Init somente em volume vazio; rotação de segredo exige atualizar papel existente |
+| D25 | Catálogos, Chart/fontes e Swagger disponíveis localmente | Câmbio é dependência externa restante; imagens/dependências precisam ser preparadas antes de ficar offline |
+| D26 | Importação local versionada, explícita, atômica e idempotente por digest | Nenhum dado real exportado/importado; arquivos alterados exigem reconciliação, IDs antigos não viram PKs |
+| D27 | SQLite como verificação local complementar | Não substitui PostgreSQL, Docker, locks concorrentes, recuperação de volume ou backup |
+| D28 | CI preservada e ampliada; Pages opt-in | Pages não hospeda FastAPI/PostgreSQL; execução remota do workflow ainda não comprovada |
+| D29 | Ajustar dois testes legados cujo contrato foi corrigido | Saldo negativo conserva sinal; apenas preferências em localStorage. Não se removeram casos para ocultar falhas |
+| D30 | Configurações legadas simuladas identificadas como demonstrativas | Sem alegar foto, senha, plano ou notificações implementados |
+
+Riscos remanescentes: Docker ausente impede homologação da stack final; versões fixadas não equivalem a auditoria CVE; publicações externas exigem HTTPS e política operacional; frontend mantém handlers inline e estado global legado, sem CSP estrita; limites de sessão impactam usabilidade; paginação completa no cliente pode custar memória com grandes volumes; medições RNF09/TA24 não realizadas. PDF, diagramas finais, evidências profissionais e responsáveis continuam pendentes. Essas pendências não são apresentadas como requisitos atendidos.

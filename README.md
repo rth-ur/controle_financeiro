@@ -1,281 +1,154 @@
-<div align="center">
+# FinTrack
 
-<h1>FinTrack</h1>
-<p><strong>Gestão financeira pessoal — inteligente, visual e sem dependências.</strong></p>
+Aplicação de controle financeiro pessoal com frontend HTML/CSS/JavaScript, API REST FastAPI e PostgreSQL. Mantém transações, metas, calendário, dashboard, distribuição e conversor de câmbio do projeto original.
 
-<p>
-  <img alt="status" src="https://img.shields.io/badge/status-em%20desenvolvimento-orange?style=flat-square">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square">
-  <img alt="ci" src="https://img.shields.io/github/actions/workflow/status/wadsonsamuelov/controle_financeiro/ci.yml?label=CI%2FCD&style=flat-square">
-  <img alt="html" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-  <img alt="js" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
-  <img alt="supabase" src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white">
-</p>
+Esta versão usa autenticação real e dados privados por usuário. Supabase e localStorage deixaram de ser fontes dos dados financeiros; localStorage guarda apenas preferências de aparência. As chaves financeiras antigas não são apagadas nem importadas automaticamente.
 
-</div>
+## Executar com Docker Compose
 
----
-
-## Por que usar o FinTrack?
-
-A maioria das pessoas sabe que precisa controlar as finanças. Poucas realmente fazem isso — porque as ferramentas disponíveis são ou complexas demais, ou pagas, ou exigem cadastro em serviços que ninguém confia.
-
-**O FinTrack resolve isso.**
-
-É uma aplicação web completa que roda direto no navegador. Sem instalar nada. Sem pagar nada. Sem depender de um app de terceiro que some depois. Você abre, cadastra suas movimentações e em segundos tem um painel com tudo que precisa saber sobre sua saúde financeira.
-
-> Saldo disponível. Receitas vs despesas. Metas de economia. Cotação do dólar em tempo real. Calendário de vencimentos. Tudo em um único lugar, com uma interface que não envergonha.
-
-Se você já quis parar de usar planilha mas nunca encontrou uma alternativa gratuita e decente — essa é ela.
-
----
-
-## Funcionalidades
-
-| Módulo | O que faz |
-|---|---|
-| **Home** | Painel de boas-vindas com saldo, ações rápidas e últimas movimentações |
-| **Dashboard** | KPIs (receita, despesa, taxa de poupança), gráfico histórico de 6 meses e resumo mensal |
-| **Transações** | Cadastro, edição e exclusão de receitas e despesas com filtros por tipo e método de pagamento |
-| **Projetos & Metas** | Criação de objetivos financeiros com progresso visual em barra |
-| **Calendário** | Eventos financeiros por data (salário, gastos fixos, vencimentos, recorrências) |
-| **Distribuição** | Análise de gastos por categoria e por método de pagamento via gráficos de pizza |
-| **Câmbio** | Cotações em tempo real (USD, EUR, BTC) + conversor de moedas com swap |
-| **Configurações** | Perfil, conta, aparência, notificações, preferências financeiras, privacidade e plano |
-| **Tema** | Modo claro e escuro com persistência |
-| **Persistência** | Transações sincronizadas via Supabase; metas e eventos salvos em `localStorage` |
-
----
-
-## Stack técnica
-
-| Camada | Tecnologia | Detalhes |
-|---|---|---|
-| Estrutura | HTML5 | SPA sem framework, roteamento manual via JS |
-| Estilo | CSS3 | Custom properties, grid, modo escuro nativo |
-| Lógica | JavaScript (ES2022) | Vanilla JS, async/await, sem bundler |
-| Gráficos | Chart.js 4.4 | Bar e doughnut charts via CDN |
-| Backend | Supabase | Banco PostgreSQL gerenciado, SDK JS v2 |
-| Câmbio | AwesomeAPI | REST público para cotações BRL/USD/EUR/BTC |
-| Tipografia | Plus Jakarta Sans + JetBrains Mono | Google Fonts |
-| CI/CD | GitHub Actions | Testes + deploy automático no GitHub Pages |
-| Hospedagem | GitHub Pages | Deploy disparado a cada push na `main` |
-
----
-
-## Arquitetura
-
-O FinTrack é uma **SPA (Single Page Application)** construída sem framework. O roteamento é feito via JavaScript puro com a função `goto()`, que ativa/desativa seções `div.page` conforme a navegação.
-
-```
-controle_financeiro/
-├── src/
-│   ├── index.html          # Shell da aplicação — todo o HTML vive aqui
-│   ├── script.js           # Toda a lógica: estado, CRUD, gráficos, API calls
-│   └── style.css           # Design system via CSS custom properties
-├── tests/
-│   └── api.tests.js        # Testes de integração da API de câmbio
-├── .github/
-│   └── workflows/
-│       └── ci.yml          # Pipeline: test → deploy
-├── package.json
-└── README.md
-```
-
-### Fluxo de dados
-
-```
-Usuário
-  │
-  ├─ Transações ──► Supabase (PostgreSQL)  ← fonte de verdade para TX
-  │                      ↓
-  │              loadTransacoes() na inicialização
-  │
-  ├─ Metas / Eventos ──► localStorage  ← persistência local
-  │
-  └─ Câmbio ──► AwesomeAPI REST  ← chamada sob demanda
-```
-
-### Estado da aplicação
-
-O estado global é mantido em variáveis module-level (`TX`, `GOALS`, `CEVS`) e sincronizado com Supabase (transações) e `localStorage` (demais dados). Não há gerenciador de estado externo — o re-render é acionado diretamente após cada mutação via funções de render (`renderTxList`, `renderGoals`, etc.).
-
----
-
-## Como rodar localmente
-
-O projeto não precisa de build. Basta servir o diretório `src/`:
-
-```bash
-# Com Python
-python -m http.server 8080 --directory src
-
-# Com Node.js (npx)
-npx serve src
-
-# Com VS Code — instale a extensão Live Server e abra index.html
-```
-
-Acesse em `http://localhost:8080`.
-
-> As transações são salvas no Supabase configurado. Para usar sua própria instância, edite `SUPABASE_URL` e `SUPABASE_KEY` no início de `src/script.js`.
-
----
-
-## Testes
-
-### Artefatos da segunda avaliação — 02/12/2026
-
-- [Checklist do que foi feito e pendências](docs/CHECKLIST.md)
-- [Cenários automatizados e manuais](docs/CENARIOS_TESTES.md)
-- [Relatório local dos testes](docs/evidencias/testes.txt)
-- [Etapas do pipeline e demonstração de CI/CD](docs/CI_CD.md)
-- [Observabilidade aplicada ao FinTrack](docs/OBSERVABILIDADE.md)
-- [Material de apoio à apresentação](docs/APRESENTACAO.md)
-- [Roteiro completo com falas e demonstrações](docs/ROTEIRO_COMPLETO.md)
-- [Modelo de e-mail de entrega](docs/ENTREGA_EMAIL.md)
-
-As regras compartilhadas entre navegador e testes estão em `src/finance.js`.
-Para verificar a sintaxe, execute `npm run check`. No Windows, use `npm.cmd`
-caso o PowerShell bloqueie o script `npm.ps1`.
-
-Os testes executam as regras financeiras e o adaptador de câmbio com transporte simulado, sem acessar os serviços reais:
-### Docker: site e testes
-
-No Windows, abra o Docker Desktop com o mecanismo de contêineres Linux. Na
-raiz do projeto, confirme que `docker info --format '{{.OSType}}'` retorna
-`linux` e que `docker compose version` informa a versão do Compose.
-
-Valide a configuração e inicie o site:
-
-```bash
-docker compose config --quiet
-docker compose up -d --build --wait --wait-timeout 60 web
-```
-
-Acesse http://localhost:8080. O servidor fica em segundo plano, com verificação
-de saúde e reinício automático enquanto o Docker estiver funcionando.
-Use `docker compose ps` para conferir, `docker compose logs -f web` para os logs
-e `docker compose down` para parar e remover o contêiner e a rede do projeto.
-Após editar o site, repita o comando
-com `--build`. Chart.js, Supabase e cotações mantêm as dependências externas
-da aplicação; os testes usam simulações e funcionam sem rede.
-
-Se a porta 8080 estiver ocupada, ajuste a porta publicada no PowerShell:
+Pré-requisitos: Docker Engine/Desktop com Compose v2 e Python 3 para gerar a configuração local. No Windows, execute na raiz do repositório pelo PowerShell. Prepare imagens e dependências com internet antes da apresentação.
 
 ```powershell
-$env:FINTRACK_PORT = '8081'
-docker compose up -d --wait --wait-timeout 60 web
+python scripts/configure_env.py
+docker compose config --quiet
+docker compose up -d --build --wait web
+docker compose ps -a
 ```
 
-Nesse caso, acesse http://localhost:8081. Para manter a porta entre sessões,
-coloque `FINTRACK_PORT=8081` em um arquivo `.env` na raiz do projeto.
+O gerador cria `.env` com segredos aleatórios, sem imprimir valores ou sobrescrever arquivo existente. Alternativamente, copie `.env.example` e substitua todos os placeholders por valores aleatórios locais; senhas na URL devem ser codificadas para URL (o gerador usa hexadecimal). Nunca versione `.env`.
 
-### Pytest
+- Aplicação: http://localhost:8080
+- Swagger com autorização Bearer: http://localhost:8080/docs
+- OpenAPI: http://localhost:8080/openapi.json
+- Readiness: http://localhost:8080/api/v1/health/ready
 
-Com Docker Desktop aberto, execute as duas suítes em um ambiente isolado:
+Crie uma conta na tela inicial: nome, email e senha de 15 a 128 caracteres. Não há conta padrão, senha compartilhada ou dados fictícios pré-carregados. Use dados sintéticos na demonstração. O token dura 15 minutos e fica apenas na memória; recarregar a página exige novo login. Sair revoga os tokens anteriores daquela conta.
 
-```bash
-docker compose run --build --rm tests
+O PostgreSQL usa volume persistente; `migrate` aplica Alembic antes de iniciar a API. Apenas o Nginx está exposto, em `127.0.0.1:8080`. API e banco ficam na rede interna. O papel `fintrack_app` tem permissões DML; migrações usam `fintrack_admin`. O script de criação de papéis roda somente na inicialização de um volume vazio.
+
+```powershell
+docker compose stop
+docker compose start
+docker compose down
 ```
 
-A primeira construção baixa as dependências; a execução dos testes não usa rede.
+Esses comandos preservam o volume. Não use `down -v` para encerrar uma apresentação com dados a preservar. Mudanças de senha no `.env` não alteram automaticamente os papéis de um volume existente.
 
-No Windows, execute `.\apresentar-docker.cmd` para construir e rodar os testes
-no Docker ou `.\apresentar-testes.cmd` para rodá-los localmente.
-Veja o roteiro e as explicações em [APRESENTACAO.md](APRESENTACAO.md).
+**Limite de validação desta entrega:** Docker e PostgreSQL não estão instalados no ambiente utilizado. Os comandos acima estão configurados, mas o build, a inicialização, o reinício do volume e a execução PostgreSQL devem ser verificados em máquina com Docker. A integração local foi executada com SQLite isolado, sem substituir esse aceite.
 
-Requisitos: Python 3.10+ e Node.js 20+ no PATH. O pytest executa o JavaScript
-real da aplicação com um ambiente simulado, sem acessar Supabase ou AwesomeAPI.
+## Estrutura e tecnologias
 
-```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest -v
+```text
+backend/
+  app/
+    api/             rotas, schemas, dependências e handlers
+    application/     autenticação, operações financeiras e importação
+    domain/          regras e erros independentes de HTTP/ORM
+    infrastructure/  SQLAlchemy, repositórios, sessões e criptografia
+    static/          Swagger UI local e licença
+    config.py        variáveis de ambiente validadas
+    main.py          composição da aplicação
+  migrations/        revisões Alembic
+  tests/             testes HTTP, segurança, integridade e importação
+  import_data.py     importação local explícita, dry-run por padrão
+src/                 frontend existente e adaptador HTTP
+deploy/              Nginx e inicialização do papel PostgreSQL
+scripts/             configuração e smoke test de navegador
+docs/projeto-final/   requisitos, arquitetura, decisões e evidências de execução
 ```
 
-A suíte cobre saldo, receitas e despesas, formatação em reais, persistência
-local e conversão de moedas (incluindo valores inválidos). Os testes não
-substituem testes visuais em um navegador. Também são executados no GitHub Actions.
+Python 3.13; FastAPI; SQLAlchemy 2; PostgreSQL 17; Alembic; Pydantic; PyJWT/HS256; Argon2id; Pytest; Nginx e Docker Compose. Dependências Python resolvidas e fixadas em `backend/requirements*.txt`; arquivos `.in` registram dependências diretas. Chart.js 4.4.1, fontes e Swagger UI estão locais com licenças. Câmbio continua dependente de AwesomeAPI, com tratamento de indisponibilidade.
 
-Os testes validam a integração com a API de câmbio (AwesomeAPI):
+## API
 
-```bash
-npm test
-# ou diretamente:
-node --test tests/api.tests.js
-node tests/api.tests.js
-```
+Prefixo `/api/v1`. Dinheiro entra e sai como **string decimal**, por exemplo `"125.50"`; frações de centavo, negativos, NaN, expoentes e números JSON são rejeitados. Datas usam `YYYY-MM-DD`. IDs são UUIDs gerados pelo servidor. Todas as rotas financeiras exigem Bearer e derivam o proprietário do token, nunca de `user_id` enviado pelo cliente.
 
----
-
-## CI/CD
-
-O pipeline é definido em [.github/workflows/ci.yml](.github/workflows/ci.yml) e roda automaticamente em todo push e pull request para `main`:
-
-```
-push → main
-  │
-  ├─ [test]   Sintaxe e testes automatizados (Node 24)
-  ├─ [test]   Testes de integração (Node 20)
-  │
-  └─ [deploy] Upload do diretório src/ → GitHub Pages
-               (só executa se os testes passarem)
-```
-
----
-
-## Variáveis de ambiente
-
-Não há arquivo `.env`. As credenciais do Supabase estão diretamente em `script.js` com a chave `publishable` (segura para uso client-side, conforme [documentação do Supabase](https://supabase.com/docs/guides/api/api-keys)).
-
-Para produção com sua própria instância:
-
-| Variável | Onde alterar | Descrição |
+| Método | Caminho | Finalidade |
 |---|---|---|
-| `SUPABASE_URL` | `src/script.js:7` | URL do projeto Supabase |
-| `SUPABASE_KEY` | `src/script.js:8` | Chave anon/publishable |
+| POST | `/auth/register` | Cadastro, 201 |
+| POST | `/auth/login` | JWT e perfil mínimo, 200 |
+| GET | `/auth/me` | Usuário autenticado |
+| POST | `/auth/logout` | Revogação por versão de sessão, 204 |
+| POST / GET | `/transactions` | Criar / listar movimentações |
+| GET / PATCH / DELETE | `/transactions/{id}` | Detalhar / alterar / excluir |
+| POST / GET | `/goals` | Criar / listar metas |
+| GET / PATCH / DELETE | `/goals/{id}` | Detalhar / alterar / excluir |
+| POST / GET | `/events` | Criar / listar eventos |
+| GET / PATCH / DELETE | `/events/{id}` | Detalhar / alterar / excluir |
+| GET | `/catalogs` | Treze categorias e seis métodos fixos |
+| GET | `/dashboard/summary?month=2026-12` | Totais, seis meses reais e distribuições |
+| GET | `/health/live`, `/health/ready` | Processo e banco/schema |
 
----
+Listas retornam `items`, `total`, `limit` e `offset`; limite padrão 20, máximo 100. Transações aceitam filtros `type`, `method`, `date_from`, `date_to`; eventos aceitam `type` e intervalo de datas. PATCH exige ao menos um campo e não aceita alteração de ID/proprietário. POST retorna 201; exclusão retorna 204; recurso inexistente ou de outro usuário retorna 404. Swagger detalha schemas, filtros, exemplos, autenticação e respostas 401/409/422/429/500/503.
 
-## Schema do banco (Supabase)
+O catálogo de categorias é somente leitura, conforme D11/RN13. Não há CRUD de categorias personalizadas nesta modelagem. Metas e eventos planejados não alteram saldo. Alterações/exclusões de transações recalculam indicadores. Saldo pode ser negativo; percentuais sem base retornam `null`. Valores por registro usam `NUMERIC(14,2)`; cálculos do backend usam Decimal.
 
-A tabela `transacoes` no PostgreSQL:
+## Desenvolvimento e testes
 
-```sql
-create table transacoes (
-  id    bigint generated always as identity primary key,
-  desc  text        not null,
-  val   numeric     not null,
-  tipo  text        not null,  -- 'receita' | 'despesa'
-  met   text,                  -- 'pix' | 'cartao' | 'dinheiro' | 'boleto' | 'ted' | 'debito'
-  cat   text,                  -- 'alimentação' | 'moradia' | 'transporte' | ...
-  data  date        not null
-);
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
+npm.cmd run check
+npm.cmd test
+.venv/Scripts/python.exe -m pytest backend/tests tests -v -p no:cacheprovider
+.venv/Scripts/python.exe -m ruff check backend scripts
 ```
 
----
+Em Linux/macOS, use `.venv/bin/python`, `npm` e os equivalentes de variáveis de ambiente. Não é necessário `npm install` para o frontend ou a suíte Node.
 
-## Contribuindo
+Sem `TEST_DATABASE_URL`, os testes de backend criam banco SQLite temporário e aplicam Alembic. Para testar PostgreSQL com Compose:
 
-1. Fork o repositório
-2. Crie uma branch: `git checkout -b feature/minha-melhoria`
-3. Commit suas mudanças: `git commit -m 'feat: adiciona X'`
-4. Push: `git push origin feature/minha-melhoria`
-5. Abra um Pull Request
+```powershell
+docker compose run --build --rm tests
+docker compose run --build --rm backend-tests
+```
 
-Siga o padrão [Conventional Commits](https://www.conventionalcommits.org/) nas mensagens.
+O segundo comando usa `db-test`, banco descartável independente do banco da aplicação. Fora de Docker, `TEST_DATABASE_URL` deve apontar para banco local dedicado cujo nome termine em `_test`. Os testes usam schema aleatório e o removem ao encerrar; nunca aponte para dados reais.
 
----
+Teste real de navegador, sem serviços remotos:
 
-## Licença
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD/.cache/browsers"
+.venv/Scripts/python.exe -m playwright install chromium
+.venv/Scripts/python.exe -m scripts.smoke_browser
+```
 
-Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
+O smoke inicia API e frontend em porta local aleatória com banco temporário; testa cadastro/login, movimentação, meta/evento, reload, saldo, XSS, erro de envio, logout, largura móvel e Swagger offline. Fecha o servidor e descarta somente os dados sintéticos criados pelo próprio teste.
 
----
-https://github.com/rth-ur
-<div align="center">
-  <sub>Feito por <a href="https://github.com/wadsonsamuelov">Arthur Clemente</a></sub>
-  <sub> e <a href="https://github.com/rth-ur">Wadson Samuel</a></sub>
-  <sub> e <a href="https://github.com/rth-ur">Wendel Nascimento</a></sub>
-</div>
+Para executar apenas Python com PostgreSQL local já preparado, configure `DATABASE_URL` e `JWT_SECRET`, execute `alembic -c backend/alembic.ini upgrade head` com papel de migração e `uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000` com papel da aplicação. O frontend precisa do proxy `/api` e `/docs` descrito em `deploy/nginx.conf`; abrir HTML por `file://` não equivale ao full-stack.
+
+## Importação e backup
+
+Nenhum dado remoto ou pessoal foi migrado. O importador aceita JSON versão 1 preparado explicitamente com `source` e listas `transactions`, `goals`, `events`. Cada entrada contém `legacy_id` textual e `data` no schema de criação da API. Veja [guia de importação](docs/projeto-final/IMPORTACAO.md). O padrão é dry-run, com contagens/somas; aplicação exige confirmação do UUID do proprietário. Transação atômica e digest por usuário evitam repetição do mesmo lote. Um arquivo modificado é um lote diferente e exige reconciliação manual.
+
+Backup local (contém dados privados; mantenha fora do Git):
+
+```powershell
+New-Item -ItemType Directory -Force backups
+docker compose exec -T db pg_dump -U fintrack_admin -d fintrack -Fc -f /tmp/fintrack.dump
+docker compose cp db:/tmp/fintrack.dump backups/fintrack.dump
+```
+
+Valide restauração apenas no banco descartável `db-test`, nunca sobre o banco de uso:
+
+```powershell
+docker compose --profile backend-tests up -d --wait db-test
+docker compose cp backups/fintrack.dump db-test:/tmp/fintrack.dump
+docker compose exec -T db-test pg_restore -U fintrack_test -d fintrack_test --no-owner --no-privileges /tmp/fintrack.dump
+```
+
+Use um `db-test` vazio para esse ensaio e confira contagens/somas. Restauração ainda não executada nesta entrega.
+
+## Segurança, limitações e CI
+
+Senhas Argon2id com salt; JWT de curta duração validando assinatura, algoritmo, emissor, público, expiração e versão; 404 para dados de terceiros; erros sem SQL/credenciais; CORS fechado por padrão. Rate limit persistente: cinco falhas por par IP/email e cinquenta tentativas por IP em quinze minutos. O proxy substitui o IP encaminhado; não exponha a porta da API com confiança irrestrita em proxies. Para publicação externa, configurar HTTPS, proxy confiável, backup e operação; a configuração atual destina-se à apresentação local.
+
+Configurações ampliadas (foto, senha, notificações, plano etc.) continuam demonstrativas e não devem ser apresentadas como implementadas. Não há refresh token, recuperação de senha, recorrência automática, notificações ou integração bancária. Não foi feita certificação de segurança nem varredura CVE completa. Acessibilidade completa, desempenho, Docker/PostgreSQL, recuperação de backup e entrega acadêmica final ainda exigem validação registrada.
+
+GitHub Actions preserva as suítes anteriores e adiciona backend com PostgreSQL e smoke Compose. Não houve execução remota deste workflow nesta sessão. Deploy Pages exige `ENABLE_STATIC_PAGES=true`; Pages hospeda somente arquivos estáticos e não executa este backend. A aplicação full-stack deve ser demonstrada via Compose ou hospedagem apropriada.
+
+Resultados e limitações: [registro de execução](docs/projeto-final/REGISTRO_EXECUCAO.md), [matriz](docs/projeto-final/MATRIZ_REQUISITOS.md), [rastreabilidade](docs/projeto-final/RASTREABILIDADE.md), [planejamento](docs/projeto-final/PLANEJAMENTO.md), [BRD](docs/projeto-final/BRD.md) e [ERS/SRS](docs/projeto-final/ERS_SRS.md). Documentos antigos de apresentação representam versões anteriores.
+
+## Autoria e licença
+
+Projeto original de Wadson Samuel e Arthur Clemente, conforme créditos preexistentes. Esta seção não atribui contribuições individuais da adequação acadêmica. O `package.json` declara MIT, mas não há arquivo LICENSE do projeto nesta cópia; confirmar sua formalização com os autores. Assets de terceiros mantêm suas licenças junto aos arquivos.

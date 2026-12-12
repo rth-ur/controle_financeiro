@@ -207,3 +207,15 @@ sequenceDiagram
 ```
 
 Na versão final, completar diagrama de classes com User/Goal/CalendarEvent e atributos, DER com constraints, casos de uso UML e sequências de leitura, atualização, exclusão e rollback; revisar contra o código efetivamente entregue.
+
+## Arquitetura implementada — atualização da etapa autorizada
+
+As seções anteriores registram a proposta. A solicitação posterior do usuário autorizou implementação; não constitui aceite acadêmico do professor. A estrutura efetiva está em `backend/app/{api,application,domain,infrastructure}`. O domínio não importa HTTP/ORM; rotas recebem DTOs, serviços coordenam regras/transações e repositórios aplicam proprietário. A fábrica de rotas elimina repetição mecânica dos três CRUDs, sem criar hierarquia de abstrações.
+
+Entidades ORM: User, Transaction, Goal, CalendarEvent; auxiliares LoginBucket (HMAC de IP/email, contadores) e ImportBatch (digest por proprietário). Categorias/métodos são catálogos fixos com CHECK no banco, sem entidade Category mutável. IDs UUID; dinheiro NUMERIC(14,2); datas DATE; timestamps UTC; FKs RESTRICT. Excluir registro financeiro não exclui outras entidades; não existe endpoint de exclusão de conta. Índices por proprietário/data/ID ou proprietário/criação/ID apoiam consultas paginadas estáveis.
+
+Nginx serve frontend e proxy de mesma origem. PostgreSQL 17 usa volume; serviço Alembic conclui antes da API. Papel de aplicação com DML e papel administrativo separado para migração. API roda sem root, sem porta publicada; UI em loopback. Swagger e assets visuais locais. Apenas câmbio consulta serviço externo. `backend/migrations/versions/0001_initial.py` é revisão explícita congelada; aplicação não usa create_all.
+
+JWT HS256 de 15 minutos, versão revogável por usuário, Argon2id (64 MiB, três iterações, paralelismo 1), nenhuma credencial em DTO de saída. Token apenas em memória; reload pede login. Campos desconhecidos, owner e IDs em DTO de entrada são rejeitados. Estado e DOM financeiros são limpos no logout; texto interpolado é escapado. Navegação e layout existentes foram preservados.
+
+Implementação verificada em testes HTTP e Chromium com SQLite temporário; PostgreSQL/Compose dependem de execução posterior. Diagramas anteriores continuam preliminares: revisão final deve incluir também as duas tabelas auxiliares e o proxy. [README](../../README.md) contém comandos e endpoints atuais.

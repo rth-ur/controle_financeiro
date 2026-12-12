@@ -50,23 +50,42 @@ Não iniciar código sem autorização. Não encerrar M2 sem testes de acesso cr
 
 Se o prazo confirmado for insuficiente, preservar P0: BRD/ERS, login seguro, CRUD das três entidades, ORM/PostgreSQL Docker, Swagger, erros, testes e evidências. Reduzir apenas melhorias opcionais e explicitar escopo, sem remover funções existentes para abreviar a entrega.
 
-## Revis?o ap?s especifica??o de neg?cio e software
+## Revisão após especificação de negócio e software
 
-BRD.md, ERS_SRS.md, REGRAS_NEGOCIO.md e RASTREABILIDADE.md foram produzidos nesta etapa documental. A01 avan?ou para minuta, sem aceite formal e sem aferi??o de esfor?o. A02 continua pendente: os fluxos e desenhos preliminares n?o substituem os quatro diagramas finais. O total 104?174 h ? a estimativa original do escopo completo; n?o ? estimativa de esfor?o restante. Reestimar ap?s revis?o de A01 e confirma??o da equipe.
+Registro histórico: BRD.md, ERS_SRS.md, REGRAS_NEGOCIO.md e RASTREABILIDADE.md foram produzidos na etapa documental. A01 avançou para minuta, sem aceite formal ou medição de esforço. A02 continuava pendente: fluxos preliminares não substituem quatro diagramas finais. O total 104–174 h é a estimativa original completa, não esforço restante. Reestimar após revisão e confirmação da equipe.
 
-| Atividade | Refinamento necess?rio pela ERS | Sa?da adicional obrigat?ria |
+| Atividade | Refinamento necessário pela ERS | Saída adicional obrigatória |
 |---|---|---|
-| A01 | Revisar cat?logo fixo, limites de campos, senha/sess?o e RN01?RN20 | Decis?es confirmadas; nenhuma aprova??o presumida |
-| A02 | Contratos de cat?logo, resumo por m?s e erros; diagramas dos quatro objetos | Correspond?ncia com RF01?RF18 |
-| A03 | Resolver impedimentos Python/Docker da auditoria; baseline legado | Resultado real e ambiente documentado |
-| A04 | NUMERIC/DATE, UUID, ownership, constraints e unidade de trabalho | TA11/TA14; precis?o de agregados independente de pagina??o |
-| A05 | Expira??o/revoga??o e rate limit com contadores persistidos | TA01?TA04/TA16; pol?tica revisada antes de codificar |
-| A06 | Cat?logos somente leitura, CRUDs e seis meses de hist?rico real | TA05?TA10/TA17; sem novo CRUD de categorias |
-| A07 | Login real, DOM seguro, estados de erro e acessibilidade | TA12/TA13/TA19; preservar recursos existentes |
-| A08 | Definir formato de importa??o e autoriza??o de origem; corrigir c?lculos legados | TA18 e reconcilia??o expl?cita |
-| A09 | Automatizar aceites de seguran?a/dados e executar TA24 | M?quina de medi??o confirmada; metas n?o apresentadas como medidas |
-| A10 | Assets offline, CI com PostgreSQL e recupera??o de backup | TA15/TA20/TA22 |
-| A11 | Exportar BRD em PDF e preparar DOCX/PDF posteriores; revisar documentos finais | TA23; cabe?alho/rodap?, diagramas e evid?ncias reais |
-| A12 | Confirmar divis?o e agenda final; ensaiar demo | TA23 e todos os aceites obrigat?rios aprovados |
+| A01 | Revisar catálogo, campos, senha/sessão e RN01–RN20 | Decisões confirmadas |
+| A02 | Contratos, modelo e quatro diagramas | Correspondência com RF01–RF18 |
+| A03 | Ambiente Python/Docker e baseline legado | Resultados reais registrados |
+| A04 | NUMERIC/DATE, UUID, ownership e constraints | TA11/TA14; agregados independentes da paginação |
+| A05 | Expiração, revogação e rate limit persistido | TA01–TA04/TA16 |
+| A06 | Catálogos somente leitura e histórico real | TA05–TA10/TA17; sem CRUD de categorias |
+| A07 | Login, DOM seguro, erros e acessibilidade | TA12/TA13/TA19 |
+| A08 | Formato/origem autorizada de importação e cálculos | TA18 e reconciliação |
+| A09 | Segurança, dados e carga | TA24; máquina de medição confirmada |
+| A10 | Assets offline, CI PostgreSQL e backup | TA15/TA20/TA22 |
+| A11 | PDF/DOCX, diagramas e evidências profissionais | TA23; revisão visual |
+| A12 | Confirmar divisão/agenda e ensaiar demo | Aceites obrigatórios aprovados |
 
-Os refinamentos detalham o escopo estimado; n?o constituem promessa de absor??o sem custo. Rate limit persistido, acessibilidade e importa??o precisam ser considerados na reestimativa. Categorias personalizadas, refresh token, notifica??es e recorr?ncia autom?tica s?o mudan?as de escopo, n?o tarefas implicitamente adicionadas. A autoriza??o desta etapa cobre documentos, n?o implementa??o.
+Refinamentos não representam promessa sem custo. Rate limit, acessibilidade e importação precisam entrar na reestimativa. Categorias personalizadas, refresh token, notificações e recorrência automática são mudanças de escopo. Naquela etapa a autorização cobria documentos; a autorização posterior de implementação está registrada abaixo.
+
+## Acompanhamento da implementação autorizada
+
+Esta atualização prevalece sobre estados históricos acima. O usuário autorizou implementar a stack planejada. Execução técnica pelo assistente nesta sessão; revisão e responsáveis humanos continuam a confirmar. Não houve medição de horas reais nem definição de datas de entrega.
+
+| Atividade | Estado atual | Evidência / trabalho restante | Dependência | Estimativa restante |
+|---|---|---|---|---|
+| A01 | Minutas disponíveis | BRD/ERS usados; equipe, prazo e aceite humano pendentes | Revisão do usuário | A confirmar |
+| A02 | Contratos implementados; diagramas parciais | Atualizar quatro diagramas com modelo real | Revisão do modelo | A confirmar |
+| A03–A04 | Código/ambiente Python implementados; Docker não verificado | ORM, revisão 0001, testes locais; executar PostgreSQL/volume | Máquina com Docker | A confirmar |
+| A05–A06 | Implementados e testados localmente | Autenticação, ownership, CRUDs, agregados, erros/OpenAPI; repetir no PostgreSQL | A03–A04 | A confirmar |
+| A07 | Integração implementada | Smoke Chromium passou; ampliar revisão de acessibilidade/temas | API local | A confirmar |
+| A08 | Importador e regras implementados com dados sintéticos | Nenhum lote real autorizado; reconciliar somente se solicitado | Dono/origem confirmados para dados reais | A confirmar |
+| A09 | Parcialmente validado | Suítes locais e browser; PostgreSQL, concorrência, carga e matriz visual pendentes | Docker e máquina de medição | A confirmar |
+| A10 | Configurado; homologação pendente | Assets offline, CI e Compose; build/backup/restauração/CI real pendentes | A09 e Docker | A confirmar |
+| A11 | README e rastreabilidade atualizados | PDF/DOCX, diagramas finais e documento profissional de evidências pendentes | Execução Docker e revisão documental | A confirmar |
+| A12 | Não executado | Confirmar pessoas/agenda, ensaiar e realizar entrega | A11 | A confirmar |
+
+Próxima sequência: (1) executar Compose e suíte PostgreSQL; (2) testar reinício/backup/restauração e falhas de banco; (3) completar regressão visual, teclado e carga; (4) fechar diagramas e documentos acadêmicos; (5) ensaiar demonstração com dados sintéticos. Não converter estimativas originais em horas já realizadas. Responsáveis por cada etapa: a confirmar com o usuário/equipe. Nenhum marco M2–M5 é declarado encerrado apenas pelos testes SQLite.
