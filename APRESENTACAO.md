@@ -42,7 +42,7 @@ No terminal do VS Code, na pasta do projeto:
 .\apresentar-testes.cmd
 ```
 
-O comando mostra as versões, executa os 16 casos do pytest e depois os 5
+O comando mostra as versões, executa os 16 casos do pytest e depois os 12
 testes JavaScript existentes. Se uma suíte falhar, ele encerra com erro.
 As dependências já estão instaladas nesta máquina; a demonstração dos testes
 não precisa de internet, Docker ou conexão com o banco.

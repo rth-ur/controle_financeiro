@@ -6,6 +6,10 @@
 **/__pycache__
 **/*.pyc
 node_modules
-docs
 .env
 .env.*
+.cache
+.ruff_cache
+reports
+backups
+imports

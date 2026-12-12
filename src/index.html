@@ -12,10 +12,22 @@
 <link rel="stylesheet" href="style.css">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div id="shell">
+<section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+  <form id="auth-form" class="card auth-card">
+    <h1 id="auth-title">Entrar no FinTrack</h1>
+    <p>Controle suas finanças pessoais.</p>
+    <div id="auth-name-row" hidden><label for="auth-name">Nome</label><input class="inp" id="auth-name" autocomplete="name" maxlength="100"></div>
+    <label for="auth-email">Email</label><input class="inp" id="auth-email" type="email" autocomplete="username" required maxlength="254">
+    <label for="auth-password">Senha</label><input class="inp" id="auth-password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="auth-help">
+    <p id="auth-help">Novas contas: senha com 15 a 128 caracteres.</p>
+    <p id="auth-error" role="alert"></p>
+    <button id="auth-submit" class="btn btn-primary" type="submit">Entrar</button>
+    <button id="auth-switch" class="btn btn-ghost" type="button">Criar uma conta</button>
+  </form>
+</section>
+<div id="shell" hidden>
 
 <aside id="sidebar">
   <div class="brand">
@@ -84,15 +96,15 @@
     <div class="user-btn" id="user-btn" onclick="toggleUDrop(event)" title="Perfil">
       <div class="ava">BW</div>
       <div class="uinfo">
-        <div class="uname">Bruce Wayne</div>
-        <div class="uplan">Plano Pro · Ativo</div>
+        <div class="uname">Usuário</div>
+        <div class="uplan">Conta pessoal</div>
       </div>
       <svg class="u-chev" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="udrop" id="udrop">
       <div class="udrop-head">
         <div class="udrop-ava">BW</div>
-        <div><div class="udrop-name">Bruce Wayne</div><div class="udrop-email">bruce@wayne.com</div></div>
+        <div><div class="udrop-name">Usuário</div><div class="udrop-email">—</div></div>
       </div>
       <div class="udrop-sep"></div>
       <div class="udrop-item" onclick="openSettings('perfil');closeUDrop()"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Meu perfil</div>
@@ -100,7 +112,7 @@
       <div class="udrop-item" onclick="openSettings('notif');closeUDrop()"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2a5 5 0 0 1 5 5v2l1.5 2.5h-13L3 9V7a5 5 0 0 1 5-5zM6.5 13a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Notificações</div>
       <div class="udrop-item" onclick="openSettings('plano');closeUDrop()"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.6L14 6.3l-3 2.9.7 4.1L8 11.2l-3.7 2.1.7-4.1-3-2.9 4.2-.7L8 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Plano Pro</span><span style="margin-left:auto;font-size:9.5px;background:var(--g-bg);color:var(--g-txt);padding:2px 7px;border-radius:20px;font-weight:700;flex-shrink:0">Ativo</span></div>
       <div class="udrop-sep"></div>
-      <div class="udrop-item danger" onclick="closeUDrop();toast('Sessão encerrada. Até logo, Sr. Wayne!','trash')"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3H3v10h3M10 11l4-4-4-4M14 8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sair da conta</div>
+      <div class="udrop-item danger" onclick="closeUDrop();logout()"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3H3v10h3M10 11l4-4-4-4M14 8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sair da conta</div>
     </div>
   </div>
 </aside>
@@ -109,9 +121,9 @@
   <header id="topbar">
     <div class="tb-title-wrap">
       <div class="tb-title" id="pg-title">Home</div>
-      <div class="tb-sub" id="pg-sub">Bem-vindo de volta, Sr. Wayne</div>
+      <div class="tb-sub" id="pg-sub">Bem-vindo de volta, usuário</div>
     </div>
-    <div class="tb-acts">
+    <div class="tb-acts"><label for="summary-month">Período</label><input id="summary-month" type="month" class="inp" aria-label="Mês dos indicadores">
       <button class="btn btn-ghost btn-sm" onclick="openTxModal(null,'despesa')">
         <svg width="12" height="12" viewBox="0 0 13 13" fill="none"><path d="M6.5 11.5V1.5M1.5 6.5h10" stroke="var(--r-txt)" stroke-width="2" stroke-linecap="round"/></svg>
         Adicionar gasto
@@ -133,7 +145,7 @@
         <div class="hero-content">
           <div class="hero-top-row">
             <div class="hero-left">
-              <div class="hero-greeting">Olá, Sr. Wayne 👋</div>
+              <div class="hero-greeting">Olá, usuário 👋</div>
               <div class="hero-name" id="home-greeting">Bem-vindo de volta.</div>
               <div class="hero-sub">Aqui está um resumo do seu patrimônio hoje.</div>
             </div>
@@ -142,19 +154,19 @@
           <div class="hero-bal-wrap">
             <div class="hero-bal-label">Saldo disponível</div>
             <div class="hero-bal" id="h-bal">—</div>
-            <div class="hero-bal-trend">↑ 8,2% em relação ao mês anterior</div>
+            <div class="hero-bal-trend">Resumo do período selecionado</div>
           </div>
 
           <div class="hero-metrics">
             <div class="hero-metric">
-              <div class="hero-metric-label">Receitas · Abr</div>
+              <div class="hero-metric-label">Receitas</div>
               <div class="hero-metric-val pos" id="h-in">—</div>
-              <div class="hero-metric-chg">↑ 12% vs março</div>
+              <div class="hero-metric-chg">Dados registrados</div>
             </div>
             <div class="hero-metric">
-              <div class="hero-metric-label">Despesas · Abr</div>
+              <div class="hero-metric-label">Despesas</div>
               <div class="hero-metric-val neg" id="h-out">—</div>
-              <div class="hero-metric-chg">↑ 4% vs março</div>
+              <div class="hero-metric-chg">Dados registrados</div>
             </div>
           </div>
         </div>
@@ -241,19 +253,19 @@
 
     <div class="page" id="pg-dashboard">
       <div class="dash-hero">
-        <div class="dh-label">Saldo Total · Abril 2025</div>
+        <div class="dh-label">Saldo Total · Período selecionado</div>
         <div class="dh-bal" id="d-bal">—</div>
-        <div class="dh-trend">↑ 8,2% em relação ao mês anterior</div>
+        <div class="dh-trend">Resumo do período selecionado</div>
         <div class="dh-metrics">
           <div class="dh-m">
             <div class="dh-m-label">Receitas</div>
             <div class="dh-m-val pos" id="d-in">—</div>
-            <div class="dh-m-sub">↑ 12% vs março</div>
+            <div class="dh-m-sub">Dados registrados</div>
           </div>
           <div class="dh-m">
             <div class="dh-m-label">Despesas</div>
             <div class="dh-m-val neg" id="d-out">—</div>
-            <div class="dh-m-sub">↑ 4% vs março</div>
+            <div class="dh-m-sub">Dados registrados</div>
           </div>
         </div>
       </div>
@@ -262,7 +274,7 @@
         <div class="kpi k-g">
           <div class="kpi-top">
             <div class="kpi-ic kpi-ic-g"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M4 7l4-4 4 4" stroke="var(--g-7)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span class="kpi-badge kb-up">↑ 12%</span>
+            <span class="kpi-badge kb-up">Receitas</span>
           </div>
           <div class="kpi-label">Total de receitas</div>
           <div class="kpi-val c-g" id="k-in">—</div>
@@ -271,7 +283,7 @@
         <div class="kpi k-r">
           <div class="kpi-top">
             <div class="kpi-ic kpi-ic-r"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="var(--r-7)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span class="kpi-badge kb-dn">↑ 4%</span>
+            <span class="kpi-badge kb-dn">Despesas</span>
           </div>
           <div class="kpi-label">Total de despesas</div>
           <div class="kpi-val c-r" id="k-out">—</div>
@@ -280,7 +292,7 @@
         <div class="kpi k-b">
           <div class="kpi-top">
             <div class="kpi-ic kpi-ic-b"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 8l3 3 5-6" stroke="var(--b-7)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span class="kpi-badge kb-up">↑ Saudável</span>
+            <span class="kpi-badge kb-up">Indicador</span>
           </div>
           <div class="kpi-label">Taxa de poupança</div>
           <div class="kpi-val c-b" id="k-rate">—</div>
@@ -291,7 +303,7 @@
       <div class="g2-3">
         <div class="card">
           <div class="card-hd">
-            <div><div class="card-title">Acompanhamento mensal</div><div class="card-sub">Abril 2025</div></div>
+            <div><div class="card-title">Acompanhamento mensal</div><div class="card-sub">Período selecionado</div></div>
           </div>
           <div class="card-body">
             <div class="mbar-list">
@@ -618,18 +630,18 @@
         <div class="stab" onclick="switchStab('plano',this)"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2l1.8 3.6L14 6.3l-3 2.9.7 4.1L8 11.2l-3.7 2.1.7-4.1-3-2.9 4.2-.7L8 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Plano</div>
       </div>
       <div class="set-panel">
-        <div class="spanel active" id="sp-perfil">
-          <div class="prof-head"><div class="prof-ava">BW</div><div><div class="prof-name">Bruce Wayne</div><div class="prof-role">Empresário · Gotham City</div><button class="btn btn-ghost btn-xs" style="margin-top:8px">Alterar foto</button></div></div>
+        <div class="spanel active" id="sp-perfil"><p role="note">Configurações ampliadas são demonstrativas. Apenas tema e sessão estão integrados.</p>
+          <div class="prof-head"><div class="prof-ava">BW</div><div><div class="prof-name">Usuário</div><div class="prof-role">Conta pessoal</div><button class="btn btn-ghost btn-xs" style="margin-top:8px">Alterar foto</button></div></div>
           <div class="sgroup"><div class="sg-title">Informações pessoais</div>
-            <div class="fg-row"><div class="fg"><label class="lbl">Nome completo</label><input class="inp" value="Bruce Wayne"></div><div class="fg"><label class="lbl">Apelido</label><input class="inp" value="Bruce"></div></div>
-            <div class="fg"><label class="lbl">E-mail</label><input class="inp" value="bruce@wayne.com" type="email"></div>
+            <div class="fg-row"><div class="fg"><label class="lbl">Nome completo</label><input class="inp" value="Usuário"></div><div class="fg"><label class="lbl">Apelido</label><input class="inp" value="Usuário"></div></div>
+            <div class="fg"><label class="lbl">E-mail</label><input class="inp" value="—" type="email"></div>
             <div class="fg-row"><div class="fg"><label class="lbl">Telefone</label><input class="inp" value="+55 (11) 99999-0000"></div><div class="fg"><label class="lbl">CPF</label><input class="inp" value="000.000.000-00"></div></div>
           </div>
-          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="toast('Perfil salvo!')">Salvar alterações</button></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="toast('Perfil ampliado ainda não disponível.')">Salvar alterações</button></div>
         </div>
         <div class="spanel" id="sp-conta">
           <div class="sgroup"><div class="sg-title">Acesso e senha</div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">E-mail</div><div class="sr-desc">bruce@wayne.com</div></div><button class="btn btn-ghost btn-xs">Alterar</button></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">E-mail</div><div class="sr-desc">—</div></div><button class="btn btn-ghost btn-xs">Alterar</button></div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Senha</div><div class="sr-desc">Última alteração há 30 dias</div></div><button class="btn btn-ghost btn-xs">Alterar</button></div>
           </div>
           <div class="sgroup"><div class="sg-title">Segurança</div>
@@ -655,7 +667,7 @@
             <div class="srow"><div class="sr-info"><div class="sr-label">Gastos acima do limite</div><div class="sr-desc">Alerta ao superar 80% da receita</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
           </div>
           <div class="sgroup"><div class="sg-title">Canais</div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">E-mail</div><div class="sr-desc">bruce@wayne.com</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">E-mail</div><div class="sr-desc">—</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Push no navegador</div></div><div class="stog sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
           </div>
         </div>
@@ -669,12 +681,12 @@
             <div class="fg"><label class="lbl">Limite de gastos mensais (R$)</label><input class="inp" type="number" value="5000" placeholder="5000"></div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Alertar ao atingir 80%</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
           </div>
-          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="toast('Preferências salvas!')">Salvar</button></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="toast('Preferências financeiras ainda não disponíveis.')">Salvar</button></div>
         </div>
         <div class="spanel" id="sp-privacidade">
           <div class="sgroup"><div class="sg-title">Dados</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Compartilhar dados anônimos</div><div class="sr-desc">Ajuda a melhorar o produto</div></div><div class="stog sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">Exportar dados</div><div class="sr-desc">CSV ou PDF com todas transações</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-xs" onclick="toast('Exportando CSV…')">CSV</button><button class="btn btn-ghost btn-xs" onclick="toast('Exportando PDF…')">PDF</button></div></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">Exportar dados</div><div class="sr-desc">CSV ou PDF com todas transações</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-xs" onclick="toast('Exportação financeira ainda não disponível.')">CSV</button><button class="btn btn-ghost btn-xs" onclick="toast('Exportação financeira ainda não disponível.')">PDF</button></div></div>
           </div>
           <div class="danger-zone"><div class="dz-title">⚠ Zona de risco</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Apagar histórico</div><div class="sr-desc" style="color:var(--r-txt)">Remove todos os registros permanentemente</div></div><button class="btn btn-danger btn-xs" onclick="toast('Requer confirmação por e-mail.','trash')">Apagar</button></div>
@@ -704,6 +716,8 @@
 
 
 </body>
+<script src="api.js"></script>
 <script src="finance.js"></script>
 <script src="script.js"></script>
+<script src="auth.js"></script>
 </html>

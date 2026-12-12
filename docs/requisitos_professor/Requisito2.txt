@@ -1,0 +1,127 @@
+Projeto  - Desenvolvimento de Sistemas
+
+Prezados alunos,
+
+Como parte da disciplina, vocês deverão desenvolver um projeto atendendo aos seguintes requisitos mínimos:
+
+Requisitos do Projeto:
+Levantamento de regras de negócio - Requisitos de negócio. BRD (Business Requirements Document) (Documento de Requisitos de Negócio)
+Levantamento de requisitos - Requisitos funcionais e não funcionais, de forma simples. Documento de Especificação de Requisitos de Software (ERS) — em inglês, Software Requirements Specification (SRS)
+
+Planejamento de atividades - Apresentar as evidências quanto ao planejamento da execução com cronograma e divisão de tarefas.
+
+Diagramas - Diagramas de Casos de Uso, Diagrama de Classes, Diagrama de Entidade-Relacionamento, Diagrama de Sequência, etc.
+
+Api para servir front end de login - com autenticação segura e armazenamento de credenciais adequado;
+
+APIs para servirem de CRUD completo (Create, Read, Update e Delete) para as principais entidades do sistema;
+
+Swagger bem documentado: fazer uso de swagger, ou ferramenta similar, com boa documentação online;
+
+Backend preferencialmente desenvolvido em C# com .NET, mas é livre se optar por outra linguagem;
+
+Tratamento de erros e exceções de forma elegante;
+
+Implementar pelo menos 5 casos de testes automatizados;
+
+Banco de dados utilizando containers Docker e framework ORM (Object–Relational Mapping framework);
+
+Boa arquitetura de software, garantindo modularidade e organização do código, utilizando as boas práticas de arquitetura limpa;
+
+Clean Code: seguindo boas práticas de desenvolvimento;
+
+Arquivo Readme: descrevendo o projeto e guia de uso com instruções necessárias para sua utilização
+
+Tema do projeto: livre escolha ou escolha entre uma das sugestões abaixo.
+
+Sugestões de Temas para o Projeto:
+
+
+Sistema de gerenciamento de tarefas
+Plataforma de cursos online
+Aplicação de controle financeiro
+Sistema de agendamento para clínicas
+Marketplace de produtos artesanais
+Plataforma de doação de alimentos
+Aplicação de rastreamento de hábitos
+Sistema de gerenciamento de estoque
+Rede social para entusiastas de um tema específico
+Aplicação para acompanhamento de treinos
+Sistema de reserva de hotéis
+Plataforma de compartilhamento de receitas
+Aplicação para organização de eventos
+Loja virtual
+Sistema de gestão de freelancers
+Aplicação de suporte técnico
+Plataforma de trocas de livros
+Aplicação de checklist e produtividade
+Sistema de gestão escolar
+Plataforma de aluguel de veículos
+Aplicação para gestão de condomínio
+Sistema de controle de ponto para funcionários
+Plataforma de apostas esportivas fictícias
+Sistema de pet shop e agendamento de serviços
+Plataforma de revisão colaborativa de textos
+Aplicação para monitoramento de saúde
+Plataforma de aluguel de espaços de coworking
+Sistema de consultas médicas online
+Plataforma de desafios de programação
+Sistema de gestão de projetos colaborativos
+Chatbot inteligente para suporte ao cliente
+Sistema de recomendação baseado em IA
+Plataforma de análise de sentimentos em redes sociais
+Aplicação de reconhecimento de imagens
+Sistema de geração automática de resumos de textos
+Plataforma de diagnóstico médico assistido por IA
+Ferramenta de detecção de fraudes financeiras
+Aplicação de IA para análise de currículos e recrutamento
+Sistema de previsão de tendências de mercado
+Ferramenta de tradução automática baseada em IA
+Dashboard de análise de vendas e desempenho comercial
+Painel para monitoramento de KPIs de uma empresa
+Sistema de BI para análise de engajamento em redes sociais
+Painel de controle para métricas financeiras
+Dashboard de análise de tráfego web e SEO
+Sistema para monitoramento de satisfação do cliente
+Painel de acompanhamento de produtividade da equipe
+Dashboard de gestão de estoque e logística
+Plataforma de análise de dados para times esportivos
+Painel de controle de eficiência energética
+Entregáveis do Projeto:
+Código-fonte entregue em arquivo compactado, retirando arquivos de dependências desnecessários por não serem personalizados ou link para o código  hospedado em um repositório seu no GitHub;
+
+Documentação com a análise de requisitos e explicando a arquitetura e tecnologias utilizadas;
+
+Apresentação demonstrando o funcionamento da aplicação para toda a turma, em sala de aula.
+
+Tema a seu critério.
+
+Backend com api rest.
+
+Linguagem de programação à sua escolha.
+
+Deve possuir tela e lógica de login.
+
+Deve ter fluxos de CRUD completo.
+
+Colocar tratamento de erros / exceções.
+
+Colocar casos de teste.
+
+Utilizando banco de dados SQL ou noSQL em container docker.
+
+Colocar o código em um repositório github seu.
+
+Acrescentar um documento de evidências, bem profissional com cabeçalho, rodapé, organizado, detalhado e robusto documentando a sua solução e também o seu processo de planejamento e execução. Faça uso de prints e informações organizadas.
+
+Tudo o que você não souber fazer ou encontrar dificuldades procure pesquisar, apoio dos colegas e procure o mais rapidamente o auxílio do seu professor.
+
+A criatividade e inovação serão valorizadas! Caso tenham dúvidas, fiquem à vontade para perguntar.
+
+Atenciosamente,
+
+Seu professor,
+
+
+
+Daniel Lim-Apo

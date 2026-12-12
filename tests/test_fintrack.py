@@ -46,12 +46,14 @@ def test_totals(app, transactions, expected):
 
 
 @pytest.mark.parametrize("value,expected", [(0, "R$\u00a00,00"),
-    (1234.56, "R$\u00a01.234,56"), (-25, "R$\u00a025,00")])
+    (1234.56, "R$\u00a01.234,56"), (-25, "\u2212R$\u00a025,00")])
 def test_currency_format(app, value, expected):
     assert app(f"R({value});") == expected
 
 
-def test_local_storage_round_trip(app):
+def test_local_storage_only_persists_appearance(app):
+    # RN07 fixes signed balances; RF14 moves financial persistence to the API.
+    # Existing local data must not be overwritten or loaded into another account.
     result = app('''
         GOALS = [{id: 7, nome: 'Viagem', alvo: 5000, atual: 1250}];
         CEVS = [{id: 8, titulo: 'Aluguel', data: '2026-11-05', val: 900}];
@@ -59,11 +61,12 @@ def test_local_storage_round_trip(app):
         saveData();
         GOALS = []; CEVS = []; dark = false; slim = false;
         loadData();
-        ({goals: GOALS, events: CEVS, dark, slim});
+        ({goals: GOALS, events: CEVS, dark, slim,
+          savedGoals: localStorage.getItem(STORAGE_KEYS.goals),
+          savedEvents: localStorage.getItem(STORAGE_KEYS.cevs)});
     ''')
-    assert result == {"goals": [{"id": 7, "nome": "Viagem", "alvo": 5000, "atual": 1250}],
-                      "events": [{"id": 8, "titulo": "Aluguel", "data": "2026-11-05", "val": 900}],
-                      "dark": True, "slim": True}
+    assert result == {"goals": [], "events": [], "dark": True, "slim": True,
+                      "savedGoals": None, "savedEvents": None}
 
 
 @pytest.mark.parametrize("origin,target,value,expected", [
