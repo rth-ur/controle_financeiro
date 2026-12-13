@@ -71,10 +71,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pip install -r backend/requirements-quality.txt
       - run: python -m ruff check backend scripts
+      - run: python -m ruff format --check backend scripts
       - name: Testar API e migrações no PostgreSQL
-        run: python -m pytest backend/tests -v --junitxml=reports/backend.xml
+        run: python -m pytest backend/tests -v --cov=backend/app --cov-branch --cov-report=xml:reports/coverage.xml --junitxml=reports/backend.xml
+      - name: Auditar dependências de execução
+        run: python -m pip_audit -r backend/requirements.txt --no-deps --disable-pip --format json --output reports/dependencies.json
       - name: Validar integração no navegador sem serviços externos
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/browsers

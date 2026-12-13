@@ -1,0 +1,17 @@
+flowchart TD
+  A([Início]) --> B[Entrar na conta]
+  B --> C[Escolher receita ou despesa]
+  C --> D[Informar descrição, valor, data e classificação]
+  D --> E{Dados e sessão válidos?}
+  E -- Não --> F[Corrigir campos ou entrar novamente]
+  F --> D
+  E -- Sim --> G[Registrar movimentação para o usuário]
+  G --> H{Gravação confirmada?}
+  H -- Não --> I[Informar erro e consultar antes de repetir]
+  I --> D
+  H -- Sim --> J[Consultar saldo e distribuição do mês]
+  J --> K{Leitura disponível?}
+  K -- Não --> L[Entrar novamente para consultar gravação]
+  L --> J
+  K -- Sim --> M[Conferir indicadores]
+  M --> N([Fim])

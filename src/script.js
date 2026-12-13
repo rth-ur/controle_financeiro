@@ -39,21 +39,33 @@ const txFromApi = t => ({id:t.id,desc:t.description,val:t.value,tipo:t.type,met:
 const txToApi = t => ({description:t.desc,value:String(t.val),type:t.tipo,method:t.met,category:t.cat,date:t.data});
 const goalFromApi = g => ({id:g.id,nome:g.name,alvo:Number(g.target),atual:Number(g.current),emoji:g.emoji});
 const eventFromApi = e => ({id:e.id,titulo:e.title,tipo:e.type,data:e.date,val:e.value===null?null:Number(e.value),obs:e.notes||''});
-async function loadTransacoes() { TX=(await FinTrackApi.all('/transactions')).map(txFromApi); }
-async function addTransacao(rec) { return txFromApi(await FinTrackApi.request('/transactions',{method:'POST',body:JSON.stringify(txToApi(rec))})); }
-async function updateTransacao(id,rec) { return FinTrackApi.request('/transactions/'+id,{method:'PATCH',body:JSON.stringify(txToApi(rec))}); }
-async function removeTransacao(id) { return FinTrackApi.request('/transactions/'+id,{method:'DELETE'}); }
+let refreshVersion=0;
+async function refreshAfterWrite() {
+  try {
+    await refreshFinancialData();
+  } catch {
+    if (FinTrackApi.authenticated()) FinTrackApi.clear('Alteração gravada. Entre novamente para consultar os dados atualizados.');
+    throw new Error('Falha ao atualizar a tela.');
+  }
+}
 async function refreshFinancialData() {
+  const version=++refreshVersion;
   const [tx,goals,events,summary]=await Promise.all([
     FinTrackApi.all('/transactions'),FinTrackApi.all('/goals'),FinTrackApi.all('/events'),
     FinTrackApi.request('/dashboard/summary?month='+selectedMonth)
   ]);
-  if(!FinTrackApi.authenticated()) return;
+  if(version!==refreshVersion || !FinTrackApi.authenticated()) return;
   TX=tx.map(txFromApi); GOALS=goals.map(goalFromApi); CEVS=events.map(eventFromApi); summaryData=summary;
   renderAll();
 }
 async function startSession(user) {
+  const catalog=await FinTrackApi.request('/catalogs');
+  for(const [id,codes] of [['f-cat',catalog.categories],['f-met',catalog.methods]]) {
+    document.getElementById(id).replaceChildren(...codes.map(code=>new Option(id==='f-met'?ML[code]||Cap(code):Cap(code),code)));
+  }
   sessionUser=user;
+  goto('home');
+  setFilter('todos',document.querySelector('#chips > :first-child'));
   document.querySelectorAll('.uname,.prof-name,.udrop-name').forEach(el=>el.textContent=user.name);
   document.querySelectorAll('.udrop-email').forEach(el=>el.textContent=user.email);
   document.getElementById('profile-name').value=user.name;
@@ -63,6 +75,8 @@ async function startSession(user) {
   await refreshFinancialData();
 }
 function endSession() {
+  refreshVersion++;
+  selectedMonth=localDate().slice(0,7);
   TX=[];GOALS=[];CEVS=[];summaryData=null;sessionUser=null;
   document.querySelectorAll('.ov.open').forEach(el=>el.classList.remove('open'));
   document.querySelectorAll('[id^="ov-"]').forEach(el=>el.classList.remove('open'));
@@ -84,8 +98,10 @@ async function changeSummaryMonth(value) {
 async function saving(buttonId, action) {
   const button=document.getElementById(buttonId);
   if(button.disabled)return;
+  const label=button.textContent;
+  button.textContent='Salvando…';
   button.disabled=true;
-  try {await action();} catch(error){toast(error.message,'erro');} finally{button.disabled=false;}
+  try {await action();} catch(error){toast(error.message,'erro');} finally{button.disabled=false;button.textContent=label;}
 }
 
 function applySavedUIState() {
@@ -419,29 +435,20 @@ async function submitTx(){
   }
   if(!ok) return;
   const rec={desc,val,tipo:selType_,met:document.getElementById('f-met').value,cat:document.getElementById('f-cat').value,data:document.getElementById('f-data').value||localDate()};
-  const button=document.getElementById('tx-submit');if(button.disabled)return;button.disabled=true;
-  try{
-    if(editTxId){
-      await updateTransacao(editTxId, rec);
-      const i=TX.findIndex(t=>t.id===editTxId);if(i>-1)TX[i]={...TX[i],...rec};
-      toast('Transação atualizada!');
-    } else {
-      const novo = await addTransacao(rec);
-      TX.push(novo);
-      toast('Transação adicionada!');
-    }
-    saveData();
+  await saving('tx-submit',async()=>{
+    const id=editTxId;
+    await FinTrackApi.request('/transactions'+(id?'/'+id:''),{
+      method:id?'PATCH':'POST',body:JSON.stringify(txToApi(rec))
+    });
     closeTxModal();
-    await refreshFinancialData();
-  }catch(e){
-    console.error('Erro ao salvar transação:', e);
-    toast(e.message,'erro');
-  } finally {button.disabled=false;}
+    await refreshAfterWrite();
+    toast(id?'Transação atualizada!':'Transação adicionada!');
+  });
 }
 function deleteTx(id){
   const t=TX.find(x=>x.id===id);if(!t)return;
   conf_('Excluir transação',`Excluir "${t.desc}"?`,async()=>{
-    try {await removeTransacao(id);await refreshFinancialData();toast('Transação removida.','trash');}
+    try {await FinTrackApi.request('/transactions/'+id,{method:'DELETE'});await refreshAfterWrite();toast('Transação removida.','trash');}
     catch(error){toast(error.message,'erro');}
   });
 }
@@ -474,13 +481,13 @@ async function submitGoal(){
   await saving('goal-submit',async()=>{
     const body={name:document.getElementById('g-nome').value.trim(),target:document.getElementById('g-alvo').value.replace(',','.'),current:(document.getElementById('g-atual').value||'0').replace(',','.'),emoji:document.getElementById('g-emoji').value.trim()||null};
     await FinTrackApi.request('/goals'+(editGoalId?'/'+editGoalId:''),{method:editGoalId?'PATCH':'POST',body:JSON.stringify(body)});
-    closeGoalModal();await refreshFinancialData();toast('Meta salva.');
+    closeGoalModal();await refreshAfterWrite();toast('Meta salva.');
   });
 }
 function deleteGoal(id){
   const g=GOALS.find(x=>x.id===id);if(!g)return;
   conf_('Excluir meta',`Excluir "${g.nome}"?`,async()=>{
-    try {await FinTrackApi.request('/goals/'+id,{method:'DELETE'});await refreshFinancialData();toast('Meta removida.','trash');}
+    try {await FinTrackApi.request('/goals/'+id,{method:'DELETE'});await refreshAfterWrite();toast('Meta removida.','trash');}
     catch(error){toast(error.message,'erro');}
   });
 }
@@ -591,7 +598,7 @@ function openCalModal(dateStr){
   document.querySelectorAll('.ev-topt').forEach(o=>o.classList.remove('sel'));
   ['ev-tit','ev-obs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ev-val').value='';
-  ['e-evt','e-evt'].forEach(id=>document.getElementById(id).textContent='');
+  ['e-evt','e-event-title'].forEach(id=>document.getElementById(id).textContent='');
   document.getElementById('ev-dat').value=dateStr||localDate();
   document.getElementById('cal-title').textContent='Novo Evento';
   document.getElementById('cal-submit').textContent='Salvar evento';
@@ -621,13 +628,13 @@ async function submitCal(){
     const value=document.getElementById('ev-val').value;
     const body={title:document.getElementById('ev-tit').value.trim(),type:selEvT_,date:document.getElementById('ev-dat').value,value:value===''?null:value.replace(',','.'),notes:document.getElementById('ev-obs').value.trim()||null};
     await FinTrackApi.request('/events'+(editCalId?'/'+editCalId:''),{method:editCalId?'PATCH':'POST',body:JSON.stringify(body)});
-    closeCalModal();await refreshFinancialData();toast('Evento salvo.');
+    closeCalModal();await refreshAfterWrite();toast('Evento salvo.');
   });
 }
 function deleteCal(id){
   const ev=CEVS.find(x=>x.id===id);if(!ev)return;
   conf_('Excluir evento',`Excluir "${ev.titulo}"?`,async()=>{
-    try {await FinTrackApi.request('/events/'+id,{method:'DELETE'});await refreshFinancialData();toast('Evento removido.','trash');}
+    try {await FinTrackApi.request('/events/'+id,{method:'DELETE'});await refreshAfterWrite();toast('Evento removido.','trash');}
     catch(error){toast(error.message,'erro');}
   });
 }

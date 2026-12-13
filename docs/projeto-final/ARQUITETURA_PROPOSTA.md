@@ -219,3 +219,7 @@ Nginx serve frontend e proxy de mesma origem. PostgreSQL 17 usa volume; serviço
 JWT HS256 de 15 minutos, versão revogável por usuário, Argon2id (64 MiB, três iterações, paralelismo 1), nenhuma credencial em DTO de saída. Token apenas em memória; reload pede login. Campos desconhecidos, owner e IDs em DTO de entrada são rejeitados. Estado e DOM financeiros são limpos no logout; texto interpolado é escapado. Navegação e layout existentes foram preservados.
 
 Implementação verificada em testes HTTP e Chromium com SQLite temporário; PostgreSQL/Compose dependem de execução posterior. Diagramas anteriores continuam preliminares: revisão final deve incluir também as duas tabelas auxiliares e o proxy. [README](../../README.md) contém comandos e endpoints atuais.
+
+## Integração do frontend em 13/12/2026
+
+O cliente src/api.js mantém JWT em memória, descarta respostas de sessões anteriores e traduz falhas de transporte. src/auth.js controla validação, progresso, entrada e saída. O perfil vem da resposta autenticada e as opções de categoria e método vêm de GET /api/v1/catalogs. A interface só aparece após carregar os dados. src/script.js usa a versão da consulta para ignorar leituras ultrapassadas. Após escrita confirmada, recarrega listas e indicadores juntos. Se a leitura falha, encerra a sessão local e orienta nova entrada sem repetir a escrita. O logout sem conexão limpa a sessão local e informa que a revogação remota não foi confirmada. Apenas tema e barra lateral usam localStorage.

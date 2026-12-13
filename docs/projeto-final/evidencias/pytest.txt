@@ -1,0 +1,41 @@
+2026-12-13T09:33:55.182627-03:00
+D:\GitHub\controle_financeiro\.venv\Scripts\python.exe -m pytest backend/tests tests -q -p no:cacheprovider --cov=backend/app --cov-branch --cov-report=term-missing --cov-report=xml:docs/projeto-final/evidencias/coverage.xml --cov-report=json:docs/projeto-final/evidencias/coverage.json --junitxml=docs/projeto-final/evidencias/pytest.xml
+exit=0
+........................................................                 [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\GitHub\controle_financeiro\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: D:\GitHub\controle_financeiro\docs\projeto-final\evidencias\pytest.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Name                                         Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------
+backend\app\__init__.py                          0      0      0      0   100%
+backend\app\api\__init__.py                      0      0      0      0   100%
+backend\app\api\dependencies.py                 21      0      4      0   100%
+backend\app\api\errors.py                       36      2      0      0    94%   48, 68
+backend\app\api\routes.py                       82      8     18      5    85%   126, 128, 131, 134-136, 139, 203
+backend\app\api\schemas.py                     170      2     12      2    98%   32, 34
+backend\app\application\__init__.py              0      0      0      0   100%
+backend\app\application\auth.py                 49      1     10      1    97%   60
+backend\app\application\finance.py              57      1     10      1    97%   47
+backend\app\application\importing.py            48      1      8      1    96%   41
+backend\app\config.py                           26      0      4      0   100%
+backend\app\domain\__init__.py                   0      0      0      0   100%
+backend\app\domain\errors.py                     9      0      0      0   100%
+backend\app\domain\rules.py                     30      2     10      2    90%   45, 49
+backend\app\infrastructure\__init__.py           0      0      0      0   100%
+backend\app\infrastructure\database.py          12      0      4      2    88%   7->9, 10->16
+backend\app\infrastructure\models.py            63      0      0      0   100%
+backend\app\infrastructure\repositories.py      25      0      4      0   100%
+backend\app\infrastructure\security.py          25      1      2      1    93%   50
+backend\app\main.py                             40      0      2      0   100%
+----------------------------------------------------------------------------------------
+TOTAL                                          693     18     88     15    96%
+Coverage XML written to file docs/projeto-final/evidencias/coverage.xml
+Coverage JSON written to file docs/projeto-final/evidencias/coverage.json
+56 passed, 1 warning in 18.59s

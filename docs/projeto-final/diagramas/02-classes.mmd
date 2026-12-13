@@ -1,0 +1,78 @@
+classDiagram
+  class Identity {
+    UUID id
+    datetime created_at
+    datetime updated_at
+  }
+  class Owned {
+    UUID user_id
+  }
+  class User {
+    str name
+    str email
+    str password_hash
+    bool active
+    int token_version
+  }
+  class Transaction {
+    str description
+    Decimal value
+    str type
+    str method
+    str category
+    date date
+  }
+  class Goal {
+    str name
+    Decimal target
+    Decimal current
+    str emoji
+  }
+  class CalendarEvent {
+    str title
+    str type
+    date date
+    Decimal value
+    str notes
+  }
+  class LoginBucket {
+    str key
+    int window_start
+    int count
+  }
+  class ImportBatch {
+    UUID user_id
+    str source
+    str digest
+  }
+  class AuthService {
+    register(values)
+    login(credentials, ip)
+    logout(user)
+    _bucket(label, now)
+  }
+  class FinanceService {
+    create(values)
+    update(identifier, values)
+    delete(identifier)
+  }
+  class OwnedRepository {
+    query()
+    get(identifier)
+    page(limit, offset, filters)
+    add(values)
+  }
+  Identity <|-- User
+  Identity <|-- Owned
+  Identity <|-- ImportBatch
+  Owned <|-- Transaction
+  Owned <|-- Goal
+  Owned <|-- CalendarEvent
+  User "1" --> "0..*" Transaction : transactions
+  User "1" --> "0..*" Goal : goals
+  User "1" --> "0..*" CalendarEvent : events
+  ImportBatch --> User : FK user_id
+  AuthService ..> User : autentica e revoga
+  AuthService ..> LoginBucket : limita tentativas
+  FinanceService --> OwnedRepository : repository
+  OwnedRepository ..> Owned : filtro de proprietario

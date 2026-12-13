@@ -1,5 +1,17 @@
 # Registro de execução — auditoria FinTrack
 
+## Documentação técnica e diagramas em 13/12/2026
+
+Produzidos DOCUMENTACAO_TECNICA.md, DOCUMENTACAO_API.md, DICIONARIO_DADOS.md e openapi.json. Scripts export_documentation.py e render_diagrams.py permitem regeneração. OpenAPI obtido da fábrica real via TestClient, sem banco remoto, com 14 caminhos e 23 operações. GET /docs e bundle local retornaram 200. Limitadores de schema automático foram documentados sem inventar comportamento.
+
+Oito fontes Mermaid criadas e renderizadas em SVG e PNG por Mermaid CLI 11.12.0 usando Chromium Playwright local. Comando executado `python -m scripts.render_diagrams` com interpretador .venv, exit 0, oito pares exportados. Comando de exportação `python -m scripts.export_documentation`, exit 0. Inspeção visual realizada em DER, classes, casos de uso e sequência de criação. Nenhum diagrama contém Category, serviço de notificação ou infraestrutura remota inexistentes. Implantação é configuração, sem homologação Docker.
+
+README ampliado com exemplos PowerShell, comandos Linux, troubleshooting, contribuição e referências. BRD/ERS e rastreabilidade conciliados com o código. Não houve alteração do runtime nesta etapa, nem repetição de resultados antigos como se fossem testes novos. PDF/DOCX acadêmicos continuam pendentes. Instalação do renderizador em cache exibiu depreciação Puppeteer, sem impedir exportação. Uma leitura de arquivo falhou por criação de processo Windows (1909) e foi concluída com execução autorizada fora do sandbox.
+
+## Revisão de qualidade de 13/12/2026
+
+Executada coleta real por scripts/collect_quality_evidence.py, com resultados em evidencias/ e análise em RELATORIO_TESTES.md, REVISAO_SEGURANCA.md e REVISAO_QUALIDADE.md. Resultado de 56 Pytest, 12 Node e um roteiro browser aprovados. Cinco novos testes cobrem regras puras, configuração, CORS, SQL literal/recurso inexistente e expiração do bloqueio. Cobertura medida, dependências auditadas e pipeline ampliado. Docker indisponível, nenhum banco remoto utilizado e nenhum CI remoto declarado aprovado. Alterações anteriores do frontend preservadas.
+
 > Histórico cumulativo. As etapas de auditoria/especificação abaixo ocorreram sem alteração de aplicação. A implementação posteriormente autorizada e suas verificações estão registradas na última seção.
 
 Data da sessão: 12/12/2026, referência America/Sao_Paulo. Diretório: `D:\GitHub\controle_financeiro`. Shell: PowerShell. Commit-base: `ba699c6998604fde8a913900f8ba1caf532dc5e0`. Horários e duração total não foram medidos; não são inferidos dos tempos dos subprocessos.
@@ -236,3 +248,11 @@ Nenhum banco remoto foi modificado, nenhum dado pessoal real foi importado, nenh
 ### Verificação final após todos os ajustes de código
 
 Reexecutados em processos independentes: `python -m pytest backend/tests tests -q -p no:cacheprovider` (**51 passed, 1 warning, 16,50 s**), `python -m scripts.smoke_browser` (**PASS**, todos os cenários acima, zero chamadas externas/pageerrors) e `python -m ruff check backend scripts` (**All checks passed**), usando `.venv/Scripts/python.exe`. Essa rodada inclui o ajuste final de captura segura de exceções. Script local `.cache/validate_docs.py` conferiu README e documentos do projeto final: **13 Markdown, nenhum link local quebrado, blocos de código fechados**. Não valida renderização PDF nem disponibilidade de links HTTP. Contagem do contrato OpenAPI confirmada diretamente pela fábrica: 14 caminhos e 23 operações.
+
+## Integração do frontend em 13/12/2026
+
+Em 13/12/2026, no Windows, executei `npm.cmd run check` (sintaxe válida), `npm.cmd test` (12 aprovados), `.venv/Scripts/python.exe -m pytest backend/tests tests -q -p no:cacheprovider` (51 aprovados em 17,35 s, um aviso de depreciação de httpx no TestClient), `.venv/Scripts/python.exe -m ruff check scripts` (aprovado) e `.venv/Scripts/python.exe -m scripts.smoke_browser` (PASS final). O teste inicialmente falhou por codificação do arquivo e de duas mensagens, depois por manter a simulação de 401 no login seguinte. Corrigidos UTF-8 e remoção da interceptação ao terminar o cenário.
+
+Chromium com FastAPI real, Alembic e SQLite descartável, duas contas sintéticas, nenhuma chamada externa ou erro JavaScript não tratado. Fluxos 1–3 aprovados com cadastro, login válido e senha incorreta. Fluxos 4–9 aprovados com receita de 100,25 editada para 150,50, despesa de 30,25 em alimentação, consulta, saldo 120,25 e exclusões até zero. Fluxos 10–11 aprovados com criação, leitura após recarga, edição e exclusão de meta e evento. Fluxos 12–15 aprovados com saída pelo menu, tela privada oculta, API sem token 401, novo login após recarga, segunda conta vazia e 404 ao consultar transação da primeira.
+
+Também passaram tema escuro após reload, retorno ao claro, largura de 390 px, Swagger local e descrição HTML exibida como texto. Simulações de 503 preservaram formulário, 401 exigiu login e falha de rede na leitura após POST confirmado resultou em uma única despesa de 1,00 após reentrada. A expiração por relógio no navegador, câmbio ao vivo, contraste, teclado, Docker e PostgreSQL continuam sem homologação nesta rodada.

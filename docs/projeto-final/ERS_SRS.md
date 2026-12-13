@@ -1,5 +1,13 @@
 # FinTrack — Especificação de Requisitos de Software (ERS/SRS)
 
+## Revisão de correspondência com o código em 13/12/2026
+
+Os identificadores RF/RNF/RN/TA são preservados. O contrato efetivo é detalhado em [DOCUMENTACAO_API.md](DOCUMENTACAO_API.md), [OpenAPI](openapi.json), [dicionário](DICIONARIO_DADOS.md) e [diagramas](diagramas/README.md). RF01–RF16/RF18 possuem implementação no escopo descrito, com limites de validação registrados no relatório de testes. RF17 é importador local por CLI, sem integração automática com Supabase ou leitura de storage financeiro.
+
+RF10 utiliza catálogo fixo. Não existe classe/tabela Category ou endpoints de mutação de categorias. RF03 encerra sessão local mesmo quando a revogação remota não pode ser confirmada, informando essa limitação. RF13 preserva formulário quando a gravação falha, mas exige nova entrada quando a gravação confirmou e a recarga de dados falhou. Perfil expõe somente consulta de identidade, sem edição de conta. Esses limites concretizam as decisões registradas e não criam novos requisitos.
+
+O modelo inclui tabelas auxiliares LoginBucket e ImportBatch e a tabela técnica Alembic. Mês de resumo exige ano mínimo 0002 para histórico de seis meses. O schema automático de Decimal e filtros compartilhados tem limitações descritas no guia da API. Testes locais não encerram RNFs de disponibilidade, desempenho, acessibilidade completa ou execução PostgreSQL. Valores de RNF09 continuam metas, sem medição de SLA.
+
 Versão 0.1. Estado: especificação proposta para revisão, sem aprovação formal registrada. Referência: 12/12/2026. Não descreve um backend já implementado. Nomes da equipe, prazo, ambiente de desempenho e responsáveis por aceite: a confirmar.
 
 ## 1. Introdução, propósito e fontes

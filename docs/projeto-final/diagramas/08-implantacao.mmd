@@ -1,0 +1,22 @@
+flowchart LR
+  B[Navegador] -->|localhost 8080| W
+  subgraph Compose[Docker Compose configurado - execução local ainda não homologada]
+    W[web - Nginx sem root]
+    A[api - FastAPI / Uvicorn sem root]
+    M[migrate - Alembic upgrade head]
+    D[(db - PostgreSQL 17)]
+    V[(volume postgres_data)]
+    W -->|rede interna 8000| A
+    A -->|papel fintrack_app| D
+    M -->|papel fintrack_admin| D
+    D --- V
+    D -. healthy antes de migrate .-> M
+    M -. sucesso antes de api .-> A
+    A -. healthy antes de web .-> W
+  end
+  subgraph Testes[Perfis de testes]
+    T[tests - legado sem rede]
+    BT[backend-tests]
+    TD[(db-test - PostgreSQL temporário)]
+    BT --> TD
+  end

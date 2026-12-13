@@ -1,5 +1,13 @@
 # FinTrack — Documento de Requisitos de Negócio (BRD)
 
+## Revisão da implementação em 13/12/2026
+
+Esta revisão mantém RB01–RB10 e a estrutura acadêmica, conciliando o negócio com a versão implementada. Centralização financeira, identidade privada, CRUD de movimentações/metas/eventos e indicadores estão descritos em [DOCUMENTACAO_TECNICA.md](DOCUMENTACAO_TECNICA.md). O [fluxograma atual](diagramas/07-processo-financeiro.svg) substitui desenhos preliminares para representar o processo executado pelo sistema.
+
+Categorias são catálogo fixo, sem personalização. Perfil é consulta de identidade. Importação é CLI local explícita com lote preparado, sem extração remota automática. Metas/eventos não movimentam saldo nem geram recorrência. Foto, notificações, 2FA, recuperação de senha e plano não são benefícios implementados. Essas delimitações consolidam D11–D30, sem ampliar escopo nem presumir aprovação de stakeholders.
+
+Critérios de sucesso permanecem sujeitos às evidências de [testes](RELATORIO_TESTES.md). Docker/PostgreSQL, restauração, desempenho e apresentação ainda precisam ser comprovados. Nomes, responsáveis, agenda, aceite e BRD PDF continuam pendentes. As seções originais abaixo preservam o levantamento e os identificadores.
+
 Versão documental: 0.1. Estado: proposta para revisão, sem aceite registrado. Referência da elaboração: 12/12/2026. Responsáveis pela aprovação, composição do grupo, instituição e prazo de entrega: **a confirmar**. Este Markdown será fonte para exportação posterior; não constitui o PDF exigido pelo professor.
 
 ## 1. Introdução

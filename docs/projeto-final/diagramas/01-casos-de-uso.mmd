@@ -1,0 +1,28 @@
+flowchart LR
+  V[Visitante] --- C
+  V --- L
+  U[Usuário autenticado] --- T
+  U --- G
+  U --- E
+  U --- D
+  U --- P
+  U --- S
+  U --- A
+  U --- X
+  O[Operador local] --- I
+  API[AwesomeAPI] --- X
+  subgraph F[FinTrack]
+    C([Cadastrar conta])
+    L([Entrar])
+    T([Criar / consultar / editar / excluir transações])
+    G([Criar / consultar / editar / excluir metas])
+    E([Gerenciar eventos e consultar calendário])
+    D([Consultar dashboard e distribuição mensal])
+    P([Consultar identidade])
+    S([Encerrar sessões])
+    A([Ajustar aparência])
+    X([Consultar câmbio e converter valores])
+    I([Pré-visualizar / aplicar importação via CLI])
+    K([Consultar categorias e métodos fixos])
+    T -. seleção de classificação .-> K
+  end

@@ -1,0 +1,4 @@
+2026-12-13T09:34:18.207758-03:00
+D:\GitHub\controle_financeiro\.venv\Scripts\python.exe -m ruff check backend scripts
+exit=0
+All checks passed!

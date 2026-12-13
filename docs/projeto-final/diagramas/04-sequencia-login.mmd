@@ -1,0 +1,41 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F as auth.js / api.js
+  participant A as FastAPI / Login DTO
+  participant S as AuthService
+  participant B as Banco via Session
+  U->>F: Enviar email e senha
+  F->>A: POST /api/v1/auth/login
+  alt Entrada inválida
+    A-->>F: 422 sem expor valores sensíveis
+  else Entrada válida
+    A->>S: login(credentials, IP)
+    S->>B: Upsert e lock de buckets IP e IP/email
+    alt Limite atingido
+      S->>B: commit
+      S-->>A: AppError 429 com Retry-After
+      A-->>F: Erro padronizado
+    else Tentativa permitida
+      S->>B: Consultar User por email
+      B-->>S: User ou ausência
+      S->>S: Verificar Argon2id ou hash dummy
+      alt Credenciais inválidas ou conta inativa
+        S->>B: Contar falha e commit
+        S-->>A: AppError 401 genérico
+        A-->>F: Erro padronizado
+      else Autenticação válida
+        S->>B: commit, incluindo rehash se necessário
+        S->>S: Emitir JWT com expiração e versão
+        S-->>A: token e perfil mínimo
+        A-->>F: 200 TokenOut
+        F->>F: Guardar token somente em memória
+        F->>A: GET catálogos, listas e resumo com Bearer
+        alt Carregamento concluído
+          F-->>U: Mostrar interface privada
+        else Falha de carregamento
+          F->>F: Limpar sessão local
+          F-->>U: Manter login e informar falha
+        end
+      end
+    end
+  end

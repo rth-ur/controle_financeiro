@@ -2,17 +2,17 @@
 (function (root) {
   'use strict';
   let token = null, generation = 0, expiresTimer;
-  function clear() {
+  function clear(message = "") {
     token = null;
     generation++;
     clearTimeout(expiresTimer);
-    root.dispatchEvent(new Event('fintrack:logout'));
+    root.dispatchEvent(new CustomEvent('fintrack:logout', {detail: message}));
   }
   function authenticate(result) {
     clearTimeout(expiresTimer);
     token = result.access_token;
     generation++;
-    expiresTimer = setTimeout(clear, result.expires_in * 1000);
+    expiresTimer = setTimeout(() => clear("Sessão expirada. Entre novamente."), result.expires_in * 1000);
   }
   async function request(path, options = {}) {
     const epoch = generation;
@@ -25,14 +25,18 @@
       });
       if (epoch !== generation) throw new Error('Sessão alterada. Entre novamente.');
       const data = response.status === 204 ? null : await response.json();
+      if (epoch !== generation) throw new Error('Sessão alterada. Entre novamente.');
       if (!response.ok) {
-        if (response.status === 401 && token) clear();
+        if (response.status === 401 && token) clear("Sessão expirada. Entre novamente.");
         const fields = (data?.error?.details || []).map(d => d.field).join(', ');
         throw new Error((data?.error?.message || 'Não foi possível concluir a operação.') + (fields ? ' Campos: ' + fields : ''));
       }
       return data;
     } catch (error) {
       if (error.name === 'AbortError') throw new Error('Tempo esgotado. Confira os dados antes de repetir a operação.');
+      if (error instanceof TypeError || error instanceof SyntaxError) {
+        throw new Error('Não foi possível confirmar a resposta do servidor. Verifique a conexão e consulte os dados antes de repetir.');
+      }
       throw error;
     } finally {
       clearTimeout(timeout);
