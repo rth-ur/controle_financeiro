@@ -10,6 +10,8 @@ __pycache__/
 .cache/
 .ruff_cache/
 reports/
+.coverage
+htmlcov/
 *.db
 *.sqlite
 node_modules/

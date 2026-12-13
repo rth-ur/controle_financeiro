@@ -1,0 +1,4 @@
+2026-12-13T09:34:18.720473-03:00
+D:\GitHub\controle_financeiro\.venv\Scripts\python.exe -m scripts.smoke_browser
+exit=0
+PASS: registration, login, transaction create/edit/delete, goals/events CRUD, expense, isolation, invalid login, expired session, themes, persistence, totals, XSS, failed-save preservation, mobile width, logout, offline Swagger; zero external requests/page errors.

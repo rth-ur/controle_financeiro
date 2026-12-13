@@ -1,0 +1,23 @@
+2026-12-13T09:34:18.016856-03:00
+node --test tests/api.tests.js
+exit=0
+✔ CT01 saldo vazio e saldo negativo (1.8112ms)
+✔ CT02 soma monetaria em centavos e valores do banco (0.3036ms)
+✔ CT03 transacao valida (0.2024ms)
+✔ CT04 descricao e tipo obrigatorios (0.2259ms)
+✔ CT05 valores invalidos (0.975ms)
+✔ CT06 integracao do adaptador com transporte simulado (0.7036ms)
+✔ CT07 falha HTTP (0.6494ms)
+✔ CT08 rede e timeout propagados (0.4853ms)
+✔ CT09 JSON invalido (0.4088ms)
+✔ CT10 campos ausentes e cotacoes invalidas (1.1133ms)
+✔ CT11 conversao direta, inversa, cruzada e mesma moeda (0.4128ms)
+✔ CT12 conversao rejeita valor ou moeda invalidos (0.4735ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.766

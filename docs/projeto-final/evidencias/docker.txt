@@ -1,0 +1,4 @@
+2026-12-13T09:34:41.453795-03:00
+docker version
+exit=-1
+FileNotFoundError: command unavailable or timed out

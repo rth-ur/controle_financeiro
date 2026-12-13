@@ -1,5 +1,11 @@
 # FinTrack — Rastreabilidade de requisitos e aceitação
 
+## Revisão de testes e segurança de 13/12/2026
+
+TST-01/TST-02 e RNF05 têm 56 Pytest aprovados (40 backend e 16 legados), 12 Node e um roteiro Chromium. TA01–TA18 possuem cenários locais no [relatório](RELATORIO_TESTES.md), sem alegar aceites integrais. RNF01/RNF02 e TA16 receberam provas adicionais de CORS, proteção de configuração, SQL literal e janela de rate limit. TA21 possui lint e formatação aprovados. Cobertura de backend medida em 97,40% das instruções e 80,68% das ramificações. A cobertura não inclui CLI, migrações ou frontend.
+
+DB-01, DB-02 no PostgreSQL e TA22 permanecem não comprovados em execução Docker. O pipeline foi ampliado, sem evidência de execução remota. Catálogos seguem RN13 e não incluem CRUD de categorias personalizadas. [Revisão de segurança](REVISAO_SEGURANCA.md), [qualidade](REVISAO_QUALIDADE.md) e [evidências](evidencias/manifest.json) documentam limites e versão testada.
+
 > As tabelas 1 e 2 preservam o contrato planejado. A seção 4 registra implementação e validação atuais, com limites por teste de aceitação.
 
 Versão 0.1 — referência: 12/12/2026. Esta tabela relaciona a especificação futura, não comprova execução. Origem: [Requisito1](../requisitos_professor/Requisito1.txt), [Requisito2](../requisitos_professor/Requisito2.txt), [matriz inicial](MATRIZ_REQUISITOS.md) e solicitação do usuário (U). Identificadores de professor abaixo são os IDs de decomposição criados na matriz, não códigos fornecidos pelo professor.
@@ -94,3 +100,7 @@ Ambiente: Windows, Python 3.13.5, Node 24.16.0, SQLite temporário e Chromium he
 | Desempenho | RB07, RB09 | RNF09 | RN07 | Consultas por owner/data e paginação | TA24 não executado; não há medições p95 nem ambiente de carga confirmado |
 
 Cobertura de um cenário não equivale ao aceite completo do TA. Estados parciais não são convertidos em aprovação por contagem de testes. As estimativas de desempenho da ERS continuam metas, não resultados.
+
+## Integração do frontend em 13/12/2026
+
+A07/A09 — scripts/smoke_browser.py amplia a seção 4. RF01–04 (TA01–04) incluem login inválido, logout pelo menu, 401 simulado e isolamento com duas contas. RF05, RF07–12 (TA05–08 e TA10) incluem CRUD visual dos três recursos, classificação pelo catálogo e conferência do saldo e da distribuição. RF13–14 e RF16 (TA12–14 e TA19) incluem recuperação após leitura interrompida, recarga, temas e texto HTML. Resultados e limites por cenário no [registro](REGISTRO_EXECUCAO.md).

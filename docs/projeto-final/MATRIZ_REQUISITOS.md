@@ -90,3 +90,7 @@ Referência: 12/12/2026. Prioridades, critérios completos e fontes continuam na
 | U-02 | parcialmente atendido | Docker/tests anteriores preservados, CI ampliada com PostgreSQL/Compose | Build e CI remotos não executados; Pages não suporta backend |
 
 Catálogo fixo (RF10/RN13) foi mantido deliberadamente; não se considera um CRUD de categorias personalizadas implementado. Nenhum banco remoto foi alterado, nenhum dado real importado e nenhum resultado Docker/CI foi inventado.
+
+## Integração do frontend em 13/12/2026
+
+Atualização sobre a tabela anterior. API-01, API-02 e SEC-03 atendidos nos 15 fluxos locais documentados no registro. CRUD-01 a CRUD-03 agora têm ciclo completo comprovado na interface e permanecem parcialmente atendidos pelo critério de PostgreSQL. ERR-01 e U-01 parcialmente atendidos com recuperação de falhas simuladas e temas verificados. Faltam indisponibilidade real do banco e revisão visual e de acessibilidade completa.

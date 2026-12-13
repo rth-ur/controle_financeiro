@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13T09:35:26.082008-03:00",
+  "command": "python scripts/review_repository.py",
+  "scope": "Tracked working files, known patterns only, excluding vendor/static. No Git history scan.",
+  "potential_secrets": [],
+  "tracked_env": [],
+  "compose_services": [
+    "db",
+    "migrate",
+    "api",
+    "web",
+    "tests",
+    "db-test",
+    "backend-tests"
+  ],
+  "ci_jobs": [
+    "test",
+    "backend",
+    "compose",
+    "deploy"
+  ],
+  "compose_runtime_tested": false
+}

@@ -89,3 +89,7 @@ Esta atualização prevalece sobre estados históricos acima. O usuário autoriz
 | A12 | Não executado | Confirmar pessoas/agenda, ensaiar e realizar entrega | A11 | A confirmar |
 
 Próxima sequência: (1) executar Compose e suíte PostgreSQL; (2) testar reinício/backup/restauração e falhas de banco; (3) completar regressão visual, teclado e carga; (4) fechar diagramas e documentos acadêmicos; (5) ensaiar demonstração com dados sintéticos. Não converter estimativas originais em horas já realizadas. Responsáveis por cada etapa: a confirmar com o usuário/equipe. Nenhum marco M2–M5 é declarado encerrado apenas pelos testes SQLite.
+
+## Integração do frontend em 13/12/2026
+
+A07 e A09 avançaram com os 15 fluxos executados em Chromium e SQLite temporário. Evidências no [registro](REGISTRO_EXECUCAO.md). Restam PostgreSQL/Compose, teclado, contraste e matriz de telas, além dos demais aceites acadêmicos já previstos.
