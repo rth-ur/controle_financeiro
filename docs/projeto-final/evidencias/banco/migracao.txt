@@ -1,0 +1,13 @@
+ version_num 
+-------------
+ 0001
+(1 row)
+
+    conrelid    |                     pg_get_constraintdef                      
+----------------+---------------------------------------------------------------
+ transactions   | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+ goals          | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+ events         | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+ import_batches | FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+(4 rows)
+

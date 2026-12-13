@@ -1,0 +1,5 @@
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED          STATUS                      PORTS
+ftprova1312-api-1       ftprova1312-api       "uvicorn backend.app…"   api       18 seconds ago   Up 11 seconds (healthy)     8000/tcp
+ftprova1312-db-1        postgres:17-alpine    "docker-entrypoint.s…"   db        19 seconds ago   Up 18 seconds (healthy)     5432/tcp
+ftprova1312-migrate-1   ftprova1312-migrate   "alembic -c backend/…"   migrate   18 seconds ago   Exited (0) 11 seconds ago   
+ftprova1312-web-1       ftprova1312-web       "/docker-entrypoint.…"   web       18 seconds ago   Created                     

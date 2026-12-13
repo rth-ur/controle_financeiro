@@ -528,7 +528,6 @@ function renderGoals(){
 
 /* ══ CALENDAR ══ */
 function renderCal(){
-  document.getElementById('cal-month').textContent=MN[calM]+(calM>3?' ':' ');
   document.getElementById('cal-month').textContent=new Date(calY,calM,1).toLocaleString('pt-BR',{month:'long'}).replace(/^\w/,c=>c.toUpperCase());
   document.getElementById('cal-yr').textContent=calY;
   document.getElementById('cal-up-sub').textContent=MN[calM]+' '+calY;

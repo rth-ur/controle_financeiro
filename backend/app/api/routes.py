@@ -105,7 +105,12 @@ def resource_routes(path, tag, model, create_schema, patch_schema, output_schema
         "",
         response_model=Page[output_schema],
         summary=f"Listar {tag.lower()}",
-        description="Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Filtros de datas inclusivos para transações/eventos.",
+        description="Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. "
+        + {
+            Goal: "Use apenas limit e offset. Filtros de data, tipo ou método retornam 422.",
+            CalendarEvent: "Aceita datas inclusivas e tipo de evento. O filtro method retorna 422.",
+            Transaction: "Aceita datas inclusivas, tipo (receita ou despesa) e método de pagamento.",
+        }[model],
     )
     def listing(
         limit: int = Query(20, ge=1, le=100),

@@ -1,125 +1,32 @@
-# Apresentação dos testes do FinTrack
+# FinTrack • Apresentação no Windows
 
-## Executar na frente do professor
-
-### Com Docker
-
-Para demonstrar o site no navegador, execute `docker compose up -d --build --wait web`
-e abra http://localhost:8080. O site permanece em segundo plano enquanto os
-testes são executados. Para parar o servidor, use `docker compose stop web`.
-O site usa serviços externos; a execução dos testes usa simulações.
-
-Abra o Docker Desktop e espere o mecanismo iniciar. No terminal do projeto:
+Abra o Docker Desktop com containers Linux. Na raiz de uma cópia limpa, use PowerShell e Python 3.12 ou 3.13 disponível como `python`. A primeira montagem precisa de internet. Use a mesma janela para manter as variáveis.
 
 ```powershell
-docker compose run --build --rm tests
+$env:COMPOSE_PROJECT_NAME = "fintrackaula"
+$env:FINTRACK_PORT = "8080"
+.\fintrack.cmd iniciar
+.\fintrack.cmd saude
+.\fintrack.cmd app
+.\fintrack.cmd swagger
 ```
 
-Ou, no PowerShell, use o caminho completo, mesmo se estiver em outra pasta:
+Se necessário, escolha uma porta livre antes de iniciar. Use um nome de projeto exclusivo para cada cópia e preserve o nome, o volume e o .env ao retomar. O gerador cria .env somente se estiver ausente. Os atalhos mostram a porta publicada pelo Docker. A aplicação fica em http://127.0.0.1:8080/ e o Swagger em http://127.0.0.1:8080/docs na configuração padrão.
+
+## Duas formas de demonstrar
+
+1. Para uma conta preenchida, rode `.\fintrack.cmd dados` sem compartilhar o terminal de entrada. Escolha uma senha fictícia exclusiva de 15 a 128 caracteres e use o endereço @example.com exibido. Cada execução cria outra conta sem apagar registros. O script confere três movimentações, uma meta e um vencimento no mês atual. Se uma requisição falhar, a conta pode ficar parcialmente preenchida.
+2. Para o roteiro 07, cadastre uma conta fictícia vazia, saia e entre novamente. Lance Serviços de design 4200, Mercado 385, Transporte 120 e Temporário 35 no mesmo mês. Edite Mercado para 410 e exclua somente Temporário. Não replique os lançamentos na conta preenchida. Nos dois cenários o saldo esperado é R$ 3.670,00.
+
+No Swagger, execute GET /api/v1/health/ready (200) e GET /api/v1/transactions sem autorização (401). Não projete credenciais. O JWT dura 15 minutos por padrão. Recarregar a aplicação pede novo login.
+
+## Testes e encerramento
 
 ```powershell
-& "D:\GitHub\controle_financeiro\apresentar-docker.cmd"
+.\fintrack.cmd testes
+.\fintrack.cmd parar
 ```
 
-O Docker prepara Python, Node.js e pytest e executa as duas suítes. A primeira
-construção precisa de internet; faça isso antes da apresentação. Depois, com a
-imagem pronta, pode executar sem reconstruir:
+O comando testes usa o banco temporário db-test e inclui as suítes legadas. O atalho apresentar-docker.cmd faz o mesmo. Para ensaiar sem novo build após preparar as imagens, use `docker compose run --rm backend-tests` e `docker compose run --rm tests`. O arquivo apresentar-testes.cmd executa apenas testes legados locais com Node e .venv já preparados. O comando parar interrompe os serviços do projeto selecionado e preserva o volume da aplicação.
 
-```powershell
-docker compose run --rm tests
-```
-
-Os testes rodam sem rede, com a imagem somente para leitura e uma pasta `/tmp`
-temporária em memória para o pytest. O contêiner é removido ao terminar.
-Após alterar o código ou os testes,
-use novamente `--build` para atualizar a imagem.
-
-### Com as instalações locais
-
-No terminal do VS Code, na pasta do projeto:
-
-```powershell
-.\apresentar-testes.cmd
-```
-
-O comando mostra as versões, executa os 16 casos do pytest e depois os 12
-testes JavaScript existentes. Se uma suíte falhar, ele encerra com erro.
-As dependências já estão instaladas nesta máquina; a demonstração dos testes
-não precisa de internet, Docker ou conexão com o banco.
-
-Alternativa no VS Code: `Ctrl+Shift+P` → `Tasks: Run Test Task` →
-`Apresentar testes FinTrack`.
-
-Para executar apenas o pytest:
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -v
-```
-
-## Roteiro de três minutos
-
-1. Abra `tests/test_fintrack.py` e explique: “O pytest organiza os cenários,
-   executa cada caso e compara o resultado obtido com o esperado.”
-2. Mostre `test_totals`: uma receita de 1.000 e uma despesa de 250 devem resultar
-   em saldo de 750. Mostre também o caso sem transações e o saldo negativo.
-3. Mostre `@pytest.mark.parametrize`: a mesma função recebe diferentes entradas.
-   Por isso quatro funções de teste geram 16 casos.
-4. Execute `apresentar-testes.cmd` e mostre os resultados `PASSED`.
-5. Abra `tests/run_app.cjs`: “O Node.js carrega o código real de `src/script.js`.
-   O ambiente do navegador e o armazenamento são simulados e cada caso roda
-   em um processo separado. A inicialização automática é desativada para
-   não conectar ao Supabase.”
-
-## O que cada grupo verifica
-
-| Grupo | Casos | Comportamento verificado |
-|---|---:|---|
-| Saldo | 4 | Sem transações, saldo positivo, negativo e valores com centavos |
-| Formatação | 3 | Zero, separador de milhares e exibição do valor absoluto em reais |
-| Persistência | 1 | Salvar e recuperar metas, eventos, tema e barra lateral |
-| Conversor | 8 | Cinco conversões e rejeição de zero, negativo e texto |
-
-## Perguntas que podem aparecer
-
-**Por que usar Node.js com pytest?**
-O projeto usa JavaScript. O pytest controla os casos em Python e chama o Node.js
-para executar as funções existentes, sem reescrever a lógica em Python.
-
-**O que é um assert?**
-É a comparação que define se o caso passou. Por exemplo, o saldo calculado
-precisa ser igual ao saldo esperado.
-
-**Por que simular as dependências?**
-Para ter resultados repetíveis e testar a lógica sem depender de internet,
-cotações variáveis ou dados do banco.
-
-**Isso testa tudo?**
-Não. A suíte pytest testa a lógica com ambiente simulado. Não verifica cliques,
-aparência, WebGL ou integração real com Supabase e AwesomeAPI. Os cinco testes
-JavaScript existentes também usam uma resposta simulada da API.
-
-## Demonstração opcional de uma falha
-
-Em `test_totals`, altere somente o saldo esperado do caso de 1.000 menos 250,
-de `750` para `751`. Execute:
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -v -k totals
-```
-
-O caso deve falhar: a aplicação continua calculando 750. Restaure o esperado
-para `750` e execute novamente para mostrar os quatro casos passando.
-Essa alteração é apenas uma demonstração e não deve ficar salva no resultado final.
-
-## Preparar em outra máquina Windows
-
-Instale Python 3.10+ e Node.js 20+, reabra o terminal e execute:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\apresentar-testes.cmd
-```
-
-A instalação precisa de internet. O ambiente `.venv` e os ajustes locais do
-VS Code estão ignorados pelo Git; recrie o ambiente se trocar de computador.
+Se o Docker ou navegador falhar, use os PDFs 05 e 06, identificando os resultados como anteriores. A consulta de câmbio depende da rede. O script evidencias/seed.py é da coleta original e sobrescreve imagens. Use apenas o comando dados para a apresentação.

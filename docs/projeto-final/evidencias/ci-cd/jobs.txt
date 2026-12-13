@@ -1,0 +1,48 @@
+Validação e testes automatizados
+success
+
+name                             conclusion
+----                             ----------
+Set up job                       success   
+Run actions/checkout@v4          success   
+Setup Node.js                    success   
+Validar sintaxe                  success   
+Rodar testes                     success   
+Guardar evidência dos testes     success   
+Run actions/setup-python@v5      success   
+Instalar pytest                  success   
+Rodar pytest                     success   
+Post Run actions/setup-python@v5 success   
+Post Setup Node.js               success   
+Post Run actions/checkout@v4     success   
+Complete job                     success   
+
+
+
+Backend, PostgreSQL e migrações
+failure
+
+name                                                      conclusion
+----                                                      ----------
+Set up job                                                success   
+Initialize containers                                     success   
+Run actions/checkout@v4                                   success   
+Run actions/setup-python@v5                               success   
+Run python -m pip install -r backend/requirements-dev.txt success   
+Run python -m ruff check backend scripts                  success   
+Testar API e migrações no PostgreSQL                      success   
+Validar integração no navegador sem serviços externos     failure   
+Guardar evidência backend                                 success   
+Post Run actions/setup-python@v5                          skipped   
+Post Run actions/checkout@v4                              success   
+Stop containers                                           success   
+Complete job                                              success   
+
+
+
+Build e smoke test Compose
+skipped
+
+Deploy no GitHub Pages
+skipped
+

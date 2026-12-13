@@ -1,0 +1,31 @@
+eaba0af 2026-12-12 Add parte3 projeto final
+cc71641 2026-12-12 Implementações
+ba699c6 2026-12-12 Removendo arquivos apresentação anterior
+86294f8 2026-11-30 Revise contributor names in README
+2ec7ed8 2026-11-30 Alterações finais
+52bf5d6 2026-11-29 Configurando docker
+b13ff21 2026-11-29 configurando apresentação
+4f27df9 2026-11-28 fix: load shared finance module in pytest application runner
+b013e20 2026-11-28 Apresentação final v.1
+075c4d6 2026-11-04 fix: configure Pages deployment and unique workflow artifacts
+7fbe65f 2026-11-04 tests
+0b65d1f 2026-06-14 Enhance README with new contributors and formatting
+d2b79c5 2026-06-14 Update README with project details and features
+5609a4f 2026-06-14 Update README with new version and project details
+9e58242 2026-06-14 Revise README for clarity and additional details
+fac1aa4 2026-06-14 Update README with collaborator and project details
+72d98d7 2026-06-14 Revert "Revise README for clarity and updated features"
+3a19871 2026-06-14 Revise README for clarity and updated features
+cf8cc77 2026-06-14 chore: adiciona redirecionamento para GitHub Pages
+2397918 2026-06-14 feat: integração com Supabase para persistência de transações
+575b1bc 2026-06-14 fix bug CI/CD
+1b0250d 2026-06-14 CI/CD
+0834922 2026-06-13 Mudanças no Fintrack
+9c629e8 2026-06-13 zero
+5653dd6 2026-06-13 Revise README for FinTrack
+bf8392e 2026-05-17 feat: integração com AwesomeAPI de cotações cambiais - Adiciona página Câmbio com cotações ao vivo de USD, EUR e BTC - Conversor de moedas e tabela de referência - Closes #1
+8b29ee4 2026-04-12 Update README with version 1.0 in project status
+3bbf1ef 2026-04-12 Update README
+a0c6e54 2026-04-12 README 2.0
+f83ae35 2026-04-12 README 1.0
+b42cfe5 2026-04-12 Primeira versão funcional do FinTrack com persistência local
