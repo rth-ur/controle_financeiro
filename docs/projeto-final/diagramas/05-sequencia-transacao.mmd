@@ -1,0 +1,38 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F as script.js / api.js
+  participant A as FastAPI e dependências
+  participant S as FinanceService
+  participant R as OwnedRepository
+  participant B as SQLAlchemy Session / banco
+  U->>F: Salvar movimentação
+  F->>F: Validar formulário e bloquear envio duplicado
+  F->>A: POST /api/v1/transactions + Bearer + JSON
+  A->>A: Validar TransactionCreate e JWT
+  A->>B: Consultar usuário ativo e versão do token
+  alt Entrada ou sessão inválida
+    A-->>F: 422 ou 401
+    F-->>U: Erro ou retorno ao login
+  else Dados e identidade válidos
+    A->>S: create(body.model_dump()) com user.id
+    S->>R: add(values)
+    R->>B: session.add(Transaction(user_id, values))
+    S->>B: commit e refresh
+    alt Falha de persistência
+      B-->>A: Exceção
+      A->>B: rollback pela dependência de sessão
+      A-->>F: 409 / 503 / 500 redigido
+      F-->>U: Informar falha
+    else Commit confirmado
+      B-->>S: Registro persistido
+      S-->>A: Transaction
+      A-->>F: 201 TransactionOut
+      F->>A: Recarregar listas e resumo
+      alt Leitura concluída
+        F-->>U: Interface e indicadores atualizados
+      else Leitura falhou após gravação
+        F->>F: Encerrar sessão local sem repetir POST
+        F-->>U: Alteração gravada, entrar novamente
+      end
+    end
+  end

@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13T09:50:17.264678-03:00",
+  "head": "6be7d216c4563a84a31c0878433522eec3f5cf6c",
+  "working_changes": true,
+  "diagrams": [
+    {
+      "source": "01-casos-de-uso.mmd",
+      "png_pixels": [
+        2006,
+        2122
+      ],
+      "source_sha256": "c5a24cb6821aa438bda26a55b760a8319e8206449e6a250d4423a8dbb5d524df"
+    },
+    {
+      "source": "02-classes.mmd",
+      "png_pixels": [
+        2284,
+        2132
+      ],
+      "source_sha256": "2efc02ce26d27be395c9651ea89eefe365042b02e0dca4586a367d8a74a3a223"
+    },
+    {
+      "source": "03-entidade-relacionamento.mmd",
+      "png_pixels": [
+        3568,
+        1440
+      ],
+      "source_sha256": "ebb33c5146797eeefae8f420de7268b3a5744af05103e7f3376a0ad1f8c46317"
+    },
+    {
+      "source": "04-sequencia-login.mmd",
+      "png_pixels": [
+        2902,
+        3406
+      ],
+      "source_sha256": "2e5d3dc744189235485a8c108f6870495f1ef6d7f953f3529192e91b5ad1e2cd"
+    },
+    {
+      "source": "05-sequencia-transacao.mmd",
+      "png_pixels": [
+        3568,
+        3020
+      ],
+      "source_sha256": "bc5071fb8e1a5b5e7bcd5d4d8c3c012dbf6f574544093f0856e535365111132c"
+    },
+    {
+      "source": "06-arquitetura.mmd",
+      "png_pixels": [
+        2198,
+        2020
+      ],
+      "source_sha256": "8b57e4fff5d0071ac88d52c8765ab68f34587e8229c75442fe8636249a4d4e03"
+    },
+    {
+      "source": "07-processo-financeiro.mmd",
+      "png_pixels": [
+        1764,
+        3412
+      ],
+      "source_sha256": "881f2f3575ed995d08b46a93056b23f5c52c89ebe4f47980f956eb2d5fc1a915"
+    },
+    {
+      "source": "08-implantacao.mmd",
+      "png_pixels": [
+        3568,
+        800
+      ],
+      "source_sha256": "e03f47bfe9bd9ab14b2992d1c32c5da4923a3e4f6b9d3f562bf77dc71ac6b6c8"
+    }
+  ],
+  "openapi_operations": 23,
+  "limits": "XML/PNG structure validated; visual inspection sampled four diagrams; Docker not executed."
+}

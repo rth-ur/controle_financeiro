@@ -1,5 +1,21 @@
 # FinTrack — Rastreabilidade de requisitos e aceitação
 
+## Artefatos técnicos finais da versão de 13/12/2026
+
+| Exigência | Artefato atual | Correspondência | Estado |
+|---|---|---|---|
+| UML-01 | diagramas/01-casos-de-uso.mmd, SVG e PNG | RB01–RB10, RF01–RF17 no escopo real | Produzido e renderizado, revisão acadêmica pendente |
+| UML-02 | diagramas/02-classes.mmd, SVG e PNG | Entidades, AuthService, FinanceService e OwnedRepository reais | Produzido e conferido com código |
+| UML-03 | diagramas/03-entidade-relacionamento.mmd, SVG/PNG e DICIONARIO_DADOS.md | RF14, RNF03, RN17, metadata ORM e tabela Alembic | Gerado do modelo, banco PostgreSQL em execução não inspecionado |
+| UML-04 | diagramas/04-sequencia-login e 05-sequencia-transacao | RF02, RF04, RF05, RF13, RN03, RN04, RN15 | Fontes, SVG e PNG produzidos |
+| BRD-06 | diagramas/07-processo-financeiro | RB03, RB07, RF05, RF11 | Processo de registro e consulta representado |
+| DOC-02/ARC-01 | DOCUMENTACAO_TECNICA.md e diagramas/06-arquitetura | RNF06, RNF12 | Camadas, fluxo e limitações documentados |
+| DB-01/DOC-02 | diagramas/08-implantacao | RNF07, TA22 | Configuração representada, execução ainda não comprovada |
+| API-03 | DOCUMENTACAO_API.md e openapi.json | RF18, TA17 | 23 operações exportadas, rotas de documentação verificadas |
+| DOC-01 | README.md | RNF07/RNF12 | Windows/Linux, operação, exemplos, problemas comuns e links atualizados |
+
+BRD e ERS revisados para delimitar catálogo fixo, perfil consultável, importação local, recuperação após escrita e funcionalidades demonstrativas. Diagramas preliminares anteriores são históricos. A produção desses artefatos não fecha TA23, que ainda inclui PDF, evidências profissionais completas, pessoas/prazos e apresentação.
+
 ## Revisão de testes e segurança de 13/12/2026
 
 TST-01/TST-02 e RNF05 têm 56 Pytest aprovados (40 backend e 16 legados), 12 Node e um roteiro Chromium. TA01–TA18 possuem cenários locais no [relatório](RELATORIO_TESTES.md), sem alegar aceites integrais. RNF01/RNF02 e TA16 receberam provas adicionais de CORS, proteção de configuração, SQL literal e janela de rate limit. TA21 possui lint e formatação aprovados. Cobertura de backend medida em 97,40% das instruções e 80,68% das ramificações. A cobertura não inclui CLI, migrações ou frontend.

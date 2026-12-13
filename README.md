@@ -1,5 +1,7 @@
 # FinTrack
 
+Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
+
 Aplicação de controle financeiro pessoal com frontend HTML/CSS/JavaScript, API REST FastAPI e PostgreSQL. Mantém transações, metas, calendário, dashboard, distribuição e conversor de câmbio do projeto original.
 
 Esta versão usa autenticação real e dados privados por usuário. Supabase e localStorage deixaram de ser fontes dos dados financeiros; localStorage guarda apenas preferências de aparência. As chaves financeiras antigas não são apagadas nem importadas automaticamente.
@@ -149,6 +151,61 @@ GitHub Actions preserva as suítes anteriores e adiciona backend com PostgreSQL 
 
 Resultados e limitações: [registro de execução](docs/projeto-final/REGISTRO_EXECUCAO.md), [matriz](docs/projeto-final/MATRIZ_REQUISITOS.md), [rastreabilidade](docs/projeto-final/RASTREABILIDADE.md), [planejamento](docs/projeto-final/PLANEJAMENTO.md), [BRD](docs/projeto-final/BRD.md) e [ERS/SRS](docs/projeto-final/ERS_SRS.md). Documentos antigos de apresentação representam versões anteriores.
 
-## Autoria e licença
+## Exemplo de uso no PowerShell
+
+Com os containers ativos, os comandos abaixo criam uma conta de demonstração nova e uma receita. Use email diferente se a conta já existir.
+
+```powershell
+$base = 'http://localhost:8080/api/v1'
+$credentials = @{email='demo-documentacao@example.com'; password='Senha demonstrativa longa 123!'}
+$registration = @{name='Pessoa de demonstração'; email=$credentials.email; password=$credentials.password}
+Invoke-RestMethod -Method Post -Uri "$base/auth/register" -ContentType 'application/json' -Body ($registration | ConvertTo-Json)
+$session = Invoke-RestMethod -Method Post -Uri "$base/auth/login" -ContentType 'application/json' -Body ($credentials | ConvertTo-Json)
+$headers = @{Authorization="Bearer $($session.access_token)"}
+$transaction = @{description='Receita demonstrativa'; value='100.00'; type='receita'; method='pix'; category='geral'; date='2026-12-13'}
+Invoke-RestMethod -Method Post -Uri "$base/transactions" -Headers $headers -ContentType 'application/json' -Body ($transaction | ConvertTo-Json)
+Invoke-RestMethod -Uri "$base/dashboard/summary?month=2026-12" -Headers $headers
+Invoke-RestMethod -Method Post -Uri "$base/auth/logout" -Headers $headers
+```
+
+Exemplo sintético para execução pelo leitor. Não representa uma requisição realizada nesta etapa documental. Evite imprimir ou persistir o token.
+
+## Linux e migrações
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements-quality.txt
+.venv/bin/python scripts/configure_env.py
+docker compose up -d --build --wait web
+docker compose run --rm migrate
+docker compose run --build --rm backend-tests
+.venv/bin/python -m pytest backend/tests tests -q
+```
+
+O serviço migrate já roda na primeira inicialização. Para atualizações de código, pare api/web antes de aplicar mudanças incompatíveis de schema, faça backup e reinicie após a migração. Não execute downgrade sobre dados importantes sem plano de recuperação validado. Configure DATABASE_URL do banco de testes local somente quando usar PostgreSQL fora dos serviços Compose.
+
+## Problemas comuns
+
+| Sintoma | Conferência e ação |
+|---|---|
+| docker não encontrado ou daemon indisponível | Instalar/iniciar Docker Engine/Desktop com Compose v2 e conferir `docker version` |
+| Configuração ausente ou JWT_SECRET inválido | Executar o gerador na raiz. Se .env já existe, revisar localmente os placeholders sem publicar valores |
+| Erro de autenticação no banco após mudar .env | Variáveis novas não alteram papéis no volume existente. Atualizar a senha do papel de forma controlada |
+| Readiness 503 | Conferir `docker compose ps -a` e `docker compose logs migrate api`. Verificar revisão Alembic e disponibilidade do banco |
+| Porta 8080 ocupada | Liberar a porta ou ajustar o mapeamento loopback de web e a URL de acesso |
+| Login exigido após reload | Comportamento da sessão em memória. Entrar novamente |
+| 422 em valor monetário | Enviar string com ponto decimal, por exemplo `"10.00"`, sem owner/ID ou campos desconhecidos |
+| 429 no login | Aguardar a janela indicada por Retry-After, sem tentar contornar o limite |
+| Tela informa gravação concluída, mas pede nova entrada | A leitura posterior falhou. Entrar novamente e consultar antes de repetir a operação |
+| Câmbio indisponível | Conferir conectividade com AwesomeAPI. CRUD local não depende desse serviço |
+| Frontend aberto por file:// ou Pages não autentica | Usar a origem servida pelo Nginx com API. Pages sozinho não executa FastAPI/PostgreSQL |
+
+## Contribuição e documentação
+
+Crie uma branch, mantenha mudanças focadas e use dados sintéticos nos testes. Execute lint, testes e browser conforme este guia, atualize requisitos/diagramas quando houver mudança de contrato e descreva resultados reais no PR. Não inclua .env, backups ou dados pessoais. Alterações de schema precisam de revisão Alembic própria. Não atribua contribuições individuais com base apenas no nome do autor de um commit.
+
+Para regenerar a referência de API e o DER, execute `python -m scripts.export_documentation`. Para renderizar diagramas, siga o [índice e comandos](docs/projeto-final/diagramas/README.md). Testes de qualidade e cobertura usam `backend/requirements-quality.txt`.
+
+## Créditos e licença
 
 Projeto original de Wadson Samuel e Arthur Clemente, conforme créditos preexistentes. Esta seção não atribui contribuições individuais da adequação acadêmica. O `package.json` declara MIT, mas não há arquivo LICENSE do projeto nesta cópia; confirmar sua formalização com os autores. Assets de terceiros mantêm suas licenças junto aos arquivos.

@@ -1,0 +1,23 @@
+flowchart TB
+  U[Usuário] --> F[SPA HTML / CSS / JavaScript]
+  F --> C[api.js - cliente HTTP e JWT em memória]
+  F --> L[localStorage - tema e sidebar]
+  F --> X[AwesomeAPI - câmbio]
+  C --> N[Nginx - mesma origem]
+  subgraph Backend[Monólito modular FastAPI]
+    A[api - rotas, DTOs e dependências]
+    S[application - autenticação, finanças, importação]
+    D[domain - dinheiro, catálogos e erros]
+    R[infrastructure - modelos, repositórios, segurança e sessões]
+    H[Handlers centralizados de erros]
+    A --> S
+    A --> D
+    S --> D
+    S --> R
+    A --> R
+    A --> H
+  end
+  N --> A
+  R --> B[(PostgreSQL)]
+  M[Alembic - revisão 0001] --> B
+  O[Operador local / CLI] --> S

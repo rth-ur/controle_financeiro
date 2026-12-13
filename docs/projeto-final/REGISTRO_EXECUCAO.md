@@ -1,5 +1,13 @@
 # Registro de execução — auditoria FinTrack
 
+## Documentação técnica e diagramas em 13/12/2026
+
+Produzidos DOCUMENTACAO_TECNICA.md, DOCUMENTACAO_API.md, DICIONARIO_DADOS.md e openapi.json. Scripts export_documentation.py e render_diagrams.py permitem regeneração. OpenAPI obtido da fábrica real via TestClient, sem banco remoto, com 14 caminhos e 23 operações. GET /docs e bundle local retornaram 200. Limitadores de schema automático foram documentados sem inventar comportamento.
+
+Oito fontes Mermaid criadas e renderizadas em SVG e PNG por Mermaid CLI 11.12.0 usando Chromium Playwright local. Comando executado `python -m scripts.render_diagrams` com interpretador .venv, exit 0, oito pares exportados. Comando de exportação `python -m scripts.export_documentation`, exit 0. Inspeção visual realizada em DER, classes, casos de uso e sequência de criação. Nenhum diagrama contém Category, serviço de notificação ou infraestrutura remota inexistentes. Implantação é configuração, sem homologação Docker.
+
+README ampliado com exemplos PowerShell, comandos Linux, troubleshooting, contribuição e referências. BRD/ERS e rastreabilidade conciliados com o código. Não houve alteração do runtime nesta etapa, nem repetição de resultados antigos como se fossem testes novos. PDF/DOCX acadêmicos continuam pendentes. Instalação do renderizador em cache exibiu depreciação Puppeteer, sem impedir exportação. Uma leitura de arquivo falhou por criação de processo Windows (1909) e foi concluída com execução autorizada fora do sandbox.
+
 ## Revisão de qualidade de 13/12/2026
 
 Executada coleta real por scripts/collect_quality_evidence.py, com resultados em evidencias/ e análise em RELATORIO_TESTES.md, REVISAO_SEGURANCA.md e REVISAO_QUALIDADE.md. Resultado de 56 Pytest, 12 Node e um roteiro browser aprovados. Cinco novos testes cobrem regras puras, configuração, CORS, SQL literal/recurso inexistente e expiração do bloqueio. Cobertura medida, dependências auditadas e pipeline ampliado. Docker indisponível, nenhum banco remoto utilizado e nenhum CI remoto declarado aprovado. Alterações anteriores do frontend preservadas.

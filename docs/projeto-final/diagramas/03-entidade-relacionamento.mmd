@@ -1,0 +1,64 @@
+erDiagram
+    login_buckets {
+        VARCHAR(64) key PK "obrigatorio"
+        INTEGER window_start  "obrigatorio"
+        INTEGER count  "obrigatorio"
+    }
+    users {
+        VARCHAR(100) name  "obrigatorio"
+        VARCHAR(254) email UK "obrigatorio"
+        VARCHAR(255) password_hash  "obrigatorio"
+        BOOLEAN active  "obrigatorio"
+        INTEGER token_version  "obrigatorio"
+        UUID id PK "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE created_at  "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE updated_at  "obrigatorio"
+    }
+    events {
+        VARCHAR(150) title  "obrigatorio"
+        VARCHAR(16) type  "obrigatorio"
+        DATE date  "obrigatorio"
+        NUMERIC(14__2) value  "opcional"
+        VARCHAR(1000) notes  "opcional"
+        UUID user_id FK "obrigatorio"
+        UUID id PK "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE created_at  "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE updated_at  "obrigatorio"
+    }
+    users ||--o{ events : possui
+    goals {
+        VARCHAR(100) name  "obrigatorio"
+        NUMERIC(14__2) target  "obrigatorio"
+        NUMERIC(14__2) current  "obrigatorio"
+        VARCHAR(32) emoji  "opcional"
+        UUID user_id FK "obrigatorio"
+        UUID id PK "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE created_at  "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE updated_at  "obrigatorio"
+    }
+    users ||--o{ goals : possui
+    import_batches {
+        UUID user_id FK "obrigatorio"
+        VARCHAR(200) source  "obrigatorio"
+        VARCHAR(64) digest  "obrigatorio"
+        UUID id PK "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE created_at  "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE updated_at  "obrigatorio"
+    }
+    users ||--o{ import_batches : possui
+    transactions {
+        VARCHAR(200) description  "obrigatorio"
+        NUMERIC(14__2) value  "obrigatorio"
+        VARCHAR(7) type  "obrigatorio"
+        VARCHAR(20) method  "obrigatorio"
+        VARCHAR(32) category  "obrigatorio"
+        DATE date  "obrigatorio"
+        UUID user_id FK "obrigatorio"
+        UUID id PK "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE created_at  "obrigatorio"
+        TIMESTAMP_WITH_TIME_ZONE updated_at  "obrigatorio"
+    }
+    users ||--o{ transactions : possui
+    alembic_version {
+        VARCHAR_32 version_num PK "revisao aplicada"
+    }
