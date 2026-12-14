@@ -1,4 +1,5 @@
 """Local-only FinTrack presentation commands. No third-party Python dependencies."""
+
 import argparse
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -17,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def compose(*args, capture=False):
     return subprocess.run(
-        ["docker", "compose", *args], cwd=ROOT, check=True, text=True,
+        ["docker", "compose", *args],
+        cwd=ROOT,
+        check=True,
+        text=True,
         stdout=subprocess.PIPE if capture else None,
     ).stdout
 
@@ -52,8 +56,10 @@ def health():
 
 def demo(base):
     email = f"demo-{secrets.token_hex(5)}@example.com"
-    password = getpass.getpass("Senha fictícia exclusiva (15 a 128 caracteres): ") if sys.stdin.isatty() else (
-        sys.stdin.readline().rstrip("\r\n")
+    password = (
+        getpass.getpass("Senha fictícia exclusiva (15 a 128 caracteres): ")
+        if sys.stdin.isatty()
+        else (sys.stdin.readline().rstrip("\r\n"))
     )
     if not 15 <= len(password) <= 128:
         raise SystemExit("Senha inválida. Nenhum cadastro enviado.")
@@ -68,10 +74,20 @@ def demo(base):
         ("Mercado", "410.00", "despesa", "alimentação"),
         ("Transporte", "120.00", "despesa", "transporte"),
     ]:
-        request(api, "/transactions", {
-            "description": desc, "value": value, "type": kind,
-            "method": "pix", "category": category, "date": day,
-        }, token, 201)
+        request(
+            api,
+            "/transactions",
+            {
+                "description": desc,
+                "value": value,
+                "type": kind,
+                "method": "pix",
+                "category": category,
+                "date": day,
+            },
+            token,
+            201,
+        )
     request(api, "/goals", {"name": "Reserva", "target": "10000.00", "current": "3500.00"}, token, 201)
     request(api, "/events", {"title": "Internet", "type": "vencimento", "value": "99.00", "date": day}, token, 201)
     for path, total in [("/transactions", 3), ("/goals", 1), ("/events", 1)]:
