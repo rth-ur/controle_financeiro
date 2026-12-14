@@ -1,6 +1,36 @@
 # Matriz de requisitos — FinTrack
 
-> A tabela inicial preserva a auditoria histórica. Para o estado após implementação autorizada, consulte a atualização ao final deste arquivo e o registro de execução. Código existente não equivale a homologação PostgreSQL/Docker ou aceite acadêmico.
+## Parecer vigente em 13/12/2026
+
+A [auditoria final](AUDITORIA_FINAL.md) substitui as classificações históricas para a decisão de entrega. Dos 23 critérios avaliados, 15 estão comprovados, 7 parciais e 1 não atendido. Os IDs compartilhados foram desdobrados conforme os critérios solicitados. DOC-02 é transversal à ERS, arquitetura e diagramas. TEC-01 permite Python. VAL-01 e U-01/02 não acrescentam itens à contagem. A apresentação em sala permanece sem verificação.
+
+Nº | Referência | Critério | Situação | Prova e ressalvas
+---|---|---|---|---
+01 | BRD-01–08 | BRD | Parcialmente atendido | BRD.md §§1–11 contém problema, escopo, objetivos, stakeholders, RB, regras, fluxo e indicadores. Minuta sem o PDF exigido. A descrição do Supabase refere-se à situação inicial.
+02 | SRS-01–02 | ERS/SRS | Atendido e comprovado | ERS_SRS.md §§4–6 e 9–10 define RF01–18, RNF01–12 e critérios de aceitação. Documentar um RNF não comprova seu cumprimento.
+03 | PLN-01 | Planejamento | Atendido e comprovado | PLANEJAMENTO.md A00–A12 e REGISTRO_EXECUCAO.md, E32–34. Dependências, estimativas e revisão após especificação documentam a etapa de backend.
+04 | PLN-01 | Cronograma | Parcialmente atendido | PLANEJAMENTO.md organiza cinco ciclos e marcos sem duração de cada janela ou vínculo com prazos confirmados. O professor não exige Gantt.
+05 | PLN-02 | Divisão de tarefas | Não atendido | PLANEJAMENTO.md mantém responsáveis a confirmar. Créditos no README e commits não documentam distribuição acordada.
+06 | UML-01–04 | Diagramas | Atendido e comprovado | Quatro desenhos revisados abaixo substituem os preliminares para avaliação. Conferidos contra E08–10, models.py, routes.py e finance.py. Revisar a renderização antes de imprimir.
+07 | API-01 | API REST | Atendido e comprovado | backend/app/api/routes.py, src/api.js, E06. Recursos versionados, verbos, paginação, códigos HTTP e integração.
+08 | API-02 | Login | Atendido e comprovado | src/index.html, src/auth.js, E17–18 e E29. Cadastro e login novos na stack e novo login após recriação.
+09 | SEC-01/03 | Autenticação segura | Atendido e comprovado | backend/app/application/auth.py, api/dependencies.py e backend/tests/test_api.py. Suíte verifica expiração, logout, limitação de tentativas e identidade. Escopo local, sem certificação para internet.
+10 | SEC-02 | Credenciais | Atendido e comprovado | backend/app/infrastructure/security.py, scripts/configure_env.py e test_registration_credentials_and_duplicate. Argon2id com hashes distintos, sem senha no retorno.
+11 | CRUD-01–03 | CRUD completo | Atendido e comprovado | test_owned_crud em backend/tests/test_api.py cobre transactions, goals e events com dois titulares. E20–24 mostram transações. RF10 mantém catálogo fixo.
+12 | API-03 | Swagger | Atendido e comprovado | backend/app/main.py, api/routes.py, api/schemas.py, E03 e E07. Interface local, Bearer, modelos e respostas. A visualização de autorização não prova envio pelo Swagger.
+13 | ERR-01 | Erros | Atendido e comprovado | backend/app/api/errors.py e backend/tests/test_integrity.py. Erros estruturados, validação e falha de banco simulada. E36–37 mostram 401 real.
+14 | TST-01–02 | Cinco testes | Atendido e comprovado | backend/tests/test_api.py cobre cadastro, duplicidade, login, logout, CRUD, resumo e paginação. Mesmo sem contar variantes há mais de cinco casos.
+15 | DB-01 | Banco Docker | Atendido e comprovado | compose.yaml, deploy/init-db.sh e E08–16. PostgreSQL 17, volume e leitura após recriação nesta auditoria.
+16 | DB-02 | ORM | Atendido e comprovado | backend/app/infrastructure/models.py, repositories.py e backend/migrations/versions/0001_initial.py. SQLAlchemy, revisão 0001 e test_migration_matches_models.
+17 | ARC-01 | Arquitetura limpa | Parcialmente atendido | backend/app/domain/rules.py independente. application/finance.py importa SQLAlchemy, Transaction e OwnedRepository concreto. A direção das dependências difere da proposta com interfaces.
+18 | ARC-01 | Modularidade | Atendido e comprovado | backend/app separa API, domínio, serviços e persistência. resource_routes compartilha operações dos três recursos.
+19 | CODE-01 | Clean Code | Parcialmente atendido | Ruff aprovado. src/script.js concentra estado, DOM e operações assíncronas em cerca de mil linhas. src/index.html mistura marcação e handlers.
+20 | DOC-01 | README | Atendido e comprovado | README.md contém requisitos, configuração, URLs, testes, tecnologias e limites. Atualizado o relato anterior de Docker indisponível.
+21 | REP-01–02 | GitHub | Parcialmente atendido | E11–13 identificam o SHA remoto do código-base. A titularidade pelo grupo e o acesso à revisão final ainda precisam ser confirmados. Alterações locais fora do SHA.
+22 | EVD-01 | Documento de evidências | Parcialmente atendido | evidencias/MATERIAL_DOCUMENTO_EVIDENCIAS.md e índice organizam as provas. Falta peça com figuras incorporadas, cabeçalho e rodapé.
+23 | DEM-01 | Preparação da demonstração | Parcialmente atendido | E17–29, seed.py e CHECKLIST_ENTREGA.md. Falta ensaio integral na máquina de apresentação. A apresentação em sala não foi verificada.
+
+## Histórico de avaliações
 
 Data: 12/12/2026. Classificação da **base anterior à implementação**, não do estado futuro descrito nos planos. Fontes: [R1](../requisitos_professor/Requisito1.txt), [R2](../requisitos_professor/Requisito2.txt) e solicitação do usuário (U). Evidências de código e comandos: [auditoria](AUDITORIA_INICIAL.md) e [registro](REGISTRO_EXECUCAO.md).
 

@@ -1,0 +1,4 @@
+
+> controle-financeiro@1.0.0 check
+> node --check src/finance.js && node --check src/script.js && node --check src/api.js && node --check src/auth.js
+

@@ -1,5 +1,7 @@
 # Arquitetura proposta — FinTrack
 
+> Os diagramas desta proposta são históricos. Consulte os [quatro desenhos da implementação e a validação PostgreSQL](AUDITORIA_FINAL.md).
+
 Status: proposta para autorização, não implementada. Data: 12/12/2026. Requisitos: [matriz](MATRIZ_REQUISITOS.md). Evidências da base: [auditoria](AUDITORIA_INICIAL.md).
 
 Complemento da etapa de especificação: [ERS/SRS](ERS_SRS.md) e [regras](REGRAS_NEGOCIO.md) refinam esta arquitetura com limites de entrada, formato decimal, mês/histórico, catálogo fixo somente leitura (`GET /api/v1/catalogs`), políticas propostas de sessão e testes de aceitação. Para esses detalhes, usar a especificação 0.1 e registrar mudanças antes de implementar. Nenhuma dessas propostas foi marcada como aprovada.

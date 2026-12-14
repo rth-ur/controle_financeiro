@@ -6,12 +6,30 @@ Aplicação de controle financeiro pessoal com frontend HTML/CSS/JavaScript, API
 
 Esta versão usa autenticação real e dados privados por usuário. Supabase e localStorage deixaram de ser fontes dos dados financeiros; localStorage guarda apenas preferências de aparência. As chaves financeiras antigas não são apagadas nem importadas automaticamente.
 
-## Executar com Docker Compose
+## Início rápido no Windows
 
-Pré-requisitos: Docker Engine/Desktop com Compose v2 e Python 3 para gerar a configuração local. No Windows, execute na raiz do repositório pelo PowerShell. Prepare imagens e dependências com internet antes da apresentação.
+Use Python 3.12 ou 3.13 e Docker Desktop com containers Linux. Abra o PowerShell na pasta que contém compose.yaml. Para uma cópia nova, escolha nome de projeto exclusivo e porta livre. Mantenha as variáveis na mesma janela. Repita as duas primeiras linhas ao retomar em outro terminal.
 
 ```powershell
-python scripts/configure_env.py
+$env:COMPOSE_PROJECT_NAME = "fintrackaula"
+$env:FINTRACK_PORT = "8080"
+.\fintrack.cmd iniciar
+.\fintrack.cmd saude
+.\fintrack.cmd dados
+.\fintrack.cmd app
+.\fintrack.cmd swagger
+.\fintrack.cmd testes
+.\fintrack.cmd parar
+```
+
+Execute uma linha por vez. O comando iniciar gera .env se necessário e aguarda os serviços. Em dados, escolha uma senha fictícia de 15 a 128 caracteres para uma nova conta. Anote o e-mail exibido. Cada chamada cria outro cenário com saldo de R$ 3.670,00. Pule dados para começar com cadastro vazio. Testes usa banco separado. Parar preserva o volume. Veja [apresentação](APRESENTACAO.md) e [entrega](ENTREGA_FINAL.md).
+
+## Alternativa com Docker Compose
+
+Pré-requisitos: Docker Engine/Desktop com Compose v2 e Python 3.12 ou 3.13 para gerar a configuração local. No Windows, execute na raiz do repositório pelo PowerShell. Prepare imagens e dependências com internet antes da apresentação.
+
+```powershell
+if (-not (Test-Path .env)) { python scripts/configure_env.py }
 docker compose config --quiet
 docker compose up -d --build --wait web
 docker compose ps -a
@@ -19,14 +37,14 @@ docker compose ps -a
 
 O gerador cria `.env` com segredos aleatórios, sem imprimir valores ou sobrescrever arquivo existente. Alternativamente, copie `.env.example` e substitua todos os placeholders por valores aleatórios locais; senhas na URL devem ser codificadas para URL (o gerador usa hexadecimal). Nunca versione `.env`.
 
-- Aplicação: http://localhost:8080
-- Swagger com autorização Bearer: http://localhost:8080/docs
-- OpenAPI: http://localhost:8080/openapi.json
-- Readiness: http://localhost:8080/api/v1/health/ready
+- Aplicação: http://127.0.0.1:8080
+- Swagger com autorização Bearer: http://127.0.0.1:8080/docs
+- OpenAPI: http://127.0.0.1:8080/openapi.json
+- Readiness: http://127.0.0.1:8080/api/v1/health/ready
 
 Crie uma conta na tela inicial: nome, email e senha de 15 a 128 caracteres. Não há conta padrão, senha compartilhada ou dados fictícios pré-carregados. Use dados sintéticos na demonstração. O token dura 15 minutos e fica apenas na memória; recarregar a página exige novo login. Sair revoga os tokens anteriores daquela conta.
 
-O PostgreSQL usa volume persistente; `migrate` aplica Alembic antes de iniciar a API. Apenas o Nginx está exposto, em `127.0.0.1:8080`. API e banco ficam na rede interna. O papel `fintrack_app` tem permissões DML; migrações usam `fintrack_admin`. O script de criação de papéis roda somente na inicialização de um volume vazio.
+O PostgreSQL usa volume persistente; `migrate` aplica Alembic antes de iniciar a API. Apenas o Nginx está exposto, por padrão em `127.0.0.1:8080`. API e banco ficam na rede interna. O papel `fintrack_app` tem permissões DML; migrações usam `fintrack_admin`. O script de criação de papéis roda somente na inicialização de um volume vazio.
 
 ```powershell
 docker compose stop
@@ -36,7 +54,7 @@ docker compose down
 
 Esses comandos preservam o volume. Não use `down -v` para encerrar uma apresentação com dados a preservar. Mudanças de senha no `.env` não alteram automaticamente os papéis de um volume existente.
 
-**Limite de validação desta entrega:** Docker e PostgreSQL não estão instalados no ambiente utilizado. Os comandos acima estão configurados, mas o build, a inicialização, o reinício do volume e a execução PostgreSQL devem ser verificados em máquina com Docker. A integração local foi executada com SQLite isolado, sem substituir esse aceite.
+**Validação em 13/12/2026.** A [auditoria](docs/projeto-final/AUDITORIA_FINAL.md) verificou a stack em porta alternativa, a migração e a leitura de uma meta após recriação dos containers com o mesmo volume. Se 8080 estiver ocupada, consulte o [roteiro de entrega](docs/projeto-final/CHECKLIST_ENTREGA.md).
 
 ## Estrutura e tecnologias
 
@@ -145,11 +163,11 @@ Use um `db-test` vazio para esse ensaio e confira contagens/somas. Restauração
 
 Senhas Argon2id com salt; JWT de curta duração validando assinatura, algoritmo, emissor, público, expiração e versão; 404 para dados de terceiros; erros sem SQL/credenciais; CORS fechado por padrão. Rate limit persistente: cinco falhas por par IP/email e cinquenta tentativas por IP em quinze minutos. O proxy substitui o IP encaminhado; não exponha a porta da API com confiança irrestrita em proxies. Para publicação externa, configurar HTTPS, proxy confiável, backup e operação; a configuração atual destina-se à apresentação local.
 
-Configurações ampliadas (foto, senha, notificações, plano etc.) continuam demonstrativas e não devem ser apresentadas como implementadas. Não há refresh token, recuperação de senha, recorrência automática, notificações ou integração bancária. Não foi feita certificação de segurança nem varredura CVE completa. Acessibilidade completa, desempenho, Docker/PostgreSQL, recuperação de backup e entrega acadêmica final ainda exigem validação registrada.
+Configurações ampliadas (foto, senha, notificações, plano etc.) continuam demonstrativas e não devem ser apresentadas como implementadas. Não há refresh token, recuperação de senha, recorrência automática, notificações ou integração bancária. Não foi feita certificação de segurança nem varredura CVE completa. Acessibilidade completa, desempenho, recuperação de backup e entrega acadêmica final ainda exigem validação registrada.
 
-GitHub Actions preserva as suítes anteriores e adiciona backend com PostgreSQL e smoke Compose. Não houve execução remota deste workflow nesta sessão. Deploy Pages exige `ENABLE_STATIC_PAGES=true`; Pages hospeda somente arquivos estáticos e não executa este backend. A aplicação full-stack deve ser demonstrada via Compose ou hospedagem apropriada.
+A [execução 49029069195](https://github.com/rth-ur/controle_financeiro/actions/runs/49029069195) falhou na integração de navegador. Compose e deploy foram pulados. Pages hospeda arquivos estáticos e não executa a API. Demonstre a aplicação pelo Compose.
 
-Resultados e limitações: [registro de execução](docs/projeto-final/REGISTRO_EXECUCAO.md), [matriz](docs/projeto-final/MATRIZ_REQUISITOS.md), [rastreabilidade](docs/projeto-final/RASTREABILIDADE.md), [planejamento](docs/projeto-final/PLANEJAMENTO.md), [BRD](docs/projeto-final/BRD.md) e [ERS/SRS](docs/projeto-final/ERS_SRS.md). Documentos antigos de apresentação representam versões anteriores.
+Resultados e limitações: [registro de execução](docs/projeto-final/REGISTRO_EXECUCAO.md), [matriz](docs/projeto-final/MATRIZ_REQUISITOS.md), [rastreabilidade](docs/projeto-final/RASTREABILIDADE.md), [planejamento](docs/projeto-final/PLANEJAMENTO.md), [BRD](docs/projeto-final/BRD.md) e [ERS/SRS](docs/projeto-final/ERS_SRS.md). Os PDFs e editáveis da série 01–07 ficam na entrega acadêmica.
 
 ## Exemplo de uso no PowerShell
 

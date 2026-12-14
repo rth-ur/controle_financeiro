@@ -117,6 +117,11 @@ def test_owned_crud(client, account, resource, body, patch):
     assert client.delete(url, headers=b).status_code == 404
     edited = client.patch(url, headers=a, json=patch)
     assert edited.status_code == 200, edited.text
+    saved = client.get(url, headers=a)
+    assert saved.status_code == 200
+    for field, expected in patch.items():
+        assert edited.json()[field] == expected
+        assert saved.json()[field] == expected
     if resource == "goals":
         assert edited.json()["progress"] == "125.0"
         assert edited.json()["remaining"] == "0.00"

@@ -1,0 +1,3 @@
+GET /api/v1/transactions
+HTTP 401
+{"error":{"code":"unauthorized","message":"Autenticação inválida ou expirada.","details":[],"request_id":"6af73f9d-2ded-4aea-b39c-5bb4d6dd6c91"}}

@@ -1,0 +1,10 @@
++++ b/docs/projeto-final/PLANEJAMENTO.md
++## Revisão após especificação de negócio e software
++Registro histórico: BRD.md, ERS_SRS.md, REGRAS_NEGOCIO.md e RASTREABILIDADE.md foram produzidos na etapa documental. A01 avançou para minuta, sem aceite formal ou medição de esforço. A02 continuava pendente: fluxos preliminares não substituem quatro diagramas finais. O total 104–174 h é a estimativa original completa, não esforço restante. Reestimar após revisão e confirmação da equipe.
++| Atividade | Refinamento necessário pela ERS | Saída adicional obrigatória |
++| A01 | Revisar catálogo, campos, senha/sessão e RN01–RN20 | Decisões confirmadas |
++| A02 | Contratos, modelo e quatro diagramas | Correspondência com RF01–RF18 |
++| A03 | Ambiente Python/Docker e baseline legado | Resultados reais registrados |
++| A04 | NUMERIC/DATE, UUID, ownership e constraints | TA11/TA14; agregados independentes da paginação |
++| A05 | Expiração, revogação e rate limit persistido | TA01–TA04/TA16 |
++| A06 | Catálogos somente leitura e histórico real | TA05–TA10/TA17; sem CRUD de categorias |

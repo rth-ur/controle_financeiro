@@ -1,0 +1,23 @@
+eaba0af 2026-12-12
+
+docs/projeto-final/ARQUITETURA_PROPOSTA.md
+docs/projeto-final/IMPORTACAO.md
+docs/projeto-final/MATRIZ_REQUISITOS.md
+docs/projeto-final/PLANEJAMENTO.md
+docs/projeto-final/PLANO_IMPLEMENTACAO.md
+docs/projeto-final/RASTREABILIDADE.md
+docs/projeto-final/REGISTRO_EXECUCAO.md
+docs/projeto-final/RISCOS_E_DECISOES.md
+cc71641 2026-12-12
+
+docs/projeto-final/ARQUITETURA_PROPOSTA.md
+docs/projeto-final/AUDITORIA_INICIAL.md
+docs/projeto-final/BRD.md
+docs/projeto-final/ERS_SRS.md
+docs/projeto-final/MATRIZ_REQUISITOS.md
+docs/projeto-final/PLANEJAMENTO.md
+docs/projeto-final/PLANO_IMPLEMENTACAO.md
+docs/projeto-final/RASTREABILIDADE.md
+docs/projeto-final/REGISTRO_EXECUCAO.md
+docs/projeto-final/REGRAS_NEGOCIO.md
+docs/projeto-final/RISCOS_E_DECISOES.md

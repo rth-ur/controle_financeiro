@@ -614,7 +614,7 @@
 <div class="set-overlay" id="ov-set">
   <div class="set-modal">
     <div class="set-top">
-      <span class="set-title">Configurações</span>
+      <span class="set-title">Configurações · prévia</span>
       <button class="modal-close" onclick="closeSettings()">×</button>
     </div>
     <div class="set-body">
@@ -643,8 +643,8 @@
             <div class="srow"><div class="sr-info"><div class="sr-label">Senha</div><div class="sr-desc">Troca de senha ainda não disponível</div></div><button class="btn btn-ghost btn-xs" disabled>Alterar</button></div>
           </div>
           <div class="sgroup"><div class="sg-title">Segurança</div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">Autenticação 2 fatores</div><div class="sr-desc">Proteção extra via app autenticador</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
-            <div class="srow"><div class="sr-info"><div class="sr-label">Encerrar sessão automaticamente</div><div class="sr-desc">Após período de inatividade</div></div><select class="sinp sr-ctrl"><option>30 min</option><option selected>1 hora</option><option>8 horas</option></select></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">Autenticação em dois fatores</div><div class="sr-desc">Indisponível nesta versão</div></div></div>
+            <div class="srow"><div class="sr-info"><div class="sr-label">Duração da sessão</div><div class="sr-desc">Por padrão, 15 minutos a partir do login. Recarregar exige nova entrada.</div></div></div>
           </div>
         </div>
         <div class="spanel" id="sp-aparencia">
@@ -657,7 +657,7 @@
             <div class="srow"><div class="sr-info"><div class="sr-label">Reduzir animações</div><div class="sr-desc">Para acessibilidade</div></div><div class="stog sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
           </div>
         </div>
-        <div class="spanel" id="sp-notif">
+        <div class="spanel" id="sp-notif"><p role="note">Simulação visual. Nenhuma notificação é enviada.</p>
           <div class="sgroup"><div class="sg-title">Alertas financeiros</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Vencimentos próximos</div><div class="sr-desc">Aviso 3 dias antes</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Metas atingidas</div><div class="sr-desc">Celebre objetivos concluídos</div></div><div class="stog on sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
@@ -669,7 +669,7 @@
             <div class="srow"><div class="sr-info"><div class="sr-label">Push no navegador</div></div><div class="stog sr-ctrl" onclick="this.classList.toggle('on')"><div class="stog-d"></div></div></div>
           </div>
         </div>
-        <div class="spanel" id="sp-financeiro">
+        <div class="spanel" id="sp-financeiro"><p role="note">Simulação visual. Estas opções não alteram os cálculos.</p>
           <div class="sgroup"><div class="sg-title">Preferências</div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Moeda</div></div><select class="sinp sr-ctrl"><option selected>R$ — Real</option><option>$ — Dólar</option><option>€ — Euro</option></select></div>
             <div class="srow"><div class="sr-info"><div class="sr-label">Dia de fechamento</div></div><select class="sinp sr-ctrl"><option>Dia 1</option><option>Dia 5</option><option selected>Dia 10</option><option>Dia 15</option><option>Dia 20</option><option>Dia 25</option></select></div>

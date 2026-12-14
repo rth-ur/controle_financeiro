@@ -1,0 +1,32 @@
+✔ CT01 saldo vazio e saldo negativo (7.2988ms)
+✔ CT02 soma monetaria em centavos e valores do banco (0.3744ms)
+✔ CT03 transacao valida (0.3004ms)
+✔ CT04 descricao e tipo obrigatorios (0.3157ms)
+✔ CT05 valores invalidos (0.2806ms)
+✔ CT06 integracao do adaptador com transporte simulado (2.4174ms)
+✔ CT07 falha HTTP (1.6948ms)
+✔ CT08 rede e timeout propagados (0.7032ms)
+✔ CT09 JSON invalido (0.4843ms)
+✔ CT10 campos ausentes e cotacoes invalidas (1.5303ms)
+✔ CT11 conversao direta, inversa, cruzada e mesma moeda (0.4873ms)
+✔ CT12 conversao rejeita valor ou moeda invalidos (1.6156ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.7965
+ℹ start of coverage report
+ℹ --------------------------------------------------------------
+ℹ file          | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------
+ℹ src           |        |          |         | 
+ℹ  finance.js   |  97.83 |    97.73 |  100.00 | 45
+ℹ tests         |        |          |         | 
+ℹ  api.tests.js | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------
+ℹ all files     |  98.88 |    98.65 |  100.00 | 
+ℹ --------------------------------------------------------------
+ℹ end of coverage report
