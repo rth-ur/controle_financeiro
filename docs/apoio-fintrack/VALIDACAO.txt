@@ -1,0 +1,24 @@
+FinTrack | Ensaio de reprodução local | 13/12/2026
+Síntese dos resultados observados. Baseline Git 00dab67 com alterações locais.
+Ambiente Windows, PowerShell, Python 3.12, Docker Desktop com Compose e Chrome.
+Projeto isolado ftentrega21e19a75, porta 18217. Build com cache local disponível.
+O ensaio usou uma extração sem .git, .env, .venv ou node_modules dentro da árvore do projeto.
+O .env foi criado na primeira inicialização. Os dados e segredos gerados ficaram fora do ZIP.
+
+fintrack.cmd iniciar e saude
+Banco, API e web saudáveis. migrate saiu com código 0. SQL confirmou alembic_version 0001.
+Chrome automatizado exibiu Entrar e 23 operações no Swagger. OpenAPI registrou 14 caminhos.
+Os atalhos app e swagger foram conferidos com a abertura de aba simulada. A verificação real das páginas usou Playwright.
+fintrack.cmd dados
+Conta fictícia criada e autenticada, três transações, uma meta, um evento, saldo lido R$ 3.670,00.
+Consulta anônima a /api/v1/transactions retornou 401.
+fintrack.cmd testes
+PostgreSQL de teste isolado. 35 casos de backend aprovados, um aviso em 21,86 s.
+Testes de CRUD para transações, metas e eventos e isolamento entre contas aprovados.
+Python legado 16 aprovados em 2,01 s. Node 12 aprovados e zero falhas.
+Ruff e npm.cmd run check aprovados na árvore original com os mesmos fontes.
+fintrack.cmd parar, iniciar, parar
+Após retomar com o mesmo volume, consulta SQL confirmou 3 transações. Encerramento final retornou código 0.
+
+O ZIP final foi reextraído e comparado com a árvore ensaiada. Somente .gitattributes e ENTREGA_FINAL.md mudaram depois do ensaio. Código executável, migrações, Docker e testes são idênticos. Foram conferidos 53 hashes do índice de evidências. A CI remota não foi reexecutada.
+A instalação de Docker e Python em um computador novo, a distribuição de tarefas individuais e a apresentação presencial não foram validadas aqui.
