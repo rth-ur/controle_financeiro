@@ -1,6 +1,10 @@
 # FinTrack
 
+<<<<<<< HEAD
 **Auditoria independente de 14/12/2026:** [18 de 23 critérios comprovados](docs/projeto-final/AUDITORIA_FINAL.md), quatro parciais e um não atendido. A entrega ainda tem pendências obrigatórias. Rodada local após correções: 44 testes backend, 16 pytest legados, 12 Node e smoke Chromium aprovados. O commit-base `2647460` passou em PostgreSQL e Compose na [execução 49200009047](https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047). As correções desta auditoria são locais e não foram enviadas ao GitHub. Docker não estava disponível nesta máquina; o Python funcionou via `.venv/Scripts/python.exe`, enquanto o comando global `python` falhou. Prepare os pré-requisitos antes de usar os atalhos.
+=======
+[Ver documento de evidências do FinTrack (PDF)](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf)
+>>>>>>> 2a5ef06dd47d76d2434115322243039783bf0784
 
 Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
 
