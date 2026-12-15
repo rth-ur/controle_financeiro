@@ -149,6 +149,7 @@ def test_patch_validation_and_boundaries(client, account):
         {"value": None},
         {"user_id": user["id"]},
         {"date": "2026-02-30"},
+        {"date": "2026-W01-1"},
         {"category": "unknown"},
         {"description": " "},
         {"id": user["id"]},
@@ -156,6 +157,11 @@ def test_patch_validation_and_boundaries(client, account):
         assert client.patch(url, headers=headers, json=patch).status_code == 422
     assert client.patch(url, headers=headers, json={"value": "1.230"}).json()["value"] == "1.23"
     assert client.get(PREFIX + "/transactions/not-a-uuid", headers=headers).status_code == 422
+    for resource, body in [("transactions", TX), ("events", EVENT)]:
+        assert (
+            client.post(PREFIX + "/" + resource, headers=headers, json={**body, "date": "2026-W01-1"}).status_code
+            == 422
+        )
 
 
 def test_summary_precision_periods_and_mutations(client, account):
@@ -227,7 +233,20 @@ def test_login_rate_limit(client, account):
 def test_openapi_and_health(client):
     spec = client.get("/openapi.json").json()
     assert "HTTPBearer" in spec["components"]["securitySchemes"]
-    assert len(spec["paths"]) == 14
+    expected = {
+        PREFIX + "/auth/register": {"post"},
+        PREFIX + "/auth/login": {"post"},
+        PREFIX + "/auth/me": {"get"},
+        PREFIX + "/auth/logout": {"post"},
+        PREFIX + "/catalogs": {"get"},
+        PREFIX + "/dashboard/summary": {"get"},
+        PREFIX + "/health/live": {"get"},
+        PREFIX + "/health/ready": {"get"},
+    }
+    for resource in ("transactions", "goals", "events"):
+        expected[PREFIX + "/" + resource] = {"get", "post"}
+        expected[PREFIX + "/" + resource + "/{identifier}"] = {"get", "patch", "delete"}
+    assert {path: set(methods) for path, methods in spec["paths"].items()} == expected
     for path, methods in spec["paths"].items():
         for method, operation in methods.items():
             assert operation["summary"]
@@ -235,6 +254,33 @@ def test_openapi_and_health(client):
                 assert operation["security"]
     assert client.get("/docs").status_code == 200
     assert client.get(PREFIX + "/health/ready").status_code == 200
+
+
+@pytest.mark.parametrize(
+    "resource,body,field,schema",
+    [
+        ("transactions", TX, "value", "TransactionCreate"),
+        ("goals", GOAL, "target", "GoalCreate"),
+        ("goals", GOAL, "current", "GoalCreate"),
+        ("events", EVENT, "value", "EventCreate"),
+    ],
+)
+def test_openapi_money_matches_http_contract(client, account, resource, body, field, schema):
+    spec = client.get("/openapi.json").json()
+    for name in (schema, schema.replace("Create", "Patch")):
+        prop = spec["components"]["schemas"][name]["properties"][field]
+        types = {option["type"] for option in prop.get("anyOf", [prop])}
+        assert "string" in types
+        assert "number" not in types and "integer" not in types
+    headers, _ = account()
+    url = PREFIX + "/" + resource
+    assert client.post(url, headers=headers, json={**body, field: 12.5}).status_code == 422
+    created = client.post(url, headers=headers, json={**body, field: "12.50"})
+    assert created.status_code == 201
+    assert created.json()[field] == "12.50"
+    item_url = url + "/" + created.json()["id"]
+    assert client.patch(item_url, headers=headers, json={field: 13.5}).status_code == 422
+    assert client.get(item_url, headers=headers).json()[field] == "12.50"
 
 
 def test_migration_matches_models(application):

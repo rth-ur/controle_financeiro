@@ -1,206 +1,93 @@
-﻿# Auditoria final do FinTrack • 13/12/2026
+# Auditoria final independente — FinTrack
 
-**Parecer de entrega pendente.** Base 00dab67 e alterações locais desta revisão. Foram lidos integralmente [Requisito 1](../requisitos_professor/Requisito1.txt) e [Requisito 2](../requisitos_professor/Requisito2.txt). A unidade de contagem é cada um dos 23 critérios solicitados, sem repetir exigências comuns aos dois textos. [Matriz atual](MATRIZ_REQUISITOS.md) e [pendências](PENDENCIAS_FINAIS.md).
+Data: **14/12/2026**, America/Sao_Paulo. Base inspecionada: **26474603ed5081384693ca01f6251ac4c103c375**, inicialmente sem modificações. Parecer inclui as correções locais descritas abaixo. **Entrega ainda não concluída: 18 de 23 critérios atendidos e comprovados, 4 parcialmente atendidos, 1 não atendido e 0 sem qualquer verificação na tabela consolidada.** Isso não significa que todos os procedimentos práticos tenham sido executados: os limites estão discriminados.
 
-Os exemplos de pedidos do R1 ilustram o formato dos RB. O tema financeiro e Python são permitidos pelo R2. Fluxograma do BRD é recomendado. O PDF do BRD é obrigatório. Para o relatório de evidências o professor exige apresentação profissional com cabeçalho, rodapé e imagens, sem impor DOCX. A apresentação em sala é uma obrigação futura distinta do preparo.
+Foram lidos integralmente [Requisito1.txt](../requisitos_professor/Requisito1.txt) e [Requisito2.txt](../requisitos_professor/Requisito2.txt). Foram inspecionados código, testes, migração, Compose/Dockerfiles/Nginx, README, planejamento, fontes e exportações de diagramas, documentos acadêmicos e evidências. O relatório anterior foi preservado em [AUDITORIA_2026-12-13.md](evidencias/auditoria-2026-12-14/AUDITORIA_2026-12-13.md). Suas conclusões não foram aceitas automaticamente.
+
+## Método e obrigatoriedade
+
+A unidade de contagem é cada um dos **23 critérios solicitados**, não cada RF, linha dos enunciados, teste parametrizado ou figura. Exigências repetidas foram consolidadas. Todos os critérios correspondem aos mínimos do R1/R2 ou à preparação necessária para demonstrá-los. O R1 exige BRD em PDF; o R2 exige evidências profissionais com cabeçalho, rodapé e prints, além da apresentação em sala. Não exige DOCX, CI verde, hospedagem pública, C# obrigatório, Gantt ou percentual de cobertura. Python e tema financeiro são permitidos. Fluxos de processo no BRD são opcionais/recomendados; exemplos de pedidos não viram requisitos financeiros.
+
+“Atendido e comprovado” exige artefato inspecionado e evidência adequada ao critério. Para execução, distinguem-se prova local desta rodada, prova remota do mesmo SHA-base e registro histórico. Hash coincidente prova integridade frente ao índice, não autoria nem autenticidade da data. Declaração de funcionalidade, comentário ou teste com nome sugestivo não é prova suficiente.
 
 ## Avaliação individual
 
-Caminhos a partir da raiz, exceto documentos nesta pasta. E01–E44 remetem ao [índice](evidencias/INDICE_EVIDENCIAS.md). Os 44 hashes SHA-256 coincidiram com os arquivos locais. Isso verifica integridade em relação ao índice, sem provar autoria ou data histórica.
+Caminhos documentais são relativos a docs/projeto-final; caminhos de código mencionados sem prefixo de camada ficam em backend/app. [Matriz vigente](MATRIZ_REQUISITOS.md) reproduz as mesmas classificações.
 
-| Nº | Critério | Classificação | Fundamentação e limite |
+| Nº | Referência | Critério | Classificação | Evidência e limites |
+|---|---|---|---|---|
+| 01 | BRD-01–08 | BRD | Atendido e comprovado | 01_BRD_FinTrack.pdf, 11 páginas, §§1–10: introdução, objetivo, escopo, problema, OB01–06, stakeholders, RB01–10, RN01–20 e CS01–08. PDF aberto, texto conferido e páginas 7/9 inspecionadas visualmente. Fluxos FP01–04 incluídos; são opcionais no R1. BRD.md preserva o levantamento anterior. |
+| 02 | SRS-01–02 | ERS/SRS | Atendido e comprovado | ERS_SRS.md §§4–10 e 02_ERS_SRS_FinTrack.pdf: 18 RF, 12 RNF e 24 aceites rastreáveis. A existência da especificação não comprova todos os RNFs; carga, acessibilidade integral e restauração permanecem sem validação. |
+| 03 | PLN-01 | Planejamento | Atendido e comprovado | PLANEJAMENTO.md A00–A12, dependências e esforço; 04_Planejamento_Projeto.pdf §§2–4 e REGISTRO_EXECUCAO.md. Proposta e reconstrução da execução são distinguidas. Soma das estimativas corrigida para 94–154 horas-pessoa. |
+| 04 | PLN-01 | Cronograma | Parcialmente atendido | PLANEJAMENTO.md organiza cinco ciclos, mas não define duração das janelas, capacidade nem prazo confirmado. PDF 04 §§3–4 separa sequência proposta e datas do Git. Commits não comprovam início/fim de cada tarefa. Não se exige Gantt nem ferramenta específica. |
+| 05 | PLN-02 | Divisão de tarefas | Não atendido | PLANEJAMENTO.md e PDF 04 §5 não vinculam pessoas a atividades realizadas. Nesta auditoria o usuário confirmou Arthur Clemente, Wendel Cavalcante e Wadson Venancio, sem atribuições ou datas. Papéis genéricos não atendem à divisão exigida. |
+| 06 | UML-01–04 | Diagramas | Atendido e comprovado | diagramas/01-casos-de-uso.mmd, 02-classes.mmd, 03-entidade-relacionamento.mmd, 04-sequencia-login.mmd e 05-sequencia-transacao.mmd; SVG/PNG e PDF 03 §§2–7. Confrontados com models.py, routes.py, auth.py e finance.py. Classes reais, FKs RESTRICT e sequência commit/refresh correspondem ao código. Os desenhos são recortes, não contratos completos. |
+| 07 | API-01 | API REST | Atendido e comprovado | backend/app/api/routes.py e src/api.js: 23 operações em 14 caminhos, verbos GET/POST/PATCH/DELETE, paginação e códigos HTTP. pytest local e smoke_browser exercitaram a API real. OpenAPI exportado comparado com a fábrica atual. |
+| 08 | API-02 | Login | Atendido e comprovado | src/auth.js e src/index.html: cadastro, login, erro, logout e retorno ao login após reload. scripts/smoke_browser.py passou com API, Uvicorn e Chromium reais em banco SQLite temporário. |
+| 09 | SEC-01/03 | Autenticação segura | Atendido e comprovado | infrastructure/security.py, api/dependencies.py e application/auth.py: assinatura HS256, claims obrigatórios, validade, usuário ativo, versão revogável e limite de tentativas persistido. test_invalid_tokens, test_logout_revokes_all_tokens e testes de rate limit passaram. Escopo: demonstração local; não é certificação de produção/HTTPS. |
+| 10 | SEC-02 | Armazenamento de credenciais | Atendido e comprovado | backend/app/infrastructure/security.py usa Argon2id; test_registration_credentials_and_duplicate verifica hashes diferentes e válidos para a mesma senha. UserOut não expõe hash. scripts/configure_env.py gera segredos e .gitignore exclui .env. Credenciais sintéticas de testes não são credenciais de operação. |
+| 11 | CRUD-01–03 | CRUD completo | Atendido e comprovado | resource_routes e FinanceService implementam criar/listar/detalhar/alterar/excluir transactions, goals e events. test_owned_crud verifica nova leitura após PATCH e 404 após DELETE e acesso de terceiro. Smoke de navegador passou nos três ciclos. Categorias são catálogo fixo (RF10/RN13); não há CRUD de usuários administrativos ou categorias prometido. |
+| 12 | API-03 | Swagger | Atendido e comprovado | backend/app/main.py, schemas.py, routes.py e openapi.json: interface local, Bearer, schemas, exemplos e erros. Smoke carregou /docs sem rede externa. Corrigido tipo monetário no schema; quatro regressões confrontam schema e HTTP. Filtros compartilhados ainda aparecem para metas/eventos, mas a descrição avisa quais geram 422. |
+| 13 | ERR-01 | Tratamento de erros | Atendido e comprovado | backend/app/api/errors.py e domain/errors.py: envelope com request_id, validação redigida, 401/404/409/422/429/500/503. test_unexpected_error_redacted e test_unavailable_database_does_not_expose_driver_details passaram. Falhas de banco foram injetadas; queda real de PostgreSQL não foi executada nesta rodada. |
+| 14 | TST-01–02 | Pelo menos cinco testes automatizados | Atendido e comprovado | backend/tests/test_api.py, test_integrity.py, test_import.py e test_security_review.py: 44 execuções backend após correção; 16 pytest legadas e 12 Node adicionais. Total 72, incluindo parametrizações, sem contar o smoke. Há mais de cinco cenários distintos; ver pytest.xml e node.txt desta rodada. |
+| 15 | DB-01 | Banco de dados em Docker | Atendido e comprovado | compose.yaml, backend/Dockerfile e deploy/init-db.sh. GitHub Actions 49200009047 no SHA 2647460: serviço PostgreSQL, testes de migração e job Compose com build, up --wait, readiness e suítes concluídos com sucesso. Evidência remota consultada nesta auditoria; Docker ausente nesta máquina. Persistência de volume só possui registro histórico, não novo ensaio local. |
+| 16 | DB-02 | ORM | Atendido e comprovado | backend/app/infrastructure/models.py e repositories.py; backend/migrations/versions/0001_initial.py. SQLAlchemy real nas operações, constraints e índices. Migração aplicada em SQLite na rodada local; test_migration_matches_models passou. PostgreSQL passou na CI do SHA-base. |
+| 17 | ARC-01 | Arquitetura limpa | Parcialmente atendido | domain/rules.py é independente, mas application/finance.py importa SQLAlchemy, Transaction e OwnedRepository concreto; application/auth.py acessa modelos; application/importing.py importa DTOs de api/schemas.py. Camadas existem, mas a direção das dependências não é integralmente invertida. Refatoração relevante não executada. |
+| 18 | ARC-01 | Modularidade | Atendido e comprovado | backend/app separa API, aplicação, domínio e infraestrutura, com composição em main.py, handlers e schemas separados. resource_routes evita três implementações duplicadas de CRUD. Modularidade não implica aderência integral à arquitetura limpa. |
+| 19 | CODE-01 | Clean Code | Parcialmente atendido | Ruff check e format aprovados; regras financeiras isoladas e DTOs tipados. src/script.js mantém estado global, nomes abreviados e várias responsabilidades; src/index.html contém handlers inline. Serviços/helpers têm tipagem parcial. São achados qualitativos concretos, sem impor um limite arbitrário de linhas. |
+| 20 | DOC-01 | README | Atendido e comprovado | README.md inclui pré-requisitos, configuração, Compose, URLs, testes, migrações, tecnologias e limitações. Atualizado com resultados desta auditoria e ressalva do Python/Docker ausentes no PATH desta máquina. Guia local e CI fornecem evidência complementar; reprodução limpa na máquina da sala continua pendente. |
+| 21 | REP-01–02 | Repositório GitHub | Atendido e comprovado | https://github.com/rth-ur/controle_financeiro: main remoto e HEAD inicial iguais a 26474603ed5081384693ca01f6251ac4c103c375. Consulta de branch e Actions confirmou acesso ao código-base. As correções e os relatórios desta rodada permanecem locais, sem push/merge; publicar a revisão final é ação de entrega pendente. |
+| 22 | EVD-01 | Documento de evidências | Atendido e comprovado | 05_Documento_Evidencias_FinTrack.pdf: 24 páginas, cabeçalho, rodapé, sumário, figuras, legendas, planejamento, resultados e limites. Inspeção visual nas páginas 7/11/21 e leitura do texto. Os 53 hashes E01–E53 coincidiram. Este relatório e evidencias/auditoria-2026-12-14 complementam o recorte histórico de 13/12. |
+| 23 | DEM-01 | Preparação da demonstração | Parcialmente atendido | APRESENTACAO.md, fintrack.cmd, scripts/apresentacao.py, PDFs 06/07 e PPTX organizam roteiro, dados, tempo e contingência. Smoke técnico passou. Faltam ensaio integral na máquina da sala, divisão das falas e prazo. Apresentação à turma: não verificada, obrigação futura distinta deste preparo. |
+
+## Verificação prática
+
+Evidências novas: [pasta da rodada](evidencias/auditoria-2026-12-14/). Não foram usados dados pessoais ou bancos de operação.
+
+| Procedimento | Resultado e alcance |
+|---|---|
+| Ambiente | Windows; Python 3.13.5 via .venv/Scripts/python.exe; Node 24.16.0. `python` do PATH falha; `docker` não localizado no PATH nem em C:/Program Files/Docker/Docker/resources/bin/docker.exe. Nenhum container local foi iniciado. |
+| Migração e suíte local | `python -m pytest backend/tests tests -q -p no:cacheprovider`: **60 aprovados** após as correções, sendo 44 backend e 16 legados; 1 aviso Starlette/httpx. Alembic aplica 0001 em SQLite temporário. Antes da correção havia 56 aprovados. [pytest.txt](evidencias/auditoria-2026-12-14/pytest.txt), [JUnit](evidencias/auditoria-2026-12-14/pytest.xml). |
+| JavaScript e qualidade | `npm.cmd test`: **12 aprovados**. `npm.cmd run check`, `ruff check backend scripts` e `ruff format --check backend scripts` passaram. [node.txt](evidencias/auditoria-2026-12-14/node.txt), [qualidade.txt](evidencias/auditoria-2026-12-14/qualidade.txt). |
+| Aplicação real local | `python -m scripts.smoke_browser`: Uvicorn em porta aleatória, Chromium, SQLite, migração e assets reais. Cadastro/login, senha incorreta, três CRUDs, duas contas, 404 cruzado, reload, logout, totais, XSS, formulário preservado em erro simulado, mobile e Swagger passaram. Tráfego externo bloqueado; zero page errors. [browser.txt](evidencias/auditoria-2026-12-14/browser.txt). |
+| Persistência local adicional | Aplicação e engine descartados e recriados contra o mesmo arquivo SQLite. Novo login recuperou transação, meta e evento com IDs e campos idênticos; saldo 12.50; logout revogou token. Mesmo processo do sistema operacional: **não equivale a reiniciar container ou restaurar backup**. [persistencia.txt](evidencias/auditoria-2026-12-14/persistencia.txt). |
+| PostgreSQL/Compose remoto | Consulta à [execução 49200009047](https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047), SHA-base 2647460, retornou sucesso nos jobs legados, backend/PostgreSQL e Compose. Passos incluem migração/testes, auditoria de dependências, browser, `config --quiet`, `up -d --build --wait web`, readiness e ambas as suítes. Pages foi pulado. [github.json](evidencias/auditoria-2026-12-14/github.json). A consulta não executou nem modificou o workflow. |
+| Persistência em volume Docker | Relatório de 13/12 registra uma meta recuperada após recriação com mesmo volume; E14–16 mostram ambiente, não o ciclo completo. Mantido como evidência histórica limitada. **Não repetida** nesta máquina. CI consultada inicia e encerra Compose, mas não contém teste de restart com comparação de dados. |
+| Swagger e contrato | /docs e assets locais carregados; 23 operações/14 caminhos e Bearer conferidos. OpenAPI em disco igual ao gerado após correção. CRUDs foram executados por cliente HTTP/UI própria; execução integral pelo botão Try it out permanece não verificada. |
+| Documentos e evidências | BRD PDF com 11 páginas; evidências PDF com 24. PDFs 02/03/04/06/07 também abertos e texto inspecionado nos trechos pertinentes. Os 53 arquivos indexados conferiram: [integridade-evidencias.json](evidencias/auditoria-2026-12-14/integridade-evidencias.json). Revisão visual amostral, não certificação tipográfica de cada página. |
+
+## Achados, gravidade e correções
+
+**Crítico:** nenhum problema confirmado nos caminhos exercitados. A ausência de achado não garante ausência de vulnerabilidades.
+
+| ID | Gravidade | Natureza | Achado / efeito / estado |
 |---|---|---|---|
-| 01 | BRD | Parcialmente atendido | BRD.md §§1–11 contém problema, escopo, objetivos, stakeholders, RB, regras, fluxo e indicadores. Minuta sem o PDF exigido. A descrição do Supabase refere-se à situação inicial. |
-| 02 | ERS/SRS | Atendido e comprovado | ERS_SRS.md §§4–6 e 9–10 define RF01–18, RNF01–12 e critérios de aceitação. Documentar um RNF não comprova seu cumprimento. |
-| 03 | Planejamento | Atendido e comprovado | PLANEJAMENTO.md A00–A12 e REGISTRO_EXECUCAO.md, E32–34. Dependências, estimativas e revisão após especificação documentam a etapa de backend. |
-| 04 | Cronograma | Parcialmente atendido | PLANEJAMENTO.md organiza cinco ciclos e marcos sem duração de cada janela ou vínculo com prazos confirmados. O professor não exige Gantt. |
-| 05 | Divisão de tarefas | Não atendido | PLANEJAMENTO.md mantém responsáveis a confirmar. Créditos no README e commits não documentam distribuição acordada. |
-| 06 | Diagramas | Atendido e comprovado | Quatro desenhos revisados abaixo substituem os preliminares para avaliação. Conferidos contra E08–10, models.py, routes.py e finance.py. Revisar a renderização antes de imprimir. |
-| 07 | API REST | Atendido e comprovado | backend/app/api/routes.py, src/api.js, E06. Recursos versionados, verbos, paginação, códigos HTTP e integração. |
-| 08 | Login | Atendido e comprovado | src/index.html, src/auth.js, E17–18 e E29. Cadastro e login novos na stack e novo login após recriação. |
-| 09 | Autenticação segura | Atendido e comprovado | backend/app/application/auth.py, api/dependencies.py e backend/tests/test_api.py. Suíte verifica expiração, logout, limitação de tentativas e identidade. Escopo local, sem certificação para internet. |
-| 10 | Credenciais | Atendido e comprovado | backend/app/infrastructure/security.py, scripts/configure_env.py e test_registration_credentials_and_duplicate. Argon2id com hashes distintos, sem senha no retorno. |
-| 11 | CRUD completo | Atendido e comprovado | test_owned_crud em backend/tests/test_api.py cobre transactions, goals e events com dois titulares. E20–24 mostram transações. RF10 mantém catálogo fixo. |
-| 12 | Swagger | Atendido e comprovado | backend/app/main.py, api/routes.py, api/schemas.py, E03 e E07. Interface local, Bearer, modelos e respostas. A visualização de autorização não prova envio pelo Swagger. |
-| 13 | Erros | Atendido e comprovado | backend/app/api/errors.py e backend/tests/test_integrity.py. Erros estruturados, validação e falha de banco simulada. E36–37 mostram 401 real. |
-| 14 | Cinco testes | Atendido e comprovado | backend/tests/test_api.py cobre cadastro, duplicidade, login, logout, CRUD, resumo e paginação. Mesmo sem contar variantes há mais de cinco casos. |
-| 15 | Banco Docker | Atendido e comprovado | compose.yaml, deploy/init-db.sh e E08–16. PostgreSQL 17, volume e leitura após recriação nesta auditoria. |
-| 16 | ORM | Atendido e comprovado | backend/app/infrastructure/models.py, repositories.py e backend/migrations/versions/0001_initial.py. SQLAlchemy, revisão 0001 e test_migration_matches_models. |
-| 17 | Arquitetura limpa | Parcialmente atendido | backend/app/domain/rules.py independente. application/finance.py importa SQLAlchemy, Transaction e OwnedRepository concreto. A direção das dependências difere da proposta com interfaces. |
-| 18 | Modularidade | Atendido e comprovado | backend/app separa API, domínio, serviços e persistência. resource_routes compartilha operações dos três recursos. |
-| 19 | Clean Code | Parcialmente atendido | Ruff aprovado. src/script.js concentra estado, DOM e operações assíncronas em cerca de mil linhas. src/index.html mistura marcação e handlers. |
-| 20 | README | Atendido e comprovado | README.md contém requisitos, configuração, URLs, testes, tecnologias e limites. Atualizado o relato anterior de Docker indisponível. |
-| 21 | GitHub | Parcialmente atendido | E11–13 identificam o SHA remoto do código-base. A titularidade pelo grupo e o acesso à revisão final ainda precisam ser confirmados. Alterações locais fora do SHA. |
-| 22 | Documento de evidências | Parcialmente atendido | evidencias/MATERIAL_DOCUMENTO_EVIDENCIAS.md e índice organizam as provas. Falta peça com figuras incorporadas, cabeçalho e rodapé. |
-| 23 | Preparação da demonstração | Parcialmente atendido | E17–29, seed.py e CHECKLIST_ENTREGA.md. Falta ensaio integral na máquina de apresentação. A apresentação em sala não foi verificada. |
+| A01 | Alto | Obrigatório | Divisão individual inexistente e cronograma sem janelas/datas/capacidade confirmadas. PDFs 04 §5 e 05 §2 confirmam a lacuna. Nomes confirmados nesta conversa não identificam o trabalho de cada pessoa. Aberto. |
+| A02 | Alto | Obrigatório para apresentação | Docker ausente e Python global inoperante neste ambiente. Atalhos fintrack.cmd dependem de ambos. CI remota verde não prepara a máquina da sala. Ensaiar no equipamento definitivo. Aberto. |
+| A03 | Médio | Obrigatório: Swagger | Schema monetário dizia number ou string, enquanto `money()` rejeita JSON numérico. Corrigido com `BeforeValidator(..., json_schema_input_type=str)`, sem alterar a regra financeira. OpenAPI e guia regenerados; quatro regressões verificam criação/patch e ausência de escrita no PATCH rejeitado. Encerrado localmente. |
+| A04 | Médio | Obrigatório: qualidade documental/UI | Botões de apagar histórico/excluir conta diziam “Requer confirmação por e-mail”, sem endpoint ou serviço de email. Agora desabilitados e rotulados indisponíveis; aviso demonstrativo visível em todas as abas de configurações. Não foi implementada função fora de escopo. Encerrado localmente. |
+| A05 | Médio | Obrigatório: arquitetura | Dependências application → infraestrutura e application/importing → API. Para inverter seria necessário extrair contratos, separar DTOs de importação e injetar repositório/transação na composição. É refatoração relevante, apresentada aqui e **não executada**. Professor exige boas práticas, sem impor interfaces específicas. Aberto. |
+| A06 | Médio | Obrigatório: Clean Code | Estado global e responsabilidades misturadas no frontend; handlers inline; tipagem incompleta em serviços. Requer decomposição gradual com regressão. Lint aprovado não elimina esse achado. Aberto. |
+| A07 | Médio | Obrigatório: planejamento | Soma publicada de 104–174 h divergia dos intervalos A01–A12, que somam 94–154 h. Corrigida também reserva de 20% para aproximadamente 113–185 h. PDFs 04/05 já denunciavam a diferença. Sem inventar esforço realizado. Encerrado localmente. |
+| A08 | Médio | Obrigatório: documentação final | Auditoria antiga negava existência de PDFs; README destacava apenas CI falha; vários textos tratavam implementação atual como futura. Parecer/matriz e referências principais atualizados; documentos de 13/12 permanecem recortes históricos identificados. Versão final destas correções ainda não publicada, por instrução de não fazer push. |
+| A09 | Baixo | Melhoria de testes | `test_openapi_and_health` validava só número de caminhos. Agora confere o conjunto exato de rotas e métodos, além das descrições/segurança. Encerrado. |
+| A10 | Baixo | Melhoria operacional | Aviso Starlette sobre httpx; imagens Docker e actions usam tags mutáveis. Não impedem os testes atuais, mas reduzem previsibilidade futura. Atualização/pinning requer rodada própria de validação. Aberto, opcional. |
+| A11 | Médio | Obrigatório: validação coerente | `civil_date` verificava apenas comprimento e aceitava a data semanal ISO `2026-W01-1`, convertida silenciosamente em `2025-12-29`, apesar do contrato YYYY-MM-DD. Reprodução direta confirmou a divergência. Corrigido com formato explícito antes de `date.fromisoformat`; teste de fronteiras ampliado para criação de transação/evento e PATCH. Encerrado localmente. |
 
-## Verificação prática e limites
+## Limites dos testes e promessas não implementadas
 
-- Docker Compose em projeto isolado ftauditcb1027aa, com substituição apenas da porta web para 127.0.0.1:18139. Após `docker compose up -d --build --wait web`, db, api e web saudáveis. migrate terminou com 0. Consulta SQL a alembic_version retornou 0001.
-- Cadastro sintético via HTTP, login e POST de meta Reserva, alvo 900,00 e atual 75,00. Após `docker compose up -d --force-recreate --wait web`, novo login e GET por ID retornaram o mesmo identificador e 75,00. O volume foi mantido durante a prova. Isso não testa restauração de backup.
-- GET /docs retornou 200 e /openapi.json continha 14 caminhos. Em paralelo, Chrome com Playwright abriu a instância de demonstração na porta 18080, confirmou Entrar e 23 operações Swagger. Os artefatos E01–44 pertencem à coleta anterior. Os ajustes finais de texto não aparecem nelas.
-- Em banco PostgreSQL de testes separado, test_owned_crud verificou listagem vazia e 404 em leitura, alteração e exclusão por outra conta. A edição de transação e evento antes podia retornar 200 sem gravar. Agora há comparação de cada campo alterado na resposta e em nova leitura, inclusive valor nulo do evento. A leitura após recriação foi realizada apenas para meta.
-- A contagem de caminhos em test_openapi_and_health não detecta troca de rota por outra. O teste de navegador scripts/smoke_browser.py simula uma falha de gravação e usa SQLite. O script de evidências cria metas e eventos, sem editar e excluir ambos na interface. As provas dos ciclos completos dessas entidades são HTTP.
-- A execução [49029069195](https://github.com/rth-ur/controle_financeiro/actions/runs/49029069195) registrou falha no navegador e pulou Compose e deploy. E12 não permite determinar causa. A execução local não altera esse resultado. O GitHub Pages sozinho não serve a API.
+- `tests/api.tests.js` CT08 injeta Error('timeout'): comprova propagação, **não que AbortController dispare após dez segundos**. CT06–10 usam transporte simulado; não demonstram disponibilidade da AwesomeAPI.
+- `test_unavailable_database_does_not_expose_driver_details` injeta OperationalError no serviço; smoke injeta 503/aborto. Provam o tratamento, não a recuperação real de um PostgreSQL parado.
+- `test_owned_crud` verifica alterações na resposta e em GET novo. A versão desta rodada não apresenta a deficiência de aceitar apenas status 200 descrita na auditoria histórica.
+- `test_import_dry_run_atomic_and_idempotent` cobre metas e idempotência; `test_import_rolls_back_flushed_records` cobre rollback. Não equivalem a carga completa de todos os tipos, concorrência de importações ou importação real de Supabase.
+- Suíte pytest de frontend usa DOM/transporte controlados em tests/run_app.cjs; o smoke Chromium complementa, mas não substitui revisão completa de teclado, contraste e larguras 360/768/1366. O smoke testa largura 390 e desktop.
+- Sem medição nova de cobertura, carga/p95, concorrência dos buckets, restauração de backup, emissão de email ou HTTPS público. Não reutilizar percentuais históricos como cobertura atual.
+- Câmbio depende de rede; build limpo depende de registry/PyPI. Após preparo, smoke sem tráfego externo comprovou os fluxos centrais locais. O schema e catálogo fixo não incluem CRUD de categorias, 2FA, reset/troca de senha, perfil ampliado, exportação financeira, plano/cobrança ou recorrência automática. Essas funções não devem ser demonstradas como implementadas.
 
-## Diagramas da implementação
+## Diagramas versus implementação
 
-### Casos de uso
+Classes mostram Identity/Owned e as entidades reais; ImportBatch herda Identity no Python e possui FK própria, coerente com o desenho. DER inclui seis tabelas de aplicação mais alembic_version, NUMERIC(14,2), nulabilidade e quatro FKs para users. Não há Category nem relacionamento que gere movimentação a partir de meta/evento. Sequências representam Argon2id, JWT em memória, rate limit, proprietário do token, commit/refresh e recarga posterior. Arquitetura atual mostra as dependências concretas, enquanto ARQUITETURA_PROPOSTA.md é apenas histórico. Fontes Mermaid, PDF 03 e código concordam nesse recorte. O título do diagrama de implantação sobre não homologação é histórico e não invalida a prova remota do SHA-base.
 
-Representação em Mermaid com atores externos e limite do sistema. Cada gestão inclui criar, listar, detalhar, alterar e excluir.
+## Conclusão de entrega
 
-```mermaid
-flowchart LR
- V[Visitante]
- U[Usuário autenticado]
- X[AwesomeAPI]
- subgraph FinTrack
- A([Cadastrar e entrar])
- T([Gerenciar transações])
- G([Gerenciar metas])
- C([Gerenciar eventos no calendário])
- D([Consultar dashboard e distribuição])
- F([Converter moedas])
- S([Encerrar sessão])
- end
- V --- A
- U --- T
- U --- G
- U --- C
- U --- D
- U --- F
- U --- S
- F --- X
-```
-
-### Classes principais
-
-```mermaid
-classDiagram
- Identity <|-- User
- Identity <|-- Owned
- Identity <|-- ImportBatch
- Owned <|-- Transaction
- Owned <|-- Goal
- Owned <|-- CalendarEvent
- class Identity {
-   UUID id
- }
- class Owned {
-   UUID user_id
- }
- class User {
-   str email
-   int token_version
- }
- class Transaction {
-   Decimal value
-   str category
- }
- class Goal {
-   Decimal target
-   Decimal current
- }
- class CalendarEvent {
-   str title
-   date date
- }
- class FinanceService {
-   create(values)
-   update(identifier, values)
-   delete(identifier)
- }
- class OwnedRepository {
-   query()
-   get(identifier)
-   page(limit, offset, filters)
-   add(values)
- }
- FinanceService --> OwnedRepository
- AuthService --> User
- AuthService --> LoginBucket
-```
-
-### Entidade-relacionamento
-
-Recorte de chaves e campos de negócio. As quatro FKs usam RESTRICT. login_buckets tem chave própria. A tabela técnica alembic_version registra a revisão. DDL completo em E08.
-
-```mermaid
-erDiagram
- users ||--o{ transactions : possui
- users ||--o{ goals : possui
- users ||--o{ events : possui
- users ||--o{ import_batches : possui
- users {
-   uuid id PK
-   string email UK
-   string password_hash
- }
- transactions {
-   uuid id PK
-   uuid user_id FK
-   decimal value
-   string category
- }
- goals {
-   uuid id PK
-   uuid user_id FK
-   decimal target
-   decimal current
- }
- events {
-   uuid id PK
-   uuid user_id FK
-   date date
-   decimal value
- }
- import_batches {
-   uuid id PK
-   uuid user_id FK
-   string digest
- }
- login_buckets {
-   string key PK
-   int count
- }
-```
-
-### Sequência de criação de transação
-
-```mermaid
-sequenceDiagram
- actor U as Usuário autenticado
- participant F as Frontend
- participant N as Nginx
- participant A as FastAPI
- participant S as FinanceService
- participant R as OwnedRepository
- participant B as PostgreSQL
- U->>F: Salvar transação
- F->>N: POST /api/v1/transactions
- N->>A: Encaminhar requisição
- A->>A: Validar identidade e entrada
- alt Entrada inválida de usuário autenticado
- A-->>N: 422 com detalhes
- N-->>F: Mostrar erro
- else Entrada válida
- A->>S: create com proprietário da sessão
- S->>R: add com dados validados
- R-->>S: Objeto adicionado à sessão
- S->>B: commit e refresh via SQLAlchemy
- B-->>S: Registro
- S-->>A: Entidade persistida
- A-->>N: 201
- N-->>F: Registro criado
- F-->>U: Atualizar lista e indicadores
- end
-```
-
-## Resultado dos testes e correções
-
-Em 13/12, a primeira execução registrou 35 aprovações de backend com um aviso Starlette sobre httpx. A limpeza antecipada de db-test interrompeu uma repetição, descartada para o parecer. No projeto independente ftverifica55021ff2, os comandos `docker compose run --build --rm backend-tests` e `docker compose run --build --rm tests` encerraram com sucesso. A suíte de backend manteve os 35 casos, a legada passou 16 casos pytest e 12 Node. Total de 63 execuções, incluindo parametrizações. Ruff e npm.cmd run check passaram. Não houve nova execução do workflow remoto.
-
-Além do teste de PATCH, foram corrigidos os textos de filtros por entidade em backend/app/api/routes.py, a indicação indevida de segundo fator ativo e do seletor de inatividade em src/index.html, uma escrita redundante de mês em src/script.js e o contexto de execução no README. O segundo fator permanece indisponível. As telas de preferências são demonstrativas. A porta padrão segue 8080. Nenhuma mudança arquitetural foi aplicada.
-
-**Balanço dos 23 critérios** — 15 atendidos e comprovados, 7 parciais, 1 não atendido, 0 classificados como “Não verificado”. A preparação pôde ser avaliada em parte. A realização da apresentação em sala continua sem verificação.
-
+**18/23 comprovados; 4 parciais; 1 não atendido.** A comprovação técnica aumentou em relação ao parecer anterior, especialmente pelo BRD PDF, relatório profissional e GitHub/CI verificáveis. Não se atribui nota acadêmica nem se declara o projeto pronto. Fechar cronograma/divisão, decidir o tratamento das limitações de arquitetura/qualidade, ensaiar e realizar a apresentação continuam necessários. Melhorias opcionais estão separadas em [PENDENCIAS_FINAIS.md](PENDENCIAS_FINAIS.md). Não houve commit, push, merge ou mudança arquitetural nesta auditoria.

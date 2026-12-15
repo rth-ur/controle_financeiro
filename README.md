@@ -1,5 +1,7 @@
 # FinTrack
 
+**Auditoria independente de 14/12/2026:** [18 de 23 critérios comprovados](docs/projeto-final/AUDITORIA_FINAL.md), quatro parciais e um não atendido. A entrega ainda tem pendências obrigatórias. Rodada local após correções: 44 testes backend, 16 pytest legados, 12 Node e smoke Chromium aprovados. O commit-base `2647460` passou em PostgreSQL e Compose na [execução 49200009047](https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047). As correções desta auditoria são locais e não foram enviadas ao GitHub. Docker não estava disponível nesta máquina; o Python funcionou via `.venv/Scripts/python.exe`, enquanto o comando global `python` falhou. Prepare os pré-requisitos antes de usar os atalhos.
+
 Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
 
 Aplicação de controle financeiro pessoal com frontend HTML/CSS/JavaScript, API REST FastAPI e PostgreSQL. Mantém transações, metas, calendário, dashboard, distribuição e conversor de câmbio do projeto original.
@@ -165,7 +167,7 @@ Senhas Argon2id com salt; JWT de curta duração validando assinatura, algoritmo
 
 Configurações ampliadas (foto, senha, notificações, plano etc.) continuam demonstrativas e não devem ser apresentadas como implementadas. Não há refresh token, recuperação de senha, recorrência automática, notificações ou integração bancária. Não foi feita certificação de segurança nem varredura CVE completa. Acessibilidade completa, desempenho, recuperação de backup e entrega acadêmica final ainda exigem validação registrada.
 
-A [execução 49029069195](https://github.com/rth-ur/controle_financeiro/actions/runs/49029069195) falhou na integração de navegador. Compose e deploy foram pulados. Pages hospeda arquivos estáticos e não executa a API. Demonstre a aplicação pelo Compose.
+A [execução histórica 49029069195](https://github.com/rth-ur/controle_financeiro/actions/runs/49029069195) falhou no navegador e pulou Compose/deploy. A [execução 49200009047](https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047), do commit-base `2647460`, passou nos testes, backend/PostgreSQL, navegador e Compose; Pages foi pulado. Essa prova remota não inclui as alterações locais posteriores da auditoria. Pages hospeda arquivos estáticos e não executa a API. Demonstre a aplicação pelo Compose.
 
 Resultados e limitações: [registro de execução](docs/projeto-final/REGISTRO_EXECUCAO.md), [matriz](docs/projeto-final/MATRIZ_REQUISITOS.md), [rastreabilidade](docs/projeto-final/RASTREABILIDADE.md), [planejamento](docs/projeto-final/PLANEJAMENTO.md), [BRD](docs/projeto-final/BRD.md) e [ERS/SRS](docs/projeto-final/ERS_SRS.md). Os PDFs e editáveis da série 01–07 ficam na entrega acadêmica.
 

@@ -1,5 +1,11 @@
 # Planejamento proposto — FinTrack
 
+## Atualização confirmada em 14/12/2026
+
+O usuário informou os integrantes **Arthur Clemente, Wendel Cavalcante e Wadson Venancio**. Não informou atribuições individuais, datas de execução nem prazo. Nenhuma responsabilidade foi inferida a partir de commits. Esses campos continuam pendentes.
+
+Os estados nas seções de 12/13 de dezembro abaixo são históricos. PDFs 01–07 e diagramas já existem; CI do SHA 2647460 passou em PostgreSQL/Compose, consultada em 14/12; testes locais atuais constam em [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md). Isso não confirma a divisão de tarefas, não converte horas estimadas em trabalhadas e não encerra o ensaio/apresentação. A soma A01–A12 foi corrigida nesta rodada para 94–154 horas-pessoa.
+
 Data: 12/12/2026. Calendário relativo, sem datas de início/fim contratadas. Estimativas de esforço, não trabalho realizado. Equipe, disponibilidade semanal, prazo acadêmico e nomes ainda precisam ser confirmados. Papéis podem ser acumulados pela mesma pessoa; não representam divisão já acordada.
 
 ## Atividades e dependências
@@ -20,7 +26,7 @@ Data: 12/12/2026. Calendário relativo, sem datas de início/fim contratadas. Es
 | A11 | README, BRD PDF, documentos finais e evidências profissionais | A10; documentação mantida desde A01 | 8–12 h | Documentação/QA, pessoas a confirmar | Proposto |
 | A12 | Ensaio, revisão de aceites e entrega | A11 | 4–6 h | Equipe/apresentação, pessoas a confirmar | Proposto |
 
-Total estimado de A01–A12: **104–174 horas-pessoa**. Reserva sugerida de 20%: aproximadamente **125–209 horas-pessoa** no total. Reserva não é esforço já gasto. Estimativa inclui implementação incremental de testes; A09 consolida integração e regressão. Ajustar após confirmar experiência e escopo; não transformar horas-pessoa diretamente em dias corridos sem capacidade definida.
+Total estimado de A01–A12: **94–154 horas-pessoa**. Reserva sugerida de 20%: aproximadamente **113–185 horas-pessoa** no total. Soma corrigida na auditoria de 14/12/2026; os intervalos individuais foram preservados. Reserva não é esforço já gasto. Estimativa inclui implementação incremental de testes; A09 consolida integração e regressão. Ajustar após confirmar experiência e escopo; não transformar horas-pessoa diretamente em dias corridos sem capacidade definida.
 
 ## Cronograma relativo por marcos
 

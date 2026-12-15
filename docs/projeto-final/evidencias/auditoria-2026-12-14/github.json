@@ -1,0 +1,209 @@
+{
+  "commit": "26474603ed5081384693ca01f6251ac4c103c375",
+  "branch": "main",
+  "checked_on": "2026-12-14",
+  "source": "https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047",
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 49200009047,
+        "name": "CI / CD",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 23,
+        "jobs_url": "https://api.github.com/repos/rth-ur/controle_financeiro/actions/runs/49200009047/jobs",
+        "logs_url": "https://api.github.com/repos/rth-ur/controle_financeiro/actions/runs/49200009047/logs",
+        "workflow_id": 407116847
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "name": "Validação e testes automatizados",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validar sintaxe",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rodar testes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Guardar evidência dos testes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Instalar pytest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rodar pytest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Node.js",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Backend, PostgreSQL e migrações",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -r backend/requirements-quality.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m ruff check backend scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m ruff format --check backend scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar API e migrações no PostgreSQL",
+          "conclusion": "success"
+        },
+        {
+          "name": "Auditar dependências de execução",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validar integração no navegador sem serviços externos",
+          "conclusion": "success"
+        },
+        {
+          "name": "Guardar evidência backend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Build e smoke test Compose",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/configure_env.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose config --quiet",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose up -d --build --wait web",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run curl --fail http://localhost:8080/api/v1/health/ready",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose run --build --rm tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose run --build --rm backend-tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose down",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Deploy no GitHub Pages",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ]
+}

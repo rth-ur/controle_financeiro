@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "timezone": "America/Sao_Paulo",
+  "base_commit": "26474603ed5081384693ca01f6251ac4c103c375",
+  "local_docker": "unavailable",
+  "python": "3.13.5 (main, Jun 12 2025, 12:42:35) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_cases": {
+    "backend.tests.test_api": 32,
+    "backend.tests.test_import": 3,
+    "backend.tests.test_integrity": 4,
+    "backend.tests.test_security_review": 5,
+    "tests.test_fintrack": 16
+  },
+  "node_cases": 12,
+  "audit_classifications": {
+    "Atendido e comprovado": 18,
+    "Parcialmente atendido": 4,
+    "Não atendido": 1
+  },
+  "local_changes_not_pushed": true,
+  "sha256": {
+    "README.md": "2a10e2579211be97565ec1dcf3367e76a16cdd8a46d3430541224621da5fd2e3",
+    "backend/app/api/schemas.py": "316ffa4b7fd7376c1084976791f22a7af0b84f6f9007b544351d86849dffd989",
+    "backend/tests/test_api.py": "33756d59eb17dd4fcab88473d0dcc8492350bad4762f80572957c87b43e79971",
+    "docs/projeto-final/AUDITORIA_FINAL.md": "b28e5e2daec8bca5d5b1bd0ec5a498cd137e67e0807977b1a88c6acc77b8a507",
+    "docs/projeto-final/BRD.md": "96dfa3e951782199206c7472b4bf30459aa3165d5d81426dc024e866422eb6be",
+    "docs/projeto-final/CHECKLIST_ENTREGA.md": "89b9a685e80832105444b51b7499cb800c375c5d06f8f0eae6b17ff42fa19b5a",
+    "docs/projeto-final/DOCUMENTACAO_API.md": "d56a06a1ecb80b197a9557b593cf42192ff7800295c6fe1d88313e2d6dd2272b",
+    "docs/projeto-final/DOCUMENTACAO_TECNICA.md": "36e7150d67f38f4d8065c0ad168df26a4cc064bc7395bf6e7db45b9547a0af98",
+    "docs/projeto-final/ERS_SRS.md": "f0e861d9431f2f815f08211413e7c073b3546c3dcddc13a7a9bf9dac46b66831",
+    "docs/projeto-final/MATRIZ_REQUISITOS.md": "f7d2da4f40cb6548f65bb6459e3150d6e15de4c086b889c270851ac23a4a5b50",
+    "docs/projeto-final/PENDENCIAS_FINAIS.md": "0b0a20d0f7506208ed4bab02df3b7308d377dbb34f9ccc5fb1588b37da3e66d0",
+    "docs/projeto-final/PLANEJAMENTO.md": "ab46d3b8180e48cf59fc0123cb29817d82db6ba0f983cc3c0f13f645d0bc02f1",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/AUDITORIA_2026-12-13.md": "298d260fcb1c763e6b10b020e8c3400259f6d91d7217bc02206cea4ed512f0e1",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/browser.txt": "fea6156a0f595af7ef7ffed8fdcc7d0c0719f1f4dbdebc92f959b29c488eecaf",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/github.json": "8ce5835226f855f39a7b4655f8a807c66ea7f624726a7ebe9df9ceea70333b97",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/integridade-evidencias.json": "2f328dde8b47570bd94b680e2b45edee513c8f86baa10f07954ab2f03ebb8477",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/node.txt": "4f3bcb00ed9b504dde7b308a6da4a454223952f7230a30012e02ed65377f31f4",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/persistencia.txt": "eb3928a33112571bc35aa2de4c9e84056dbd47409cc6b7035d7433c6c55716a8",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/pytest.txt": "c0920583deb91be4783a7a7960985717698c40313b1c44221a6e00a72688de5d",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/pytest.xml": "e16aaed181673843d3e43dbf3d5ce48e60677eb3f408059258647d8a01cb8d98",
+    "docs/projeto-final/evidencias/auditoria-2026-12-14/qualidade.txt": "fb99544620a3391aac9d52196d8b157566a8c0f9c28ff1e9a98b36d68fbf4f38",
+    "docs/projeto-final/openapi.json": "7c985f9dc4e08727cca66a930b213456fb4c52727063de39b98a37b5ab7902d9",
+    "scripts/export_documentation.py": "dd1443eb445db38060f13edc0d086e9ff662e88fe9a9f813cf9ec8e445bfb3e3",
+    "src/index.html": "a62736b494f20692df4b85a278de5b94259715fa7a003f11f157082042a8df0b"
+  }
+}

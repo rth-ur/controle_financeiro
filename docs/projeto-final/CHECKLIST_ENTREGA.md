@@ -1,47 +1,51 @@
-﻿# Checklist de entrega • FinTrack
+# Checklist de entrega — FinTrack
 
-Atualização de 13/12/2026. Caixas marcadas correspondem às provas da [auditoria](AUDITORIA_FINAL.md). Conferir também [pendências](PENDENCIAS_FINAIS.md).
+Revisão de 14/12/2026. **Entrega não concluída: 18/23 critérios comprovados.** Consulte [auditoria](AUDITORIA_FINAL.md), [matriz](MATRIZ_REQUISITOS.md) e [pendências](PENDENCIAS_FINAIS.md). Marcação significa prova registrada, não aprovação acadêmica.
 
-## Documentos e autoria
+## Documentação e equipe
 
-- [x] Ler os dois enunciados e confrontar os 23 critérios.
-- [x] Conferir ERS, matriz, quatro desenhos técnicos e 44 hashes.
-- [ ] Validar datas, tarefas e responsáveis reais com o grupo.
-- [ ] Revisar decisões de arquitetura e organização do código.
-- [ ] Exportar BRD em PDF. Conferir o fluxo e a paginação.
-- [ ] Renderizar os quatro desenhos da auditoria e revisar as legendas.
-- [ ] Finalizar o relatório ilustrado com cabeçalho e rodapé.
-- [ ] Conferir link GitHub e SHA da versão que o professor poderá consultar. Excluir .env, dependências, volumes e dados privados de qualquer arquivo de entrega.
+- [x] Ler integralmente os dois enunciados do professor.
+- [x] Conferir BRD em PDF, ERS, regras e critérios de sucesso.
+- [x] Conferir planejamento com dependências e corrigir soma das estimativas: 94–154 h, reserva 113–185 h.
+- [x] Registrar integrantes informados: Arthur Clemente, Wendel Cavalcante e Wadson Venancio.
+- [ ] Confirmar atividade e período de cada integrante, com fonte verificável; não inferir pelo autor de commit.
+- [ ] Registrar prazo, duração dos ciclos e datas reais disponíveis, distinguindo planejamento de reconstrução histórica.
+- [x] Comparar casos de uso, classes, DER e sequências com código e migração.
+- [x] Conferir PDF de evidências com imagens, cabeçalho/rodapé e índice; 53 hashes conferem.
+- [x] Atualizar auditoria, matriz e pendências; preservar auditoria anterior para referências dos PDFs.
+- [ ] Revisar o pacote final do grupo incluindo o complemento de 14/12; não usar as contagens antigas como atuais.
 
-## Ensaio técnico
+## Aplicação e provas técnicas
 
-- [x] Verificar migração 0001 e saúde de banco, API e web.
-- [x] Cadastrar, entrar, recriar containers conservando o volume e recuperar a meta.
-- [x] Confirmar três CRUDs e isolamento por HTTP nos testes PostgreSQL.
-- [x] Abrir Swagger no navegador e conferir 23 operações.
-- [x] Executar suítes, lint e sintaxe.
-- [ ] Repetir na máquina da apresentação em uma cópia exclusiva para demonstração. Preparar imagens com internet. Abrir Docker Desktop antes dos comandos.
+- [x] Executar testes locais: 44 backend + 16 pytest legados + 12 Node = 72 aprovações.
+- [x] Executar lint/formato Python e sintaxe JavaScript.
+- [x] Aplicar migração em SQLite temporário e conferir modelos.
+- [x] Executar Uvicorn/Chromium com login, três CRUDs, isolamento, erros e Swagger offline.
+- [x] Comparar OpenAPI atual/exportado e corrigir tipo monetário; verificar rotas/métodos exatos.
+- [x] Recriar aplicação/engine contra arquivo SQLite e recuperar três recursos idênticos.
+- [x] Consultar CI do SHA-base: PostgreSQL, migrações, browser e Compose aprovados em 49200009047.
+- [ ] Repetir inicialização e testes no Docker da máquina de apresentação. Docker ausente nesta auditoria local.
+- [ ] Criar um registro de cada recurso, reiniciar containers mantendo volume e conferir IDs/campos/totais na máquina definitiva.
+- [ ] Avaliar e resolver/justificar as limitações obrigatórias de arquitetura limpa e Clean Code com o grupo. Refatoração relevante não realizada nesta rodada.
 
-Na raiz dessa cópia, em PowerShell, use um projeto novo e mantenha o mesmo nome e arquivo de ambiente nos reinícios. Se .env já existir, confirme que pertence à demonstração. Não reutilize dados pessoais.
+## Ensaio e entrega
 
-```powershell
-$env:COMPOSE_PROJECT_NAME = "fintrackensaio"
-if (-not (Test-Path .env)) { python scripts/configure_env.py }
-docker compose config --quiet
-docker compose up -d --build --wait web
-docker compose ps -a
-Invoke-RestMethod http://127.0.0.1:8080/api/v1/health/ready
-docker compose run --build --rm backend-tests
-docker compose run --build --rm tests
-```
+1. Preparar Python 3.12/3.13 funcionando como `python`, Docker Desktop Linux, Compose v2 e porta livre. Nesta máquina somente .venv/Scripts/python.exe funcionou; não presumir que fintrack.cmd funciona sem esses pré-requisitos.
+2. Na raiz, definir `$env:COMPOSE_PROJECT_NAME = "fintrackaula"` e `$env:FINTRACK_PORT = "8080"` na mesma janela. Usar nome exclusivo e manter .env/volume ao retomar.
+3. Executar `.\fintrack.cmd iniciar`, `saude`, `app` e `swagger`, um comando por vez. Registrar `docker compose ps -a`: db/api/web saudáveis; migrate com saída zero. Preparar imagens com internet antes da aula.
+4. Usar conta sintética vazia para o roteiro manual ou `.\fintrack.cmd dados` para cenário preenchido; não somar os dois cenários. Não projetar senha/token.
+5. Demonstrar cadastro/login, receita 4200, Mercado 385→410, Transporte 120 e item temporário 35 removido: saldo final 3670. Demonstrar meta e evento sem alterar saldo; editar e excluir ambos.
+6. Entrar com segunda conta e mostrar listas vazias/404 para item alheio. No Swagger mostrar saúde 200, consulta anônima 401 e operação autorizada sem expor token. Reload pede login: comportamento esperado.
+7. Executar `.\fintrack.cmd testes`; encerrar com `.\fintrack.cmd parar`, preservando volume. Não usar down -v.
+8. Ensaiar os PDFs 06/07 e dividir falas. Câmbio pode ficar indisponível sem impedir o CRUD. Usar PDFs como contingência, identificando-os como evidência anterior.
 
-Se 8080 estiver ocupada, altere apenas o mapeamento web na cópia de ensaio para `127.0.0.1:18139:8080` após verificar que 18139 está livre. Repita os comandos usando 18139 nas URLs. Não interrompa serviços desconhecidos. O seed de evidências usa 18080 e sobrescreve capturas, portanto reserve-o para uma cópia separada.
+- [ ] Registrar data, equipamento, responsáveis, duração e resultado do ensaio integral.
+- [ ] Realizar a apresentação à turma (ainda não verificada).
+- [x] Confirmar código-base e main remoto no SHA 26474603ed5081384693ca01f6251ac4c103c375.
+- [ ] Disponibilizar a revisão final ao professor após revisão humana. **Nenhum push ou merge foi executado ou deve ser inferido desta auditoria.**
 
-## Roteiro em sala
+## Fora dos mínimos textuais do professor
 
-- [ ] Abrir a raiz da aplicação pelo Nginx. Criar conta fictícia e mostrar login. Evitar projetar a senha. O token padrão dura 15 minutos e recarregar pede novo login.
-- [ ] Cadastrar receita de R$ 4.200 e despesas de R$ 385 e R$ 120 no mesmo mês. Editar a primeira despesa para R$ 410. Criar e excluir um item temporário. Conferir saldo de R$ 3.670 e distribuição.
-- [ ] Criar, editar e excluir uma meta e um evento. Mostrar calendário, validação de valor vazio e persistência após entrar novamente.
-- [ ] Abrir /docs, explicar schemas, filtros e respostas. Demonstrar 401 sem autorização. Usar E01–03 para mostrar o resultado autorizado sem projetar tokens.
-- [ ] Mostrar os testes, distinguir banco de teste do persistente e explicar as limitações do CI. Se o câmbio estiver indisponível, seguir com as funções locais.
-- [ ] Realizar a apresentação e registrar somente o que ocorreu. Ao terminar, usar `docker compose --profile backend-tests stop` no projeto de ensaio para preservar o volume.
+- [ ] Validar restauração de backup, carga/p95 e acessibilidade completa prometidas como metas da ERS; não declarar esses RNFs cumpridos sem prova.
+- [ ] Ampliar testes de concorrência, timeout real e filtros; fixar imagens por digest se necessário.
+- [ ] Preparar HTTPS e operação somente se houver publicação externa. Pages não hospeda a API.

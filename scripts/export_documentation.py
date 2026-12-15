@@ -83,7 +83,7 @@ lines += [
     "",
     "## Contratos complementares",
     "",
-    'Dinheiro de entrada exige string decimal sem sinal ou expoente, por exemplo `"125.50"`. O validador personalizado rejeita números JSON mesmo quando a representação Decimal automática do OpenAPI os inclui. Esse é um limite conhecido do schema gerado. Frações de centavo são rejeitadas, zeros excedentes são normalizados e o máximo por registro é 999999999999.99. Datas civis exigem YYYY-MM-DD. Campos desconhecidos são proibidos.',
+    'Dinheiro de entrada exige string decimal sem sinal ou expoente, por exemplo `"125.50"`. O OpenAPI declara string, conforme o validador; números JSON são rejeitados. Frações de centavo são rejeitadas, zeros excedentes são normalizados e o máximo por registro é 999999999999.99. Datas civis exigem YYYY-MM-DD. Campos desconhecidos são proibidos.',
     "",
     "PATCH deve conter ao menos um campo. null só é aceito em emoji, notes e value de evento. IDs, proprietário e timestamps não podem ser enviados. Categorias e métodos são obtidos por GET /api/v1/catalogs, sem operações de alteração. O perfil permite consulta, sem atualização de conta.",
     "",

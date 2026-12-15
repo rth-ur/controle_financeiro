@@ -1,5 +1,7 @@
 # Documentação técnica do FinTrack
 
+> Atualização de 14/12/2026: resultados de execução e pendências mencionados no texto de 13/12 são históricos. PDFs/diagramas finais existem. O SHA-base 2647460 passou em PostgreSQL e Compose na execução 49200009047, consultada nesta auditoria; Docker continua indisponível nesta máquina local. [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md) distingue essas evidências e registra as correções locais posteriores. A descrição da arquitetura abaixo permanece aplicável.
+
 Versão documental de 13/12/2026. Descreve a implementação local na linha de trabalho baseada em `eaba0af8c782a1637353740333967657dc72b80a`, com alterações locais. O estado testado está identificado no [manifesto de evidências](evidencias/manifest.json). Diagramas representam código e configuração existentes. Execução PostgreSQL/Docker continua sem homologação neste ambiente.
 
 ## Visão geral e problema resolvido

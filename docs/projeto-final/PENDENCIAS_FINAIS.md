@@ -1,23 +1,39 @@
-﻿# Pendências finais • FinTrack
+# Pendências finais — FinTrack
 
-Em 13/12/2026, a entrega ainda depende dos itens abaixo. Os números correspondem à [auditoria](AUDITORIA_FINAL.md). Gravidade considera risco de entrega e impacto funcional. Nenhuma falha crítica foi observada nos fluxos exercitados.
+Estado em 14/12/2026: **18/23 critérios comprovados, 4 parciais, 1 não atendido. Projeto ainda não declarado pronto.** [Auditoria](AUDITORIA_FINAL.md) contém evidência e limites por requisito. Nenhum achado crítico confirmado; isso não é certificação de segurança.
 
-## Obrigações acadêmicas
+## Obrigatórias ou necessárias à entrega
 
-| Gravidade | Item | Evidência de conclusão necessária |
+| Gravidade | Pendência | Evidência / ação necessária para fechar |
 |---|---|---|
-| Alto | 01 • BRD | Exportar BRD.md em PDF com tabelas e FP01 legíveis. Identificar o diagnóstico inicial como histórico. Conferir que o PDF abre fora do editor. |
-| Alto | 04–05 • Cronograma e equipe | Completar PLANEJAMENTO.md com janelas de execução e distribuição efetiva confirmada pelo grupo. Relacionar entregas a commits ou registros verificáveis. Distinguir reconstrução posterior de planejamento original. Se o trabalho foi individual, registrar isso somente com confirmação. |
-| Alto | 22 • Evidências | Montar o documento com cabeçalho, rodapé, página, legendas, contexto, resultados, planejamento e execução. Incorporar imagens do índice com tamanho legível. Atualizar figuras da interface alterada se usadas. |
-| Alto | 21 • GitHub | Confirmar titularidade e acesso do professor à revisão selecionada. Comparar SHA e arquivos publicados com a versão final. O pacote local ainda não integra o commit remoto. |
-| Alto | 23 • Demonstração | Ensaiar com dados sintéticos e realizar a apresentação em sala. Verificar portas, imagens e credenciais locais antes. |
-| Médio | 17 • Arquitetura | Explicar a dependência direta entre FinanceService e infraestrutura. Para inverter a dependência seria necessário definir contratos de repositório e transação e alterar a composição da aplicação. Avaliar essa mudança antes de implementar. O professor não exige uma interface específica. |
-| Médio | 19 • Clean Code | Priorizar separação gradual da lógica de calendário, dashboard e persistência em src/script.js, com testes de regressão visual. O professor não fixa limite de linhas. |
+| Alto | Divisão individual de tarefas | Integrantes confirmados: Arthur Clemente, Wendel Cavalcante e Wadson Venancio. Falta associar atividades e períodos a cada um em PLANEJAMENTO.md, com confirmação e registros disponíveis. PDF 04 §5 declara ausência. Não inventar contribuições ou datas. |
+| Alto | Cronograma incompleto | Cinco ciclos e esforço existem, mas faltam prazo, duração das janelas e agenda confirmada. Registrar o que for factual; cronologia de commits é reconstrução, não planejamento original. |
+| Alto | Preparação e apresentação | Docker não está instalado/localizável nesta máquina e `python` global falha. Preparar o equipamento definitivo, ensaiar login, três CRUDs, isolamento, Swagger, testes e reinício com volume. Registrar ensaio e apresentação real à turma. PDFs/roteiro não comprovam sua realização. |
+| Médio | Arquitetura limpa parcial | application depende diretamente de SQLAlchemy/modelos/repositório concreto; importação usa DTOs da API. Apresentar ao grupo a opção de extrair contratos e injetar persistência/transação; aprovar escopo antes de refatoração relevante. Exigência é boa arquitetura, sem imposição de framework ou número de camadas. Nenhuma refatoração desse porte foi feita. |
+| Médio | Clean Code parcial | Reduzir responsabilidades e estado global de src/script.js, handlers inline e abreviações; completar tipagem dos serviços onde útil. Fazer mudanças graduais com regressão, sem reescrita às cegas. |
+| Médio | Revisão final acessível | Código-base está comprovado no GitHub e CI passou. Alterações desta auditoria permanecem locais por instrução expressa. Grupo deve revisar e disponibilizar o pacote final; não apresentar o SHA-base como contendo estas correções. |
+| Médio | Coerência do pacote | PDFs de 13/12 registram contagens antigas (35 backend/63 total), CI falha e matriz anterior. São evidências históricas válidas. Entregar junto o complemento de 14/12 ou publicar nova edição identificada, sem adulterar capturas antigas. Confirmar nomes completos/identificação acadêmica na versão selecionada. |
 
-## Riscos e melhorias opcionais
+## Correções concluídas nesta rodada
 
-- **Alto para a confiança na demonstração** — investigar a falha do navegador em E12. Obter o primeiro erro do job e reproduzir com as dependências do workflow. A limpeza antecipada durante esta auditoria é um evento local separado. CI verde e deploy público não constam dos mínimos.
-- **Médio** — ensaiar com internet indisponível. AwesomeAPI alimenta o câmbio. O build inicial depende do acesso às imagens e pacotes. Cotações simuladas nos testes não garantem disponibilidade externa.
-- **Médio** — completar teste visual de edição e exclusão de metas e eventos, conferir nomes e verbos esperados no OpenAPI e medir RNFs de desempenho. O percentual de finance.js não representa o backend. Restauração de backup não foi exercitada.
-- **Baixo** — acompanhar o aviso de depreciação do TestClient em ambiente separado. Não atualizar bibliotecas às vésperas da apresentação sem repetir as suítes.
-- **Baixo** — manter documentação histórica identificada como tal. A proposta antiga de classes inclui CreateTransaction e UnitOfWork, ausentes na implementação. Usar os desenhos da auditoria. Não prometer edição de perfil, autenticação em dois fatores, alertas ou CRUD de categorias.
+- Swagger monetário agora declara string conforme o comportamento; OpenAPI/guia regenerados. Quatro casos novos exercitam contrato e rejeição de PATCH numérico sem mutação.
+- Teste OpenAPI compara caminhos e métodos exatos, superando a contagem isolada.
+- Datas civis rejeitam formato semanal ISO: `2026-W01-1` era interpretado como `2025-12-29`. O contrato YYYY-MM-DD agora é validado explicitamente, com regressão em criação/edição.
+- Botões de exclusão de conta/histórico não sugerem mais email inexistente: indisponíveis e desabilitados. Aviso de prévia está visível em todas as abas de configurações.
+- Estimativas somadas corretamente: 94–154 horas-pessoa; reserva de 20% aproximadamente 113–185. Isso não representa esforço medido.
+- BRD PDF e relatório profissional reconhecidos após inspeção. Os 53 artefatos do índice tiveram hashes conferidos.
+- GitHub/CI do SHA-base confirmados; falha antiga não é descrita como estado atual. README e matrizes atualizados.
+
+## Melhorias opcionais e metas próprias não comprovadas
+
+| Gravidade | Item | Limite e próxima ação |
+|---|---|---|
+| Médio | Backup/restauração | README fornece procedimento, mas não há prova de restauração completa. Meta RNF11/TA22 do projeto; não é mínimo textual independente do professor. Usar banco descartável e comparar contagens/somas. |
+| Médio | Carga e acessibilidade integral | RNF08/09 e TA19/24 continuam sem comprovação completa. Smoke mobile/desktop e testes funcionais não medem p95 nem contraste/teclado em todas as larguras. |
+| Médio | Concorrência e timeout real | Testar locks/rate limit sob concorrência PostgreSQL, importações simultâneas e disparo efetivo do AbortController. CT08 só simula erro chamado timeout. |
+| Médio | Dependências da demonstração | Primeiro build exige rede; AwesomeAPI exige rede em execução. Smoke offline comprovou núcleo local; falta ensaio equivalente na máquina da sala. Preparar imagens/assets antecipadamente. |
+| Baixo | Precisão adicional do OpenAPI | Filtros não aplicáveis são exibidos pela fábrica compartilhada e recusados com 422; descrição explica. PATCH mostra null em campos obrigatórios embora o validador recuse. Melhorar schemas sem alterar regras. |
+| Baixo | Reprodutibilidade futura | Aviso Starlette/httpx e tags Docker/actions mutáveis. Avaliar versões/digests em rodada separada. CI verde não é mínimo textual nem prova de invulnerabilidade. |
+| Baixo | Licença | package.json declara MIT, mas falta LICENSE do projeto. Confirmar com os autores; licenças dos assets estão separadas. |
+
+2FA, recuperação de senha, edição completa de perfil, exportação financeira, assinatura/cobrança, categorias personalizadas e recorrência automática são **fora do escopo atual**, não requisitos faltantes a implementar silenciosamente. HTTPS é condição para eventual publicação externa; a demonstração prevista é local.

@@ -1,5 +1,7 @@
 # FinTrack — Especificação de Requisitos de Software (ERS/SRS)
 
+> Atualização de 14/12/2026: as seções de proposta abaixo são históricas; a implementação existe e o PDF [02_ERS_SRS_FinTrack.pdf](02_ERS_SRS_FinTrack.pdf) está disponível. Consulte [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md) para resultados locais e PostgreSQL/Compose remoto. Dinheiro agora é declarado como string no OpenAPI, conforme o validador. Isso não encerra os RNFs de carga, acessibilidade integral ou restauração. Integrantes confirmados em PLANEJAMENTO.md; atribuições e datas permanecem pendentes.
+
 ## Revisão de correspondência com o código em 13/12/2026
 
 Os identificadores RF/RNF/RN/TA são preservados. O contrato efetivo é detalhado em [DOCUMENTACAO_API.md](DOCUMENTACAO_API.md), [OpenAPI](openapi.json), [dicionário](DICIONARIO_DADOS.md) e [diagramas](diagramas/README.md). RF01–RF16/RF18 possuem implementação no escopo descrito, com limites de validação registrados no relatório de testes. RF17 é importador local por CLI, sem integração automática com Supabase ou leitura de storage financeiro.

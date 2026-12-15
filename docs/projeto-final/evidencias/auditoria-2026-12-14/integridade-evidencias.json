@@ -1,0 +1,267 @@
+[
+  {
+    "id": "E01",
+    "path": "backend/200.png",
+    "matches": true
+  },
+  {
+    "id": "E02",
+    "path": "backend/200.txt",
+    "matches": true
+  },
+  {
+    "id": "E03",
+    "path": "backend/autorizacao.png",
+    "matches": true
+  },
+  {
+    "id": "E04",
+    "path": "backend/estrutura.png",
+    "matches": true
+  },
+  {
+    "id": "E05",
+    "path": "backend/estrutura.txt",
+    "matches": true
+  },
+  {
+    "id": "E06",
+    "path": "backend/http.txt",
+    "matches": true
+  },
+  {
+    "id": "E07",
+    "path": "backend/swagger.png",
+    "matches": true
+  },
+  {
+    "id": "E08",
+    "path": "banco/esquema.sql",
+    "matches": true
+  },
+  {
+    "id": "E09",
+    "path": "banco/migracao.png",
+    "matches": true
+  },
+  {
+    "id": "E10",
+    "path": "banco/migracao.txt",
+    "matches": true
+  },
+  {
+    "id": "E11",
+    "path": "ci-cd/jobs.png",
+    "matches": true
+  },
+  {
+    "id": "E12",
+    "path": "ci-cd/jobs.txt",
+    "matches": true
+  },
+  {
+    "id": "E13",
+    "path": "ci-cd/runs.txt",
+    "matches": true
+  },
+  {
+    "id": "E14",
+    "path": "docker/ativos.png",
+    "matches": true
+  },
+  {
+    "id": "E15",
+    "path": "docker/ativos.txt",
+    "matches": true
+  },
+  {
+    "id": "E16",
+    "path": "docker/estado.txt",
+    "matches": true
+  },
+  {
+    "id": "E17",
+    "path": "frontend/01-login.png",
+    "matches": true
+  },
+  {
+    "id": "E18",
+    "path": "frontend/02-cadastro.png",
+    "matches": true
+  },
+  {
+    "id": "E19",
+    "path": "frontend/03-validacao.png",
+    "matches": true
+  },
+  {
+    "id": "E20",
+    "path": "frontend/04-receita.png",
+    "matches": true
+  },
+  {
+    "id": "E21",
+    "path": "frontend/05-despesa.png",
+    "matches": true
+  },
+  {
+    "id": "E22",
+    "path": "frontend/06-edicao.png",
+    "matches": true
+  },
+  {
+    "id": "E23",
+    "path": "frontend/07-exclusao.png",
+    "matches": true
+  },
+  {
+    "id": "E24",
+    "path": "frontend/08-transacoes.png",
+    "matches": true
+  },
+  {
+    "id": "E25",
+    "path": "frontend/09-metas.png",
+    "matches": true
+  },
+  {
+    "id": "E26",
+    "path": "frontend/10-calendario.png",
+    "matches": true
+  },
+  {
+    "id": "E27",
+    "path": "frontend/11-dashboard.png",
+    "matches": true
+  },
+  {
+    "id": "E28",
+    "path": "frontend/12-categorias.png",
+    "matches": true
+  },
+  {
+    "id": "E29",
+    "path": "frontend/13-erro.png",
+    "matches": true
+  },
+  {
+    "id": "E30",
+    "path": "git/historico.png",
+    "matches": true
+  },
+  {
+    "id": "E31",
+    "path": "git/historico.txt",
+    "matches": true
+  },
+  {
+    "id": "E32",
+    "path": "planejamento/documentos.txt",
+    "matches": true
+  },
+  {
+    "id": "E33",
+    "path": "planejamento/revisao.png",
+    "matches": true
+  },
+  {
+    "id": "E34",
+    "path": "planejamento/revisao.txt",
+    "matches": true
+  },
+  {
+    "id": "E35",
+    "path": "seed.py",
+    "matches": true
+  },
+  {
+    "id": "E36",
+    "path": "seguranca/401.png",
+    "matches": true
+  },
+  {
+    "id": "E37",
+    "path": "seguranca/401.txt",
+    "matches": true
+  },
+  {
+    "id": "E38",
+    "path": "testes/backend.png",
+    "matches": true
+  },
+  {
+    "id": "E39",
+    "path": "testes/backend.txt",
+    "matches": true
+  },
+  {
+    "id": "E40",
+    "path": "testes/lint.txt",
+    "matches": true
+  },
+  {
+    "id": "E41",
+    "path": "testes/node.png",
+    "matches": true
+  },
+  {
+    "id": "E42",
+    "path": "testes/node.txt",
+    "matches": true
+  },
+  {
+    "id": "E43",
+    "path": "testes/pytest.txt",
+    "matches": true
+  },
+  {
+    "id": "E44",
+    "path": "testes/sintaxe.txt",
+    "matches": true
+  },
+  {
+    "id": "E45",
+    "path": "complemento/meta-editar.png",
+    "matches": true
+  },
+  {
+    "id": "E46",
+    "path": "complemento/meta-salvo.png",
+    "matches": true
+  },
+  {
+    "id": "E47",
+    "path": "complemento/meta-confirmar.png",
+    "matches": true
+  },
+  {
+    "id": "E48",
+    "path": "complemento/meta-excluido.png",
+    "matches": true
+  },
+  {
+    "id": "E49",
+    "path": "complemento/evento-editar.png",
+    "matches": true
+  },
+  {
+    "id": "E50",
+    "path": "complemento/evento-salvo.png",
+    "matches": true
+  },
+  {
+    "id": "E51",
+    "path": "complemento/evento-confirmar.png",
+    "matches": true
+  },
+  {
+    "id": "E52",
+    "path": "complemento/evento-excluido.png",
+    "matches": true
+  },
+  {
+    "id": "E53",
+    "path": "complemento/http.txt",
+    "matches": true
+  }
+]

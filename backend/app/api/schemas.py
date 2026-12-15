@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from decimal import Decimal
+import re
 from typing import Annotated, Generic, Literal, TypeVar
 from uuid import UUID
 
@@ -18,7 +19,11 @@ from pydantic import (
 
 from ..domain.rules import CATEGORIES, METHODS, money, percent
 
-Money = Annotated[Decimal, BeforeValidator(money), PlainSerializer(lambda v: f"{v:.2f}", return_type=str)]
+Money = Annotated[
+    Decimal,
+    BeforeValidator(money, json_schema_input_type=str),
+    PlainSerializer(lambda v: f"{v:.2f}", return_type=str),
+]
 PositiveMoney = Annotated[Money, Field(gt=0)]
 Text100 = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
@@ -30,7 +35,7 @@ EventKind = Literal["salario", "extra", "fixo", "recorrente", "vencimento", "out
 def civil_date(value):
     if isinstance(value, date) and not isinstance(value, datetime):
         return value
-    if not isinstance(value, str) or len(value) != 10:
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
         raise ValueError("Informe uma data YYYY-MM-DD.")
     return date.fromisoformat(value)
 

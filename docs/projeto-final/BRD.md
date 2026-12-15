@@ -1,5 +1,7 @@
 # FinTrack — Documento de Requisitos de Negócio (BRD)
 
+> Atualização de 14/12/2026: o entregável [01_BRD_FinTrack.pdf](01_BRD_FinTrack.pdf), versão 0.2, já existe e foi inspecionado. As declarações abaixo sobre PDF/equipe/implementação pendentes descrevem o levantamento histórico. Integrantes confirmados: Arthur Clemente, Wendel Cavalcante e Wadson Venancio; divisão e datas ainda não confirmadas. O estado vigente de comprovação está em [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md), sem afirmar que todos os critérios de sucesso foram cumpridos.
+
 ## Revisão da implementação em 13/12/2026
 
 Esta revisão mantém RB01–RB10 e a estrutura acadêmica, conciliando o negócio com a versão implementada. Centralização financeira, identidade privada, CRUD de movimentações/metas/eventos e indicadores estão descritos em [DOCUMENTACAO_TECNICA.md](DOCUMENTACAO_TECNICA.md). O [fluxograma atual](diagramas/07-processo-financeiro.svg) substitui desenhos preliminares para representar o processo executado pelo sistema.

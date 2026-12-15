@@ -1,0 +1,25 @@
+COMMAND: D:\GitHub\controle_financeiro\.venv\Scripts\python.exe -m ruff check backend scripts
+EXIT: 0
+All checks passed!
+
+
+COMMAND: D:\GitHub\controle_financeiro\.venv\Scripts\python.exe -m ruff format --check backend scripts
+EXIT: 0
+37 files already formatted
+
+
+COMMAND: node --check src/finance.js
+EXIT: 0
+
+
+COMMAND: node --check src/script.js
+EXIT: 0
+
+
+COMMAND: node --check src/api.js
+EXIT: 0
+
+
+COMMAND: node --check src/auth.js
+EXIT: 0
+

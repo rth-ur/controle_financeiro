@@ -65,7 +65,7 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | title | string | Sim | `{"maxLength": 150, "minLength": 1}` |
 | type | string | Sim | `{"enum": ["salario", "extra", "fixo", "recorrente", "vencimento", "outro"]}` |
 | date | string (date) | Sim | `{}` |
-| value | number ou string ou null | Não | `{}` |
+| value | string ou null | Não | `{}` |
 | notes | string ou null | Não | `{}` |
 
 ### EventOut
@@ -88,7 +88,7 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | title | string ou null | Não | `{}` |
 | type | string ou null | Não | `{}` |
 | date | string (date) ou null | Não | `{}` |
-| value | number ou string ou null | Não | `{}` |
+| value | string ou null | Não | `{}` |
 | notes | string ou null | Não | `{}` |
 
 ### GoalCreate
@@ -96,8 +96,8 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | Campo | Tipo | Obrigatório | Restrições declaradas |
 |---|---|---|---|
 | name | string | Sim | `{"maxLength": 100, "minLength": 1}` |
-| target | number ou string | Sim | `{}` |
-| current | number ou string | Não | `{"default": "0.00"}` |
+| target | string | Sim | `{}` |
+| current | string | Não | `{"default": "0.00"}` |
 | emoji | string ou null | Não | `{}` |
 
 ### GoalOut
@@ -120,8 +120,8 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | Campo | Tipo | Obrigatório | Restrições declaradas |
 |---|---|---|---|
 | name | string ou null | Não | `{}` |
-| target | number ou string ou null | Não | `{}` |
-| current | number ou string ou null | Não | `{}` |
+| target | string ou null | Não | `{}` |
+| current | string ou null | Não | `{}` |
 | emoji | string ou null | Não | `{}` |
 
 ### HealthOut
@@ -213,7 +213,7 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | Campo | Tipo | Obrigatório | Restrições declaradas |
 |---|---|---|---|
 | description | string | Sim | `{"maxLength": 200, "minLength": 1}` |
-| value | number ou string | Sim | `{}` |
+| value | string | Sim | `{}` |
 | type | string | Sim | `{"enum": ["receita", "despesa"]}` |
 | method | string | Sim | `{}` |
 | category | string | Sim | `{}` |
@@ -238,7 +238,7 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 | Campo | Tipo | Obrigatório | Restrições declaradas |
 |---|---|---|---|
 | description | string ou null | Não | `{}` |
-| value | number ou string ou null | Não | `{}` |
+| value | string ou null | Não | `{}` |
 | type | string ou null | Não | `{}` |
 | method | string ou null | Não | `{}` |
 | category | string ou null | Não | `{}` |
@@ -254,7 +254,7 @@ Os nomes abaixo correspondem aos componentes do [OpenAPI JSON](openapi.json). Ca
 
 ## Contratos complementares
 
-Dinheiro de entrada exige string decimal sem sinal ou expoente, por exemplo `"125.50"`. O validador personalizado rejeita números JSON mesmo quando a representação Decimal automática do OpenAPI os inclui. Esse é um limite conhecido do schema gerado. Frações de centavo são rejeitadas, zeros excedentes são normalizados e o máximo por registro é 999999999999.99. Datas civis exigem YYYY-MM-DD. Campos desconhecidos são proibidos.
+Dinheiro de entrada exige string decimal sem sinal ou expoente, por exemplo `"125.50"`. O OpenAPI declara string, conforme o validador; números JSON são rejeitados. Frações de centavo são rejeitadas, zeros excedentes são normalizados e o máximo por registro é 999999999999.99. Datas civis exigem YYYY-MM-DD. Campos desconhecidos são proibidos.
 
 PATCH deve conter ao menos um campo. null só é aceito em emoji, notes e value de evento. IDs, proprietário e timestamps não podem ser enviados. Categorias e métodos são obtidos por GET /api/v1/catalogs, sem operações de alteração. O perfil permite consulta, sem atualização de conta.
 

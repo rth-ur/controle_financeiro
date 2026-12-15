@@ -507,7 +507,7 @@
           "Transações"
         ],
         "summary": "Listar transações",
-        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Filtros de datas inclusivos para transações/eventos.",
+        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Aceita datas inclusivas, tipo (receita ou despesa) e método de pagamento.",
         "operationId": "listing_api_v1_transactions_get",
         "security": [
           {
@@ -1125,7 +1125,7 @@
           "Metas"
         ],
         "summary": "Listar metas",
-        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Filtros de datas inclusivos para transações/eventos.",
+        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Use apenas limit e offset. Filtros de data, tipo ou método retornam 422.",
         "operationId": "listing_api_v1_goals_get",
         "security": [
           {
@@ -1743,7 +1743,7 @@
           "Eventos"
         ],
         "summary": "Listar eventos",
-        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Filtros de datas inclusivos para transações/eventos.",
+        "description": "Lista privada paginada. Data decrescente (metas: criação), ID ascendente no empate. Aceita datas inclusivas e tipo de evento. O filtro method retorna 422.",
         "operationId": "listing_api_v1_events_get",
         "security": [
           {
@@ -2745,9 +2745,6 @@
           "value": {
             "anyOf": [
               {
-                "type": "number"
-              },
-              {
                 "type": "string"
               },
               {
@@ -2909,9 +2906,6 @@
           "value": {
             "anyOf": [
               {
-                "type": "number"
-              },
-              {
                 "type": "string"
               },
               {
@@ -2946,14 +2940,7 @@
             "title": "Name"
           },
           "target": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "string"
-              }
-            ],
+            "type": "string",
             "title": "Target",
             "examples": [
               "5000.00"
@@ -2961,14 +2948,7 @@
             "gt": 0
           },
           "current": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "string"
-              }
-            ],
+            "type": "string",
             "title": "Current",
             "default": "0.00"
           },
@@ -3089,14 +3069,7 @@
           "target": {
             "anyOf": [
               {
-                "anyOf": [
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ],
+                "type": "string",
                 "gt": 0
               },
               {
@@ -3107,9 +3080,6 @@
           },
           "current": {
             "anyOf": [
-              {
-                "type": "number"
-              },
               {
                 "type": "string"
               },
@@ -3473,14 +3443,7 @@
             ]
           },
           "value": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "string"
-              }
-            ],
+            "type": "string",
             "title": "Value",
             "examples": [
               "125.50"
@@ -3610,14 +3573,7 @@
           "value": {
             "anyOf": [
               {
-                "anyOf": [
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ],
+                "type": "string",
                 "gt": 0
               },
               {
