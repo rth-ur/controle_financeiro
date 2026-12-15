@@ -1,5 +1,7 @@
 # FinTrack
 
+[Ver documento de evidências do FinTrack (PDF)](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf)
+
 Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
 
 Aplicação de controle financeiro pessoal com frontend HTML/CSS/JavaScript, API REST FastAPI e PostgreSQL. Mantém transações, metas, calendário, dashboard, distribuição e conversor de câmbio do projeto original.
