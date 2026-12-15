@@ -101,7 +101,7 @@ def demo(base):
 
 def main():
     parser = argparse.ArgumentParser(description="FinTrack | demonstração local")
-    parser.add_argument("acao", choices=["iniciar", "saude", "dados", "app", "swagger", "testes", "parar"])
+    parser.add_argument("acao", choices=["iniciar", "saude", "dados", "app", "swagger", "abrir", "testes", "parar"])
     action = parser.parse_args().acao
     if not (ROOT / ".env").exists():
         if action not in ("iniciar", "testes"):
@@ -121,10 +121,10 @@ def main():
         base = health()
         if action == "dados":
             demo(base)
-        elif action in ("app", "swagger"):
-            url = base + ("/docs" if action == "swagger" else "/")
-            if not webbrowser.open_new_tab(url):
-                raise SystemExit("Abra manualmente " + url)
+        elif action in ("app", "swagger", "abrir"):
+            for name, path in (("app", "/"), ("swagger", "/docs")):
+                if action in (name, "abrir") and not webbrowser.open_new_tab(base + path):
+                    raise SystemExit("Abra manualmente " + base + path)
 
 
 if __name__ == "__main__":

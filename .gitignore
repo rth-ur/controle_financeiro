@@ -39,3 +39,13 @@ htmlcov/
 dist/
 build/
 entrega/
+.envrc
+*.p12
+*.pgdump
+*.sql.gz
+*.swp
+*.temp
+.nox/
+.idea/
+pgdata/
+*.egg-info/

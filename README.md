@@ -1,10 +1,8 @@
 # FinTrack
 
-<<<<<<< HEAD
-**Auditoria independente de 14/12/2026:** [18 de 23 critérios comprovados](docs/projeto-final/AUDITORIA_FINAL.md), quatro parciais e um não atendido. A entrega ainda tem pendências obrigatórias. Rodada local após correções: 44 testes backend, 16 pytest legados, 12 Node e smoke Chromium aprovados. O commit-base `2647460` passou em PostgreSQL e Compose na [execução 49200009047](https://github.com/rth-ur/controle_financeiro/actions/runs/49200009047). As correções desta auditoria são locais e não foram enviadas ao GitHub. Docker não estava disponível nesta máquina; o Python funcionou via `.venv/Scripts/python.exe`, enquanto o comando global `python` falhou. Prepare os pré-requisitos antes de usar os atalhos.
-=======
-[Ver documento de evidências do FinTrack (PDF)](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf)
->>>>>>> 2a5ef06dd47d76d2434115322243039783bf0784
+[Evidências em PDF](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf) · [Checklist final](CHECKLIST_FINAL.md) · [Auditoria de 14/12](docs/projeto-final/AUDITORIA_FINAL.md)
+
+Versão candidata para avaliação. Consulte [ENTREGA_FINAL.md](ENTREGA_FINAL.md) para conferir o roteiro e as pendências acadêmicas.
 
 Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
 
@@ -28,7 +26,7 @@ $env:FINTRACK_PORT = "8080"
 .\fintrack.cmd parar
 ```
 
-Execute uma linha por vez. O comando iniciar gera .env se necessário e aguarda os serviços. Em dados, escolha uma senha fictícia de 15 a 128 caracteres para uma nova conta. Anote o e-mail exibido. Cada chamada cria outro cenário com saldo de R$ 3.670,00. Pule dados para começar com cadastro vazio. Testes usa banco separado. Parar preserva o volume. Veja [apresentação](APRESENTACAO.md) e [entrega](ENTREGA_FINAL.md).
+Execute uma linha por vez. Para abrir as duas abas juntas, use `.\fintrack.cmd abrir` no lugar de app e swagger. O atalho usa o Python da .venv local quando disponível. O comando iniciar gera .env se necessário e aguarda os serviços. Em dados, escolha uma senha fictícia de 15 a 128 caracteres para uma nova conta. Anote o e-mail exibido. Cada chamada cria outro cenário com saldo de R$ 3.670,00. Pule dados para começar com cadastro vazio. Testes usa banco separado. Parar preserva o volume. Veja [apresentação](APRESENTACAO.md) e [entrega](ENTREGA_FINAL.md).
 
 ## Alternativa com Docker Compose
 

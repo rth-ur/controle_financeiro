@@ -38,7 +38,19 @@ Total estimado de A01–A12: **94–154 horas-pessoa**. Reserva sugerida de 20%:
 | Ciclo 4 | A08–A10 | M4: dados, regressão, CI e Compose validados |
 | Ciclo 5 | A11–A12 | M5: documentação final e ensaio concluídos |
 
-“Ciclo” não significa semana nem reunião realizada. A sequência é uma proposta de cronograma; durações de calendário serão definidas com a capacidade confirmada. Caminho principal: A01 → A02 → A03 → A04 → A05 → A06 → A07 → A08 → A09 → A10 → A11 → A12. A revisão documental pode acompanhar os demais trabalhos, mas evidências finais dependem de execução real.
+**Simulação para revisão pelo grupo.** Com capacidade conjunta hipotética de 20 horas-pessoa por semana, reservando 20% sobre cada estimativa máxima e arredondando cada ciclo para semanas inteiras, o cronograma seria o seguinte.
+
+| Ciclo | Esforço sem reserva | Semanas relativas |
+|---|---|---|
+| 1 | 14–22 h | 1–2 |
+| 2 | 22–36 h | 3–5 |
+| 3 | 24–40 h | 6–8 |
+| 4 | 22–38 h | 9–11 |
+| 5 | 12–18 h | 12–13 |
+
+As janelas servem para dimensionar o trabalho. O prazo acadêmico, a disponibilidade da equipe e as datas executadas ainda precisam de confirmação.
+
+ Caminho principal: A01 → A02 → A03 → A04 → A05 → A06 → A07 → A08 → A09 → A10 → A11 → A12. A revisão documental pode acompanhar os demais trabalhos, mas evidências finais dependem de execução real.
 
 ## Divisão e acompanhamento a confirmar
 

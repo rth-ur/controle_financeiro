@@ -1,13 +1,13 @@
 # FinTrack • Checklist final de conformidade
 
-Revisão local de 13/12/2026. Este quadro atualiza o estado dos artefatos após a auditoria. Os números 01–07 indicam os documentos finais. E01–E53 remetem a docs/projeto-final/evidencias/INDICE_EVIDENCIAS.md dentro do código. Os resultados detalhados estão em 05, seções 16 e 17.
+Revisão local de 14/12/2026. Este quadro atualiza o estado dos artefatos após a auditoria. Os números 01–07 indicam os documentos finais. E01–E53 remetem a docs/projeto-final/evidencias/INDICE_EVIDENCIAS.md dentro do código. Os PDFs registram uma etapa anterior. Consulte também [R1](docs/requisitos_professor/Requisito1.txt), [R2](docs/requisitos_professor/Requisito2.txt), [auditoria](docs/projeto-final/AUDITORIA_FINAL.md) e VALIDACAO.txt no pacote.
 
 | Critério do professor | Situação | Prova ou lacuna |
 |---|---|---|
 | BRD com objetivos, escopo, problema, stakeholders, necessidades, regras, critérios e PDF | Comprovado | 01 §§1–10, incluindo fluxos recomendados |
 | ERS/SRS com requisitos funcionais e não funcionais | Comprovado | 02, RF01–18, RNF01–12 e TA01–24 |
 | Planejamento e execução | Comprovado | 04, E30–34 e 05 §§2–3 |
-| Cronograma | Parcial | Cinco ciclos propostos e histórico de revisões. Sem calendário acordado |
+| Cronograma | Parcial | PLANEJAMENTO.md propõe 13 semanas em cinco ciclos. Prazo e capacidade sem confirmação |
 | Divisão de tarefas | Não atendido | 04 §5 registra papéis propostos, sem atribuição individual comprovada |
 | Casos de uso, classes, entidade-relacionamento e sequência | Comprovado | Diagramas 2–5 do documento 03 e arquitetura na figura 1 |
 | API REST e linguagem permitida | Comprovado | FastAPI, backend/app/api/routes.py, E06 e E53 |
@@ -17,7 +17,7 @@ Revisão local de 13/12/2026. Este quadro atualiza o estado dos artefatos após 
 | CRUD completo das entidades principais | Comprovado | E06, E20–26, E45–53 e test_owned_crud |
 | Swagger navegável | Comprovado localmente | /docs, /openapi.json, E03 e E07 |
 | Tratamento de erros | Comprovado nos cenários locais | E19, E29, E36–37, api/errors.py e testes |
-| Cinco testes ou mais | Comprovado | E38–44, 35 casos de backend e 28 legados, incluindo parametrizações |
+| Cinco testes ou mais | Comprovado | E38–44, 44 casos de backend na revisão atual e 28 legados, incluindo parametrizações |
 | Banco em Docker | Comprovado | compose.yaml, E14–16 e auditoria de persistência |
 | ORM e migrações | Comprovado | SQLAlchemy, Alembic 0001, E08–10 |
 | Arquitetura limpa | Parcial | Serviços dependem de classes concretas de infraestrutura. Documento 03 §2 |
@@ -36,4 +36,4 @@ Revisão local de 13/12/2026. Este quadro atualiza o estado dos artefatos após 
 - [ ] Ensaiar na máquina da apresentação com Docker iniciado, porta disponível e PDFs locais.
 - [ ] Apresentar à turma e registrar o resultado real.
 
-O deploy público e a aprovação da CI não são requisitos expressos. O último resultado remoto documentado é falha na integração de navegador (E11–13).
+O deploy público e a aprovação da CI não são requisitos expressos. A execução 49200009047 passou na base 2647460, após a falha histórica E11–13.
