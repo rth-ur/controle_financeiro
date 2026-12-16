@@ -1,10 +1,11 @@
 # FinTrack • Apresentação no Windows
 
-Abra o Docker Desktop com containers Linux. Na raiz de uma cópia limpa, use PowerShell e Python 3.12 ou 3.13 disponível como `python`. A primeira montagem precisa de internet. Use a mesma janela para manter as variáveis.
+Abra o Docker Desktop com containers Linux. Na raiz de uma cópia limpa, use PowerShell e Python 3.12 ou 3.13 instalado; fintrack.cmd procura o executável válido ou usa FINTRACK_PYTHON. A primeira montagem precisa de internet. Use a mesma janela para manter as variáveis.
 
 ```powershell
 $env:COMPOSE_PROJECT_NAME = "fintrackaula"
 $env:FINTRACK_PORT = "8080"
+.\fintrack.cmd diagnostico
 .\fintrack.cmd iniciar
 .\fintrack.cmd saude
 .\fintrack.cmd app
@@ -30,3 +31,7 @@ No Swagger, execute GET /api/v1/health/ready (200) e GET /api/v1/transactions se
 O comando testes usa o banco temporário db-test e inclui as suítes legadas. O atalho apresentar-docker.cmd faz o mesmo. Para ensaiar sem novo build após preparar as imagens, use `docker compose run --rm backend-tests` e `docker compose run --rm tests`. O arquivo apresentar-testes.cmd executa apenas testes legados locais com Node e .venv já preparados. O comando parar interrompe os serviços do projeto selecionado e preserva o volume da aplicação.
 
 Se o Docker ou navegador falhar, use os PDFs 05 e 06, identificando os resultados como anteriores. A consulta de câmbio depende da rede. O script evidencias/seed.py é da coleta original e sobrescreve imagens. Use apenas o comando dados para a apresentação.
+
+## Conferência da cópia limpa
+
+O diagnóstico não cria arquivos. Sem Docker disponível, não prossiga como se a stack tivesse sido validada. Consulte [VALIDACAO_ENTREGA.md](docs/projeto-final/VALIDACAO_ENTREGA.md) para separar testes locais e CI. FINTRACK_PYTHON pode apontar para o caminho absoluto de um Python 3.12/3.13 já instalado. O comando parar executa somente Compose stop; não apaga containers, volumes ou registros. Os testes usam db-test separado. Antes da aula, registre equipamento, data, divisão das falas e resultado do ensaio em CHECKLIST_FINAL.md.

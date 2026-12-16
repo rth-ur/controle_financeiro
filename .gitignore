@@ -40,6 +40,7 @@ dist/
 build/
 entrega/
 .envrc
+<<<<<<< HEAD
 *.p12
 *.pgdump
 *.sql.gz
@@ -49,3 +50,12 @@ entrega/
 .idea/
 pgdata/
 *.egg-info/
+=======
+.ipynb_checkpoints/
+.hypothesis/
+*.swp
+*.swo
+*.p12
+*.p7b
+*.crt
+>>>>>>> 3aa728d (Zip projeto final)

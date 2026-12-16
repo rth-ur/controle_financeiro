@@ -49,6 +49,9 @@ jobs:
       - name: Rodar pytest
         run: python -m pytest -v
 
+      - name: Verificar scripts de apresentacao e empacotamento
+        run: python -m pytest scripts/tests -v
+
   backend:
     name: Backend, PostgreSQL e migrações
     runs-on: ubuntu-latest

@@ -1,0 +1,31 @@
+{
+  "tracked_files": 287,
+  "blocked_tracked_paths": [],
+  "known_pattern_findings": [],
+  "ignored_probes": {
+    ".env": true,
+    "backend/.env.production": true,
+    ".venv/test": true,
+    "node_modules/test": true,
+    "src/node_modules/test": true,
+    ".cache/test": true,
+    "__pycache__/a.pyc": true,
+    "dados.db": true,
+    "dados.sqlite3": true,
+    "backup.dump": true,
+    "entrega/archive.zip": true,
+    "scratch.tmp": true,
+    "secret.key": true
+  },
+  "preserved_probes": {
+    ".env.example": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "uv.lock": true,
+    "backend/requirements.txt": true,
+    "backend/requirements-dev.txt": true,
+    "backend/requirements.in": true,
+    "backend/migrations/versions/0001_initial.py": true
+  },
+  "scope": "Current tracked files only, known token/key patterns, no complete Git history scan. Synthetic test credentials intentionally retained."
+}

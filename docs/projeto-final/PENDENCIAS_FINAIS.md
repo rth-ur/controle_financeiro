@@ -1,5 +1,7 @@
 # Pendências finais — FinTrack
 
+> Atualização de 15/12/2026: ZIP e documentos preparados; instalação e testes de cópia limpa registrados em [VALIDACAO_ENTREGA.md](VALIDACAO_ENTREGA.md). O atalho Windows localiza Python válido e diagnostica Docker ausente. O ensaio completo em Docker na máquina de apresentação e as pendências acadêmicas continuam abertos. A CI atual do commit-base 67d8c6d é 49438487951, aprovada; as referências anteriores abaixo são históricas.
+
 Estado em 14/12/2026: **18/23 critérios comprovados, 4 parciais, 1 não atendido. Projeto ainda não declarado pronto.** [Auditoria](AUDITORIA_FINAL.md) contém evidência e limites por requisito. Nenhum achado crítico confirmado; isso não é certificação de segurança.
 
 ## Obrigatórias ou necessárias à entrega

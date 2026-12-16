@@ -1,5 +1,7 @@
 # Checklist de entrega — FinTrack
 
+> Complemento de 15/12/2026: pacote organizado em Para_o_professor, instalação em cópia limpa e 78 execuções automatizadas aprovadas (66 Python + 12 Node), além do smoke. Veja [VALIDACAO_ENTREGA.md](VALIDACAO_ENTREGA.md) para escopo e evidências. As pendências acadêmicas abaixo continuam abertas; o Docker local não foi validado. O novo atalho aceita FINTRACK_PYTHON/.venv/py/python e inclui diagnostico, dispensando dependência exclusiva do comando global python.
+
 Revisão de 14/12/2026. **Entrega não concluída: 18/23 critérios comprovados.** Consulte [auditoria](AUDITORIA_FINAL.md), [matriz](MATRIZ_REQUISITOS.md) e [pendências](PENDENCIAS_FINAIS.md). Marcação significa prova registrada, não aprovação acadêmica.
 
 ## Documentação e equipe

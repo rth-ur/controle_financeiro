@@ -2,6 +2,7 @@ FinTrack - PowerShell na raiz da copia de demonstracao
 Abra Docker Desktop. Requer Python 3.12 ou 3.13. Use um projeto exclusivo e uma porta livre.
 $env:COMPOSE_PROJECT_NAME = "fintrackaula"
 $env:FINTRACK_PORT = "8080"
+.\fintrack.cmd diagnostico
 .\fintrack.cmd iniciar
 .\fintrack.cmd saude
 .\fintrack.cmd dados
@@ -12,3 +13,6 @@ $env:FINTRACK_PORT = "8080"
 
 Dados cria uma nova conta ficticia a cada execucao. Pule essa etapa para o roteiro manual.
 Consulte APRESENTACAO.md antes do ensaio.
+
+Se necessario, defina FINTRACK_PYTHON com o caminho absoluto de Python 3.12/3.13.
+Diagnostico nao altera arquivos; parar preserva o volume.

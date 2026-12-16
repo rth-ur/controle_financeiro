@@ -1,5 +1,7 @@
 # Matriz de requisitos — FinTrack
 
+> Preparação de entrega concluída em 15/12/2026: [validação da cópia limpa](VALIDACAO_ENTREGA.md) e [checklist final](../../CHECKLIST_FINAL.md) complementam esta matriz. Base atual 67d8c6d e alterações locais; CI 49438487951 do commit-base aprovada. A contagem permanece 18 comprovados, quatro parciais e um não atendido, sem promover pendências acadêmicas por causa do empacotamento.
+
 ## Parecer vigente em 14/12/2026
 
 Base 26474603ed5081384693ca01f6251ac4c103c375 e correções locais da [auditoria independente](AUDITORIA_FINAL.md). **18 de 23 critérios atendidos e comprovados; 4 parcialmente atendidos; 1 não atendido; 0 não verificados na classificação consolidada.** Apresentação em sala, reinício local de Docker e restauração permanecem sem verificação atual. Evidência remota e histórica não foi apresentada como execução local.

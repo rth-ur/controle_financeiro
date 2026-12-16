@@ -7,6 +7,7 @@ import getpass
 import json
 from pathlib import Path
 import secrets
+import shutil
 import subprocess
 import sys
 from urllib.error import HTTPError, URLError
@@ -14,6 +15,21 @@ from urllib.request import Request, urlopen
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def preflight():
+    print(f"Python {sys.version.split()[0]}: {sys.executable}")
+    if not (3, 12) <= sys.version_info[:2] < (3, 14):
+        raise SystemExit("Use Python 3.12 ou 3.13.")
+    if shutil.which("docker") is None:
+        raise SystemExit("Docker não encontrado no PATH. Instale Docker Desktop, abra-o e use containers Linux.")
+    subprocess.run(["docker", "compose", "version"], check=True, timeout=20)
+    result = subprocess.run(
+        ["docker", "info", "--format", "{{.OSType}}"], check=True, capture_output=True, text=True, timeout=30
+    )
+    if result.stdout.strip() != "linux":
+        raise SystemExit("Docker precisa estar em modo de containers Linux.")
+    print("Docker acessível, Compose disponível e containers Linux.")
 
 
 def compose(*args, capture=False):
@@ -101,8 +117,13 @@ def demo(base):
 
 def main():
     parser = argparse.ArgumentParser(description="FinTrack | demonstração local")
-    parser.add_argument("acao", choices=["iniciar", "saude", "dados", "app", "swagger", "abrir", "testes", "parar"])
+    parser.add_argument(
+        "acao", choices=["diagnostico", "iniciar", "saude", "dados", "app", "swagger", "testes", "parar"]
+    )
     action = parser.parse_args().acao
+    preflight()
+    if action == "diagnostico":
+        return
     if not (ROOT / ".env").exists():
         if action not in ("iniciar", "testes"):
             raise SystemExit("Execute iniciar na cópia de demonstração.")
@@ -121,10 +142,10 @@ def main():
         base = health()
         if action == "dados":
             demo(base)
-        elif action in ("app", "swagger", "abrir"):
-            for name, path in (("app", "/"), ("swagger", "/docs")):
-                if action in (name, "abrir") and not webbrowser.open_new_tab(base + path):
-                    raise SystemExit("Abra manualmente " + base + path)
+        elif action in ("app", "swagger"):
+            url = base + ("/docs" if action == "swagger" else "/")
+            if not webbrowser.open_new_tab(url):
+                raise SystemExit("Abra manualmente " + url)
 
 
 if __name__ == "__main__":
@@ -133,6 +154,9 @@ if __name__ == "__main__":
     except HTTPError as error:
         raise SystemExit(f"HTTP {error.code}. Confira a saúde e os dados da demonstração.") from None
     except subprocess.CalledProcessError as error:
+        print("Comando interrompido. Confira Docker Desktop e a saída anterior.", file=sys.stderr)
         raise SystemExit(error.returncode) from None
+    except subprocess.TimeoutExpired:
+        raise SystemExit("Docker não respondeu a tempo. Confira Docker Desktop antes de repetir.") from None
     except (OSError, URLError, ValueError):
         raise SystemExit("Confira Docker Desktop, a porta local e o estado da aplicação.") from None

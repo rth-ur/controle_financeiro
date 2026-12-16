@@ -1,8 +1,7 @@
 # FinTrack
 
-[Evidências em PDF](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf) · [Checklist final](CHECKLIST_FINAL.md) · [Auditoria de 14/12](docs/projeto-final/AUDITORIA_FINAL.md)
-
-Versão candidata para avaliação. Consulte [ENTREGA_FINAL.md](ENTREGA_FINAL.md) para conferir o roteiro e as pendências acadêmicas.
+**Preparação da entrega em 15/12/2026:** [18 de 23 critérios comprovados](docs/projeto-final/AUDITORIA_FINAL.md), quatro parciais e um não atendido. A entrega ainda tem pendências obrigatórias. O commit-base `67d8c6d42dc47279cd0327721ee437a29ca909d2` passou em PostgreSQL e Compose na [execução 49438487951](https://github.com/rth-ur/controle_financeiro/actions/runs/49438487951). As mudanças de preparação posteriores são locais. Consulte [validação da cópia limpa](docs/projeto-final/VALIDACAO_ENTREGA.md) e [guia de entrega](ENTREGA_FINAL.md) para resultados, versão do ZIP e limites.
+[Ver documento de evidências do FinTrack (PDF)](docs/projeto-final/05_Documento_Evidencias_FinTrack.pdf)
 
 Documentação atual da implementação em [guia técnico](docs/projeto-final/DOCUMENTACAO_TECNICA.md), [referência da API](docs/projeto-final/DOCUMENTACAO_API.md), [OpenAPI JSON](docs/projeto-final/openapi.json) e [diagramas editáveis com SVG/PNG](docs/projeto-final/diagramas/README.md).
 
@@ -12,11 +11,12 @@ Esta versão usa autenticação real e dados privados por usuário. Supabase e l
 
 ## Início rápido no Windows
 
-Use Python 3.12 ou 3.13 e Docker Desktop com containers Linux. Abra o PowerShell na pasta que contém compose.yaml. Para uma cópia nova, escolha nome de projeto exclusivo e porta livre. Mantenha as variáveis na mesma janela. Repita as duas primeiras linhas ao retomar em outro terminal.
+Use Python 3.12 ou 3.13 e Docker Desktop com containers Linux e Compose v2. O atalho procura FINTRACK_PYTHON (se definido), .venv, py -3.13, py -3.12 e python, nessa ordem; rejeita versões incompatíveis. Abra o PowerShell na pasta que contém compose.yaml. Para uma cópia nova, escolha nome de projeto exclusivo e porta livre. Mantenha as variáveis na mesma janela. Repita as duas primeiras linhas ao retomar em outro terminal.
 
 ```powershell
 $env:COMPOSE_PROJECT_NAME = "fintrackaula"
 $env:FINTRACK_PORT = "8080"
+.\fintrack.cmd diagnostico
 .\fintrack.cmd iniciar
 .\fintrack.cmd saude
 .\fintrack.cmd dados
@@ -26,7 +26,16 @@ $env:FINTRACK_PORT = "8080"
 .\fintrack.cmd parar
 ```
 
-Execute uma linha por vez. Para abrir as duas abas juntas, use `.\fintrack.cmd abrir` no lugar de app e swagger. O atalho usa o Python da .venv local quando disponível. O comando iniciar gera .env se necessário e aguarda os serviços. Em dados, escolha uma senha fictícia de 15 a 128 caracteres para uma nova conta. Anote o e-mail exibido. Cada chamada cria outro cenário com saldo de R$ 3.670,00. Pule dados para começar com cadastro vazio. Testes usa banco separado. Parar preserva o volume. Veja [apresentação](APRESENTACAO.md) e [entrega](ENTREGA_FINAL.md).
+O diagnóstico é somente leitura: verifica Python, Compose e o daemon Docker em modo Linux, sem criar .env ou iniciar serviços. Se Python estiver instalado fora do PATH, indique seu executável real (sem copiar literalmente o caminho de exemplo):
+
+```powershell
+$env:FINTRACK_PYTHON = "C:\caminho\Python313\python.exe"
+.\fintrack.cmd diagnostico
+```
+
+O atalho funciona em pastas com espaços e não exige bibliotecas Python de terceiros. Git e Node não são necessários para executar a aplicação pelo Compose; o perfil de testes fornece suas próprias dependências. Nenhuma imagem ou dependência é incluída no ZIP: prepare o primeiro build com internet. A consulta de câmbio também precisa de internet; os fluxos financeiros centrais não dependem dela.
+
+Execute uma linha por vez. O comando iniciar gera .env se necessário e aguarda os serviços. Em dados, escolha uma senha fictícia de 15 a 128 caracteres para uma nova conta. Anote o e-mail exibido. Cada chamada cria outro cenário com saldo de R$ 3.670,00. Pule dados para começar com cadastro vazio. Testes usa banco separado. Parar preserva o volume. Veja [apresentação](APRESENTACAO.md) e [entrega](ENTREGA_FINAL.md).
 
 ## Alternativa com Docker Compose
 
@@ -110,7 +119,7 @@ O catálogo de categorias é somente leitura, conforme D11/RN13. Não há CRUD d
 ## Desenvolvimento e testes
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
 npm.cmd run check
 npm.cmd test
@@ -118,7 +127,7 @@ npm.cmd test
 .venv/Scripts/python.exe -m ruff check backend scripts
 ```
 
-Em Linux/macOS, use `.venv/bin/python`, `npm` e os equivalentes de variáveis de ambiente. Não é necessário `npm install` para o frontend ou a suíte Node.
+Se o launcher py não estiver disponível, use o caminho do Python 3.12/3.13 instalado (ou `& $env:FINTRACK_PYTHON -m venv .venv`). Para verificar os atalhos e o empacotador, execute `.venv/Scripts/python.exe -m pytest scripts/tests -v`. Em Linux/macOS, use `.venv/bin/python`, `npm` e os equivalentes de variáveis de ambiente. Não é necessário `npm install` para o frontend ou a suíte Node.
 
 Sem `TEST_DATABASE_URL`, os testes de backend criam banco SQLite temporário e aplicam Alembic. Para testar PostgreSQL com Compose:
 
@@ -231,3 +240,13 @@ Para regenerar a referência de API e o DER, execute `python -m scripts.export_d
 ## Créditos e licença
 
 Projeto original de Wadson Samuel e Arthur Clemente, conforme créditos preexistentes. Esta seção não atribui contribuições individuais da adequação acadêmica. O `package.json` declara MIT, mas não há arquivo LICENSE do projeto nesta cópia; confirmar sua formalização com os autores. Assets de terceiros mantêm suas licenças junto aos arquivos.
+
+## Gerar um pacote de entrega
+
+Na cópia Git original, use Python 3.12/3.13. O empacotador não requer bibliotecas externas e inclui o conteúdo atual dos arquivos selecionados, inclusive mudanças locais. Não equivale a git archive de um commit puro.
+
+```powershell
+.venv/Scripts/python.exe scripts/package_delivery.py --output entrega/FinTrack-nova-revisao
+```
+
+Use um nome de subpasta novo: o comando recusa sobrescrita. Se não houver .venv, execute com o Python instalado. O ZIP mantém manifestos, arquivos de versões fixadas, migrações, testes e assets locais/licenças. Exclui ambientes, caches, bancos, .env reais, Git e ferramentas temporárias de autoria em docs/apoio-fintrack. Documentos e fontes também ficam em Documentos/, com sua estrutura de links. VERSAO_ENTREGA.json registra o commit-base e os hashes de cada arquivo; SHA256SUMS.txt permite conferir o pacote. Revise arquivos antes de publicar: a inspeção automática cobre padrões conhecidos de tokens/chaves, não qualquer segredo possível. Veja ENTREGA_FINAL.md para publicação sugerida, não executada.
